@@ -132,7 +132,7 @@
       box-shadow: 0 10px 28px -4px rgba(2, 44, 34, 0.38);
       border: 1px solid rgba(16, 185, 129, 0.3);
       background: #042f2e;
-      min-height: 240px;
+      min-height: 300px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -264,11 +264,11 @@
     </div>
   </div>
 
-  <!-- 📸 官方高定战报海报置顶专区 -->
+  <!-- 📸 官方高定战报海报置顶专区 (图2款超清长图) -->
   <div class="card">
     <div class="poster-tip">📱 微信/手机端提示：长按下方海报可直接“保存到手机”分享群聊！</div>
     <div class="poster-img-wrap">
-      <img id="posterImgTag" class="poster-img" alt="战报海报加载中...">
+      <img id="posterImgTag" class="poster-img" alt="战报海报渲染中...">
     </div>
   </div>
 
@@ -317,7 +317,6 @@
     const selectEl = document.getElementById('seasonSelect');
     discoveredSeasons = [];
 
-    // 🎯 扫描 1 到 30 期（无论从第 4 期还是任意数字开始，全部并发嗅探）
     const maxScan = 30;
     const probePromises = [];
 
@@ -347,10 +346,8 @@
       return;
     }
 
-    // 默认倒序排列（最高期/最新期排在第一个）
     discoveredSeasons.sort((a, b) => b.id - a.id);
 
-    // 检查 URL 是否带参 (如 ?season=4)
     const urlParams = new URLSearchParams(window.location.search);
     const targetSeasonId = parseInt(urlParams.get('season'), 10);
 
@@ -360,7 +357,6 @@
       if (match) defaultItem = match;
     }
 
-    // 填充下拉菜单
     if (selectEl) {
       selectEl.innerHTML = discoveredSeasons.map((s, idx) => {
         const isLatest = (idx === 0) ? ' (最新)' : '';
@@ -386,7 +382,6 @@
     currentSeasonData = item.data;
     activeFilterPlayers.clear();
 
-    // 1. 同步顶部品牌主视觉
     const brandName = currentSeasonData.texts?.brandName || '球个乐羽毛球';
     const brandSlogan = currentSeasonData.texts?.brandSlogan || '⚡ 挥拍充气 · 上班发力';
     document.getElementById('brandTitle').innerText = brandName.replace(/<[^>]+>/g, '');
@@ -395,14 +390,13 @@
     const customTopLogo = currentSeasonData.customTopLogo;
     if (customTopLogo) document.getElementById('companyLogoImg').src = customTopLogo;
 
-    // 2. 渲染各模块
     renderLeaderboard();
     renderSchedule();
     generateAndDisplayPoster();
   }
 
   /* ==========================================================================
-     🏆 积分榜计算与渲染
+     🏆 积分榜核心计算与状态联动引擎
      ========================================================================== */
   function calculateStats() {
     if (!currentSeasonData) return { ranked: [] };
@@ -424,11 +418,13 @@
       statsMap[p] = { name: p, played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0 };
     });
 
+    let completedMatches = 0;
     schedule.forEach(r => {
       [r.m1, r.m2].forEach(m => {
         if (!m) return;
         const n1 = parseInt(m.s1, 10), n2 = parseInt(m.s2, 10);
         if (!isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0)) {
+          completedMatches++;
           const t1 = extractPlayers(m.t1), t2 = extractPlayers(m.t2);
           t1.forEach(p => {
             if (!statsMap[p]) statsMap[p] = { name: p, played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0 };
@@ -456,29 +452,38 @@
     const rules = currentSeasonData.rulesConfig || { rewardCount: 3, penaltyCount: 3 };
     const vipList = (currentSeasonData.vipNames || '').split(/[,，\s]+/).filter(Boolean).map(v => v.toLowerCase());
 
-    const itemLabel = (rules.rewardText || '奶茶').includes('下午茶') ? '下午茶' : '奶茶';
-    let rewardQuota = rules.rewardCount || 3;
-    const penaltyCount = rules.penaltyCount || 3;
+    const itemLabel = (rules.rewardText || '奶茶').includes('下午茶') ? '下午茶' :
+                      (rules.rewardText || '').includes('咖啡') ? '咖啡' :
+                      (rules.rewardText || '').includes('饮料') ? '饮料' : '奶茶';
+
+    let rewardQuota = rules.rewardCount !== undefined ? rules.rewardCount : 3;
+    const penaltyCount = rules.penaltyCount !== undefined ? rules.penaltyCount : 3;
     const totalCount = ranked.length;
 
-    const midTierTitles = ['⚡ 战力爆棚', '🔥 攻防兼备', '🎯 渐入佳境', '🏸 蓄势待发', '💫 战力在线', '🚀 势头强劲'];
+    const midTierTitles = ['⚡ 稳步上分', '🔥 稳中求进', '🎯 蓄势待发', '🏸 渐入佳境', '💫 战力在线', '🚀 势头强劲'];
     let midIdx = 0;
 
     ranked.forEach((p, idx) => {
       p.rank = idx + 1;
       const isVip = vipList.some(v => v === p.name.toLowerCase());
-      if (isVip && idx < (rules.rewardCount || 3)) {
+      if (completedMatches === 0) {
+        p.statusType = 'pending'; p.statusLabel = '赛前就绪';
+      } else if (isVip && idx < rules.rewardCount) {
         p.statusType = 'vip'; p.statusLabel = '👑 荣誉榜首';
       } else if (rewardQuota > 0) {
-        p.statusType = 'tea'; p.statusLabel = `🏆 尊享${itemLabel}`; rewardQuota--;
+        p.statusType = 'tea';
+        p.statusLabel = (idx === 0) ? `🏆 登顶${itemLabel}` : `🎁 尊享${itemLabel}`;
+        rewardQuota--;
       } else if (penaltyCount > 0 && totalCount > penaltyCount && idx >= totalCount - penaltyCount) {
-        p.statusType = 'sponsor'; p.statusLabel = `🎁 豪气买单`;
+        p.statusType = 'sponsor'; p.statusLabel = `🎁 ${itemLabel}赞助`;
       } else {
-        p.statusType = 'safe'; p.statusLabel = midTierTitles[midIdx % midTierTitles.length]; midIdx++;
+        p.statusType = 'safe';
+        p.statusLabel = (p.diff > 0 && p.losses > p.wins) ? '💪 尽力局战神' : midTierTitles[midIdx % midTierTitles.length];
+        midIdx++;
       }
     });
 
-    return { ranked, itemLabel };
+    return { ranked, itemLabel, completedMatches };
   }
 
   function renderLeaderboard() {
@@ -520,7 +525,7 @@
   }
 
   /* ==========================================================================
-     ⏱️ 赛程比分渲染与球星追踪
+     ⏱️ 赛程比分流水与球星多选追踪
      ========================================================================== */
   function renderSchedule() {
     const chipsEl = document.getElementById('filterChipsContainer');
@@ -603,61 +608,464 @@
   }
 
   /* ==========================================================================
-     📸 实时生成当期 9:16 超清翡翠极光战报海报
+     📸 【100% 满血版】图 2 同款 9:16 高定深绿翡翠极光战报海报生成引擎
      ========================================================================== */
   async function generateAndDisplayPoster() {
-    const { ranked } = calculateStats();
+    if (!currentSeasonData) return;
+    const { ranked, itemLabel } = calculateStats();
     if (ranked.length === 0) return;
 
-    const width = 1080, height = 1920;
+    const width = 1080;
+    const height = 1920;
     const canvas = document.createElement('canvas');
-    canvas.width = width; canvas.height = height;
+    canvas.width = width;
+    canvas.height = height;
     const ctx = canvas.getContext('2d');
 
-    // 背景极光
-    const bgGrad = ctx.createRadialGradient(width/2, height*0.1, 40, width/2, height*0.5, width*0.95);
-    bgGrad.addColorStop(0, '#065f46'); bgGrad.addColorStop(0.55, '#042f2e'); bgGrad.addColorStop(1, '#021e17');
-    ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, width, height);
+    const rulesCfg = currentSeasonData.rulesConfig || {};
+    const rewardCount = rulesCfg.rewardCount !== undefined ? rulesCfg.rewardCount : 3;
+    const penaltyCount = rulesCfg.penaltyCount !== undefined ? rulesCfg.penaltyCount : 3;
 
-    // 头部文字
+    // 1. 深绿极光底色
+    const bgGrad = ctx.createRadialGradient(width / 2, height * 0.1, 40, width / 2, height * 0.5, width * 0.95);
+    bgGrad.addColorStop(0, '#065f46');
+    bgGrad.addColorStop(0.55, '#042f2e');
+    bgGrad.addColorStop(1, '#021e17');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, width, height);
+
+    // 2. 双层柔光微晶氛围 (Ambient Bloom)
+    ctx.save();
+    ctx.translate(width / 2, -20);
+    ctx.scale(1.3, 0.75);
+    const ambientBloomGrad = ctx.createRadialGradient(0, 0, 40, 0, 0, 680);
+    ambientBloomGrad.addColorStop(0.00, 'rgba(52, 211, 153, 0.13)');
+    ambientBloomGrad.addColorStop(0.28, 'rgba(16, 185, 129, 0.07)');
+    ambientBloomGrad.addColorStop(0.65, 'rgba(4, 47, 46, 0.02)');
+    ambientBloomGrad.addColorStop(1.00, 'rgba(4, 47, 46, 0)');
+    ctx.fillStyle = ambientBloomGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, 680, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 3. Logo 绘制
+    const headerTopY = 54;
+    const logoCenterY = headerTopY + 44;
+    let logoDrawn = false;
+    const activeLogoData = currentSeasonData.customTopLogo;
+
+    if (activeLogoData) {
+      try {
+        const logoImg = new Image();
+        await new Promise((res, rej) => { logoImg.onload = res; logoImg.onerror = rej; logoImg.src = activeLogoData; });
+        const scale = Math.min(280 / logoImg.naturalWidth, 88 / logoImg.naturalHeight);
+        const dw = logoImg.naturalWidth * scale, dh = logoImg.naturalHeight * scale;
+        ctx.drawImage(logoImg, (width - dw) / 2, logoCenterY - dh / 2, dw, dh);
+        logoDrawn = true;
+      } catch (e) { logoDrawn = false; }
+    }
+
+    if (!logoDrawn) {
+      ctx.save();
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') ctx.roundRect((width - 64) / 2, logoCenterY - 32, 64, 64, 16);
+      else ctx.rect((width - 64) / 2, logoCenterY - 32, 64, 64);
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.25)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.font = '34px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('🏸', width / 2, logoCenterY);
+      ctx.restore();
+    }
+
+    // 4. 品牌大标题与口号 (带双翼流线)
+    const brandName = (currentSeasonData.texts?.brandName || '球个乐羽毛球').replace(/<[^>]+>/g, '').trim();
+    const brandTitleY = headerTopY + 118;
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const titleGrad = ctx.createLinearGradient(0, brandTitleY - 20, 0, brandTitleY + 20);
+    titleGrad.addColorStop(0, '#ffffff'); titleGrad.addColorStop(0.6, '#ecfdf5'); titleGrad.addColorStop(1, '#a7f3d0');
+    ctx.fillStyle = titleGrad;
+    ctx.font = '800 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 3;
+    ctx.fillText(brandName, width / 2, brandTitleY);
+    ctx.restore();
+
+    const slogan = (currentSeasonData.texts?.brandSlogan || '⚡ 挥拍充气 · 上班发力').replace(/<[^>]+>/g, '').trim();
+    const sloganY = headerTopY + 162;
+    ctx.save();
+    ctx.font = '600 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    const sloganW = ctx.measureText(slogan).width;
+    const sloganGrad = ctx.createLinearGradient(width / 2 - sloganW / 2, 0, width / 2 + sloganW / 2, 0);
+    sloganGrad.addColorStop(0, '#fef08a'); sloganGrad.addColorStop(1, '#f59e0b');
+    ctx.fillStyle = sloganGrad; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(slogan, width / 2, sloganY);
+
+    const wingW = 54, wingGap = 14;
+    const leftWingStart = width / 2 - sloganW / 2 - wingGap;
+    const rightWingStart = width / 2 + sloganW / 2 + wingGap;
+
+    const leftGrad = ctx.createLinearGradient(leftWingStart - wingW, 0, leftWingStart, 0);
+    leftGrad.addColorStop(0, 'rgba(253, 224, 71, 0)'); leftGrad.addColorStop(1, 'rgba(253, 224, 71, 0.75)');
+    ctx.strokeStyle = leftGrad; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(leftWingStart - wingW, sloganY); ctx.lineTo(leftWingStart, sloganY); ctx.stroke();
+
+    const rightGrad = ctx.createLinearGradient(rightWingStart, 0, rightWingStart + wingW, 0);
+    rightGrad.addColorStop(0, 'rgba(253, 224, 71, 0.75)'); rightGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+    ctx.strokeStyle = rightGrad; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(rightWingStart, sloganY); ctx.lineTo(rightWingStart + wingW, sloganY); ctx.stroke();
+    ctx.restore();
+
+    // 5. 奖惩契约与顺延批注
+    const contractCenterY = sloganY + 38;
+    const actualHitVips = ranked.filter(p => p.statusType === 'vip').map(p => p.name);
+    const deferNotice = actualHitVips.length > 0 ? ` (${actualHitVips.join('、')}仅荣誉榜首·奖励顺延)` : '';
+
+    let mainRuleText = (rewardCount > 0 && penaltyCount > 0)
+      ? `本期奖惩规则 · 前 ${rewardCount} 位尊享${itemLabel}，末尾 ${penaltyCount} 位全额赞助`
+      : `本期赛后奖励 · 前 ${rewardCount} 位尊享${itemLabel}`;
+
+    ctx.save();
+    ctx.textBaseline = 'middle';
+    if (deferNotice) {
+      ctx.font = '700 17.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const mainW = ctx.measureText(mainRuleText).width;
+      ctx.font = '500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const deferW = ctx.measureText(deferNotice).width;
+      const startX = (width - (mainW + deferW)) / 2;
+
+      ctx.textAlign = 'left';
+      ctx.font = '700 17.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = '#fef08a'; ctx.fillText(mainRuleText, startX, contractCenterY);
+      ctx.font = '500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.78)'; ctx.fillText(deferNotice, startX + mainW, contractCenterY);
+    } else {
+      ctx.textAlign = 'center';
+      ctx.font = '700 17.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = '#fef08a'; ctx.fillText(mainRuleText, width / 2, contractCenterY);
+    }
+    ctx.restore();
+
+    const ruleRuleY = contractCenterY + 28;
+    ctx.save();
+    ctx.font = '500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = 'rgba(203, 213, 225, 0.72)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('积分排序规则：胜场数优先  ➔  净胜分优先  ➔  总得分优先', width / 2, ruleRuleY);
+    ctx.restore();
+
+    // 6. 右上角 3D 曜金立体勋章
     const rawEd = String(currentSeasonData.tournamentEdition || '1').replace(/\D/g, '') || '1';
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '800 38px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(currentSeasonData.texts?.brandName?.replace(/<[^>]+>/g, '') || '球个乐羽毛球', width/2, 172);
+    const sealPeriodText = `第 ${rawEd} 期`;
+    const now = new Date();
+    const sealDateStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
 
-    ctx.fillStyle = '#fef08a';
-    ctx.font = '600 16px sans-serif';
-    ctx.fillText(`⚡ 第 ${rawEd} 期多人轮转赛 · 战报复盘`, width/2, 215);
+    const drawLuxuryGoldSeal = (sealX, sealY, radius, periodText, dateText) => {
+      ctx.save();
+      ctx.translate(sealX, sealY);
 
-    // 绘制卡片
-    let curY = 320;
-    const baseH = Math.min(110, Math.floor(1100 / Math.max(6, ranked.length)));
-    const gap = 14;
+      const goldGrad = ctx.createLinearGradient(-radius, -radius, radius, radius);
+      goldGrad.addColorStop(0.00, '#FFE8A3'); goldGrad.addColorStop(0.25, '#D4AF37');
+      goldGrad.addColorStop(0.50, '#FFF5D6'); goldGrad.addColorStop(0.75, '#996C16');
+      goldGrad.addColorStop(1.00, '#E6C265');
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      const emeraldInnerGrad = ctx.createRadialGradient(0, -15, 10, 0, 0, radius);
+      emeraldInnerGrad.addColorStop(0.00, '#044233'); emeraldInnerGrad.addColorStop(0.70, '#02261d'); emeraldInnerGrad.addColorStop(1.00, '#01150f');
+      ctx.fillStyle = emeraldInnerGrad; ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 232, 163, 0.075)'; ctx.lineWidth = 0.8;
+      for (let i = 0; i < 24; i++) {
+        const a = (i * Math.PI * 2) / 24;
+        ctx.beginPath(); ctx.moveTo(Math.cos(a)*16, Math.sin(a)*16); ctx.lineTo(Math.cos(a)*(radius-18), Math.sin(a)*(radius-18)); ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(212, 175, 55, 0.5)'; ctx.shadowBlur = 18;
+      ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = goldGrad; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.restore();
+
+      for (let i = 0; i < 48; i++) {
+        const a = (i * Math.PI * 2) / 48;
+        ctx.beginPath(); ctx.arc(Math.cos(a)*(radius-7), Math.sin(a)*(radius-7), 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFE5A3'; ctx.fill();
+      }
+
+      ctx.beginPath(); ctx.arc(0, 0, radius - 14, 0, Math.PI * 2); ctx.strokeStyle = goldGrad; ctx.lineWidth = 1.6; ctx.stroke();
+
+      const shuttleSvgD = 'M955.943385 504.713846c-13.508923-7.483077-48.836923-11.106462-70.025847-12.642461 17.211077-23.906462-19.062154-92.947692-23.867076-97.713231-4.253538-4.253538-59.785846-33.673846-88.615385-27.569231 6.025846-28.908308-23.355077-84.361846-27.648-88.615385-4.332308-4.332308-59.785846-33.673846-88.615385-27.56923 6.025846-28.908308-23.355077-84.361846-27.56923-88.694154-4.844308-4.844308-75.736615-42.062769-98.697847-23.04-1.102769-21.307077-4.135385-57.186462-11.657846-70.813539-11.067077-19.849846-52.105846-53.956923-70.537846 1.654154L228.509538 595.101538l1.772308-1.851076 24.812308 24.812307 84.086154-133.513846 28.356923 28.356923-87.433846 130.166154 17.526153 17.486769 100.233847-117.366154 27.726769 27.687385-103.424 114.136615 16.659692 16.580923 114.215385-103.424 27.608615 27.805539-117.366154 100.273231 17.447385 17.447384 130.284308-87.433846 28.435692 28.435692-133.632 84.007385 24.891077 24.930462-1.811692 1.772307 525.430153-220.16c55.532308-18.432 21.464615-59.549538 1.575385-70.537846z';
+      ctx.save();
+      ctx.translate(0, -34);
+      ctx.scale(27/1024, 27/1024);
+      ctx.translate(-500, -600);
+      const shuttlePath = new Path2D(shuttleSvgD);
+      ctx.fillStyle = goldGrad; ctx.shadowColor = 'rgba(255, 232, 163, 0.45)'; ctx.shadowBlur = 8;
+      ctx.fill(shuttlePath);
+      ctx.restore();
+
+      ctx.save();
+      ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = goldGrad; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.75)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+      ctx.fillText(periodText, 0, 10);
+      ctx.restore();
+
+      ctx.save();
+      ctx.font = '600 10px "Helvetica Neue", Arial, sans-serif';
+      ctx.fillStyle = 'rgba(255, 236, 174, 0.88)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(dateText, 0, 37);
+      ctx.restore();
+
+      ctx.restore();
+    };
+
+    drawLuxuryGoldSeal(915, 168, 92, sealPeriodText, sealDateStr);
+
+    // 7. 瑞士网格轴线与动态卡片流
+    const AXIS_RANK_C = 88;
+    const AXIS_NAME_L = 155;
+    const AXIS_WINLOSS_R = 475;
+    const AXIS_DIFF_R = 675;
+    const AXIS_HONOR_C = 875;
+
+    const N = ranked.length;
+    const targetDockY = height - 272 - 18;
+    const availableTop = ruleRuleY + 30;
+    const availableBottom = targetDockY - 36;
+    const totalAvailableSpace = availableBottom - availableTop;
+
+    const thBoxH = 34;
+    const thToCardGap = 12;
+
+    let rGap = 16, baseHeight = 98;
+    if (N <= 6) { rGap = 26; baseHeight = 132; }
+    else if (N === 7) { rGap = 22; baseHeight = 120; }
+    else if (N === 8) { rGap = 18; baseHeight = 112; }
+    else if (N === 9) { rGap = 16; baseHeight = 104; }
+    else if (N === 10) { rGap = 14; baseHeight = 96; }
+    else if (N === 11) { rGap = 12; baseHeight = 88; }
+    else if (N === 12) { rGap = 11; baseHeight = 84; }
+
+    const totalCardsH = (N * baseHeight) + ((N - 1) * rGap);
+    const centerOffset = Math.max(0, Math.floor((totalAvailableSpace - (thBoxH + thToCardGap + totalCardsH)) / 2));
+    const thBoxY = availableTop + centerOffset;
+    const thCenterY = thBoxY + thBoxH / 2;
+
+    const cardWidth = 1010;
+    const cardX = (width - cardWidth) / 2;
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+    ctx.font = '600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center'; ctx.fillText('排名', AXIS_RANK_C, thCenterY);
+    ctx.textAlign = 'left'; ctx.fillText('球友', AXIS_NAME_L, thCenterY);
+    ctx.textAlign = 'right'; ctx.fillText('胜 - 负', AXIS_WINLOSS_R, thCenterY);
+    ctx.textAlign = 'right'; ctx.fillText('净胜分 (得-失)', AXIS_DIFF_R, thCenterY);
+    ctx.textAlign = 'center'; ctx.fillText('本轮奖励', AXIS_HONOR_C, thCenterY);
+    ctx.restore();
+
+    let curY = thBoxY + thBoxH + thToCardGap;
+    const uniformRadius = 18;
 
     ranked.forEach((p, idx) => {
-      ctx.fillStyle = (idx === 0) ? 'rgba(245, 158, 11, 0.25)' : 'rgba(255, 255, 255, 0.08)';
-      ctx.strokeStyle = (idx === 0) ? '#fde047' : 'rgba(255, 255, 255, 0.15)';
-      ctx.lineWidth = (idx === 0) ? 2 : 1;
-      
+      ctx.save();
+      const isVipPerson = (p.statusType === 'vip');
+      const isRank1 = (idx === 0);
+      const isSponsor = (p.statusType === 'sponsor');
+      const isTeaWinner = (p.statusType === 'tea');
+      const isDeferredWinner = (isTeaWinner && idx >= rewardCount);
+      const rHeight = baseHeight;
+      const rowCenterY = Math.round(curY + rHeight / 2);
+
+      let cardGradStart, cardGradEnd, borderStrokeColor = 'rgba(255, 255, 255, 0.1)', borderWidth = 1.2;
+
+      if (isRank1 && isTeaWinner) {
+        cardGradStart = '#9a4708'; cardGradEnd = '#ba5d0c';
+        borderStrokeColor = '#fde047'; borderWidth = 2.2;
+        ctx.shadowColor = 'rgba(250, 204, 21, 0.42)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 4;
+      } else if (isTeaWinner) {
+        cardGradStart = '#853808'; cardGradEnd = '#9c4309';
+        borderStrokeColor = 'rgba(253, 224, 71, 0.68)'; borderWidth = 1.4;
+        ctx.shadowColor = 'rgba(245, 158, 11, 0.22)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 2;
+      } else if (isVipPerson) {
+        cardGradStart = 'rgba(226, 232, 240, 0.22)'; cardGradEnd = 'rgba(148, 163, 184, 0.10)';
+        borderStrokeColor = 'rgba(226, 232, 240, 0.75)'; borderWidth = 1.8;
+      } else if (isSponsor) {
+        cardGradStart = 'rgba(220, 38, 38, 0.18)'; cardGradEnd = 'rgba(185, 28, 28, 0.08)';
+        borderStrokeColor = 'rgba(248, 113, 113, 0.45)'; borderWidth = 1.4;
+      } else {
+        const isEven = (idx % 2 === 0);
+        cardGradStart = isEven ? 'rgba(255, 255, 255, 0.07)' : 'rgba(255, 255, 255, 0.035)';
+        cardGradEnd = isEven ? 'rgba(255, 255, 255, 0.04)' : 'rgba(255, 255, 255, 0.015)';
+        borderStrokeColor = isEven ? 'rgba(255, 255, 255, 0.11)' : 'rgba(255, 255, 255, 0.07)';
+      }
+
       ctx.beginPath();
-      if (typeof ctx.roundRect === 'function') ctx.roundRect(40, curY, width - 80, baseH, 16);
-      else ctx.rect(40, curY, width - 80, baseH);
-      ctx.fill(); ctx.stroke();
+      if (typeof ctx.roundRect === 'function') ctx.roundRect(cardX, curY, cardWidth, rHeight, uniformRadius);
+      else ctx.rect(cardX, curY, cardWidth, rHeight);
+      ctx.closePath();
 
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 24px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText(`${p.rank}. ${p.name}`, 80, curY + baseH/2 + 8);
+      const cGrad = ctx.createLinearGradient(cardX, curY, cardX + cardWidth, curY + rHeight);
+      cGrad.addColorStop(0, cardGradStart); cGrad.addColorStop(1, cardGradEnd);
+      ctx.fillStyle = cGrad; ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = borderStrokeColor; ctx.lineWidth = borderWidth; ctx.stroke();
 
-      ctx.font = '600 20px monospace'; ctx.textAlign = 'right';
-      ctx.fillText(`${p.wins}胜 ${p.losses}负  (净胜 ${p.diff > 0 ? '+' : ''}${p.diff})`, width - 80, curY + baseH/2 + 8);
+      if (isVipPerson) {
+        ctx.beginPath(); ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.moveTo(cardX + 3, curY + 12); ctx.lineTo(cardX + 3, curY + rHeight - 12); ctx.stroke();
+      }
+      if (isSponsor) {
+        ctx.beginPath(); ctx.strokeStyle = 'rgba(248, 113, 113, 0.85)'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+        ctx.moveTo(cardX + 3, curY + 12); ctx.lineTo(cardX + 3, curY + rHeight - 12); ctx.stroke();
+      }
 
-      curY += baseH + gap;
+      ctx.textBaseline = 'middle';
+      const badgeRadius = Math.min(22, Math.floor(rHeight * 0.23));
+
+      if (idx < 3) {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(AXIS_RANK_C, rowCenterY, badgeRadius, 0, Math.PI * 2);
+        let metalGrad = ctx.createLinearGradient(AXIS_RANK_C, rowCenterY - badgeRadius, AXIS_RANK_C, rowCenterY + badgeRadius);
+        let textColor = '#ffffff';
+        if (idx === 0) {
+          metalGrad.addColorStop(0, '#fef9c3'); metalGrad.addColorStop(0.4, '#facc15'); metalGrad.addColorStop(1, '#b45309');
+          textColor = '#78350f';
+        } else if (idx === 1) {
+          metalGrad.addColorStop(0, '#ffffff'); metalGrad.addColorStop(0.5, '#f1f5f9'); metalGrad.addColorStop(1, '#cbd5e1');
+          textColor = '#1e293b';
+        } else {
+          metalGrad.addColorStop(0, '#ffedd5'); metalGrad.addColorStop(0.5, '#fb923c'); metalGrad.addColorStop(1, '#9a3412');
+          textColor = '#431407';
+        }
+        ctx.fillStyle = metalGrad; ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.fillStyle = textColor; ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center'; ctx.fillText(`${p.rank}`, AXIS_RANK_C, rowCenterY);
+        ctx.restore();
+      } else if (isDeferredWinner) {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(AXIS_RANK_C, rowCenterY, badgeRadius, 0, Math.PI * 2);
+        let defGrad = ctx.createLinearGradient(AXIS_RANK_C, rowCenterY - badgeRadius, AXIS_RANK_C, rowCenterY + badgeRadius);
+        defGrad.addColorStop(0, '#78350f'); defGrad.addColorStop(1, '#451a03');
+        ctx.fillStyle = defGrad; ctx.fill();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#fef08a'; ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center'; ctx.fillText(`${p.rank}`, AXIS_RANK_C, rowCenterY);
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'; ctx.textAlign = 'center';
+        ctx.fillText(`${p.rank}`, AXIS_RANK_C, rowCenterY);
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.textAlign = 'left'; ctx.fillStyle = isVipPerson ? '#f1f5f9' : '#ffffff';
+      ctx.font = '600 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
+      ctx.fillText(p.name, AXIS_NAME_L, rowCenterY);
+      ctx.restore();
+
+      ctx.save();
+      ctx.textAlign = 'right'; ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.fillText(`${p.wins} - ${p.losses}`, AXIS_WINLOSS_R, rowCenterY);
+      ctx.restore();
+
+      const diffVal = p.diff;
+      ctx.save();
+      ctx.textAlign = 'right'; ctx.font = '700 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace';
+      ctx.fillStyle = diffVal > 0 ? '#fde047' : (diffVal < 0 ? '#fca5a5' : 'rgba(255,255,255,0.85)');
+      ctx.fillText(`${diffVal > 0 ? '+' : ''}${diffVal}`, AXIS_DIFF_R, rowCenterY);
+      ctx.restore();
+
+      let badgeTextColor = 'rgba(255, 255, 255, 0.75)';
+      if (isVipPerson) badgeTextColor = '#e2e8f0';
+      else if (isTeaWinner) badgeTextColor = '#ffffff';
+      else if (isSponsor) badgeTextColor = '#fca5a5';
+      else badgeTextColor = 'rgba(203, 213, 225, 0.65)';
+
+      ctx.save();
+      ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
+      ctx.fillStyle = badgeTextColor; ctx.textAlign = 'center';
+      ctx.fillText(p.statusLabel, AXIS_HONOR_C, rowCenterY);
+      ctx.restore();
+
+      ctx.restore();
+      curY += rHeight + rGap;
     });
 
-    // 底部文字
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-    ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('思之所向·行之必达 · © 2026 SODA—达！', width/2, height - 40);
+    // 8. 底部高定微晶悬浮舱 (光学标靶 + 二维码)
+    const dockW = 324;
+    const dockH = 272;
+    const dockX = (width - dockW) / 2;
+    const dockY = height - dockH - 18;
+
+    ctx.save();
+    const dockGlow = ctx.createRadialGradient(width / 2, dockY + dockH / 2, 40, width / 2, dockY + dockH / 2, dockW * 0.7);
+    dockGlow.addColorStop(0, 'rgba(52, 211, 153, 0.16)'); dockGlow.addColorStop(0.7, 'rgba(16, 185, 129, 0.04)'); dockGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = dockGlow; ctx.fillRect(dockX - 40, dockY - 30, dockW + 80, dockH + 60);
+
+    ctx.save();
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') ctx.roundRect(dockX, dockY, dockW, dockH, 20);
+    else ctx.rect(dockX, dockY, dockW, dockH);
+    ctx.closePath();
+
+    const dockGrad = ctx.createLinearGradient(dockX, dockY, dockX, dockY + dockH);
+    dockGrad.addColorStop(0.00, 'rgba(3, 44, 34, 0.88)'); dockGrad.addColorStop(0.65, 'rgba(2, 28, 22, 0.94)'); dockGrad.addColorStop(1.00, 'rgba(1, 18, 14, 0.98)');
+    ctx.fillStyle = dockGrad; ctx.shadowColor = 'rgba(0, 0, 0, 0.65)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6; ctx.fill();
+
+    ctx.shadowColor = 'transparent';
+    const borderGrad = ctx.createLinearGradient(dockX, dockY, dockX + dockW, dockY + dockH);
+    borderGrad.addColorStop(0.0, 'rgba(255, 232, 163, 0.75)'); borderGrad.addColorStop(0.5, 'rgba(52, 211, 153, 0.35)'); borderGrad.addColorStop(1.0, 'rgba(212, 175, 55, 0.6)');
+    ctx.strokeStyle = borderGrad; ctx.lineWidth = 1; ctx.stroke();
+    ctx.restore();
+
+    const qrSize = 184;
+    const qrX = (width - qrSize) / 2;
+    const qrY = dockY + 18;
+
+    try {
+      const qrImg = new Image();
+      await new Promise((res, rej) => {
+        qrImg.onload = res; qrImg.onerror = rej;
+        const fallbackQrSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M10 10h30v30h-30z M16 16v18h18v-18z M22 22h6v6h-6z M60 10h30v30h-30z M66 16v18h18v-18z M72 22h6v6h-6z M10 60h30v30h-30z M16 66v18h18v-18z M22 72h6v6h-6z M46 12h8v8h-8z M46 26h8v8h-8z M12 46h8v8h-8z M26 46h8v8h-8z M46 46h8v8h-8z M60 46h12v6h-12z M78 46h12v6h-12z M46 60h8v12h-8z M46 78h8v12h-8z M60 60h8v8h-8z M74 60h8v8h-8z M66 74h8v8h-8z M80 74h10v16h-10z M60 84h12v6h-12z' fill='%2334d399'/><circle cx='50' cy='50' r='10' fill='none' stroke='%23fde047' stroke-width='2'/></svg>";
+        qrImg.src = currentSeasonData.customPosterQr || fallbackQrSvg;
+      });
+      ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
+    } catch (e) {}
+
+    // 精密光学四角钛金标靶
+    ctx.save();
+    const reticlePad = 8, rLen = 14;
+    const rX1 = qrX - reticlePad, rY1 = qrY - reticlePad, rX2 = qrX + qrSize + reticlePad, rY2 = qrY + qrSize + reticlePad;
+    ctx.strokeStyle = '#FFE5A3'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(rX1, rY1 + rLen); ctx.lineTo(rX1, rY1); ctx.lineTo(rX1 + rLen, rY1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(rX2 - rLen, rY1); ctx.lineTo(rX2, rY1); ctx.lineTo(rX2, rY1 + rLen); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(rX1, rY2 - rLen); ctx.lineTo(rX1, rY2); ctx.lineTo(rX1 + rLen, rY2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(rX2 - rLen, rY2); ctx.lineTo(rX2, rY2); ctx.lineTo(rX2, rY2 - rLen); ctx.stroke();
+    ctx.restore();
+
+    const divY = qrY + qrSize + 15;
+    const divLineGrad = ctx.createLinearGradient(dockX + 35, divY, dockX + dockW - 35, divY);
+    divLineGrad.addColorStop(0.0, 'rgba(212, 175, 55, 0)'); divLineGrad.addColorStop(0.5, 'rgba(255, 232, 163, 0.45)'); divLineGrad.addColorStop(1.0, 'rgba(212, 175, 55, 0)');
+    ctx.beginPath(); ctx.moveTo(dockX + 35, divY); ctx.lineTo(dockX + dockW - 35, divY); ctx.strokeStyle = divLineGrad; ctx.lineWidth = 0.8; ctx.stroke();
+
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = '#FFFFFF'; ctx.letterSpacing = '0.6px';
+    ctx.fillText('长按识别二维码 · 查看完整赛程与比分', width / 2, divY + 23);
+    ctx.restore();
+
+    ctx.restore();
 
     const dataUrl = canvas.toDataURL('image/png');
     document.getElementById('posterImgTag').src = dataUrl;
