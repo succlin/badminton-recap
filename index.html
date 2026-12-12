@@ -301,7 +301,7 @@
 </div>
 
 <script>
-  let discoveredSeasons = []; // [{ id: 1, title: '第 1 期', data: {...} }]
+  let discoveredSeasons = [];
   let currentSeasonData = null;
   let activeFilterPlayers = new Set();
 
@@ -310,52 +310,47 @@
   };
 
   /* ==========================================================================
-     🔍 智能温和嗅探引擎 (从第1期往上连续嗅探，遇2次空隙安全收敛停止，0报红)
+     🔍 宽幅全域并发扫描引擎 (1 ~ 30 期并行秒测，起点非1或有跳期均可100%识别)
      ========================================================================== */
   async function runAutoSeasonDiscovery() {
     const statusHint = document.getElementById('seasonStatusHint');
     const selectEl = document.getElementById('seasonSelect');
     discoveredSeasons = [];
 
-    let probeIdx = 1;
-    let consecutiveFails = 0;
+    // 🎯 扫描 1 到 30 期（无论从第 4 期还是任意数字开始，全部并发嗅探）
+    const maxScan = 30;
+    const probePromises = [];
 
-    while (consecutiveFails < 2 && probeIdx <= 100) {
-      try {
-        const res = await fetch(`./data/season-${probeIdx}.json`, { cache: 'no-cache' });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && (data.schedule || data.roster)) {
-            const rawEd = String(data.tournamentEdition || probeIdx).replace(/\D/g, '') || String(probeIdx);
-            discoveredSeasons.push({
-              id: probeIdx,
-              title: `第 ${rawEd} 期`,
-              data: data
-            });
-            consecutiveFails = 0;
-          } else {
-            consecutiveFails++;
-          }
-        } else {
-          consecutiveFails++;
-        }
-      } catch (e) {
-        consecutiveFails++;
-      }
-      probeIdx++;
+    for (let i = 1; i <= maxScan; i++) {
+      probePromises.push(
+        fetch(`/data/season-${i}.json`, { cache: 'no-cache' })
+          .then(async res => {
+            if (!res.ok) return null;
+            const data = await res.json();
+            if (data && (data.schedule || data.roster)) {
+              const rawEd = String(data.tournamentEdition || i).replace(/\D/g, '') || String(i);
+              return { id: i, title: `第 ${rawEd} 期`, data: data };
+            }
+            return null;
+          })
+          .catch(() => null)
+      );
     }
+
+    const results = await Promise.all(probePromises);
+    discoveredSeasons = results.filter(Boolean);
 
     if (discoveredSeasons.length === 0) {
       if (selectEl) selectEl.innerHTML = `<option value="">⚠️ 暂未检测到 data/ 存档</option>`;
-      if (statusHint) statusHint.innerText = '请上传 season-1.json';
-      alert('💡 提示：尚未在 data/ 目录下检测到历史赛况！\n请将主看板导出的 season-1.json 放入 data/ 文件夹中并提交。');
+      if (statusHint) statusHint.innerText = '请上传 season-x.json';
+      alert('💡 提示：尚未在 data/ 目录下检测到历史赛况！\n请将主看板导出的 season-x.json 放入 data/ 文件夹中并提交。');
       return;
     }
 
-    // 默认倒序排布（最新期置顶）
+    // 默认倒序排列（最高期/最新期排在第一个）
     discoveredSeasons.sort((a, b) => b.id - a.id);
 
-    // 检查 URL 参数是否显式指定期数 (例如 ?season=1)
+    // 检查 URL 是否带参 (如 ?season=4)
     const urlParams = new URLSearchParams(window.location.search);
     const targetSeasonId = parseInt(urlParams.get('season'), 10);
 
@@ -374,7 +369,7 @@
       selectEl.value = defaultItem.id;
     }
 
-    if (statusHint) statusHint.innerText = `共归档 ${discoveredSeasons.length} 期`;
+    if (statusHint) statusHint.innerText = `已归档 ${discoveredSeasons.length} 期`;
 
     loadSeason(defaultItem.id);
   }
