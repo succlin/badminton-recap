@@ -212,11 +212,11 @@
       margin-top: 12px;
       display: flex;
       align-items: center;
-      background: rgba(0, 0, 0, 0.26);
-      border: 1px solid rgba(52, 211, 153, 0.28);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(52, 211, 153, 0.35);
       border-radius: 99px;
-      padding: 5px 12px 5px 8px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.2);
+      padding: 5px 14px 5px 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 14px rgba(0, 0, 0, 0.22);
       overflow: hidden;
       user-select: none;
     }
@@ -229,10 +229,10 @@
       color: #ffffff;
       font-size: 11px;
       font-weight: 900;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 99px;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
       flex-shrink: 0;
       letter-spacing: 0.5px;
       z-index: 2;
@@ -241,10 +241,10 @@
     .marquee-track-mask {
       flex: 1;
       overflow: hidden;
-      margin-left: 10px;
+      margin-left: 12px;
       position: relative;
-      mask-image: linear-gradient(90deg, transparent 0%, black 3%, black 97%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 3%, black 97%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,1) 8%, rgba(0,0,0,1) 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,1) 8%, rgba(0,0,0,1) 92%, transparent 100%);
     }
 
     .marquee-track {
@@ -320,24 +320,24 @@
       vertical-align: middle;
     }
 
-    /* =================== 📱 行业顶级吸顶分段式 TAB 控制器 =================== */
+    /* =================== 📱 行业顶级吸顶分段式 TAB 控制器 (极简一体化) =================== */
     .segmented-tab-sticky-wrap {
       position: sticky;
       top: 8px;
       z-index: 99;
-      margin-bottom: 14px;
-      padding: 2px 0;
+      margin-bottom: 12px;
+      padding: 0 2px;
     }
 
     .segmented-tab-bar {
       display: flex;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 14px;
-      padding: 4px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      background: rgba(241, 245, 249, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(203, 213, 225, 0.7);
+      border-radius: 12px;
+      padding: 3px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
       gap: 4px;
     }
 
@@ -345,17 +345,16 @@
       flex: 1;
       border: none;
       background: transparent;
-      padding: 9px 8px;
-      border-radius: 10px;
-      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #64748b;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
@@ -364,29 +363,15 @@
       transform: scale(0.98);
     }
 
-    /* 激活态：深墨翡翠微晶高光药丸 */
+    /* 激活态：深墨翡翠高定微晶滑块 */
     .seg-tab-btn.active {
       background: linear-gradient(135deg, #065f46 0%, #042f2e 100%);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-
-    .seg-tab-badge {
-      font-size: 11px;
       font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 99px;
-      background: rgba(16, 185, 129, 0.16);
-      color: #047857;
-      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(6, 95, 70, 0.26);
     }
 
-    .seg-tab-btn.active .seg-tab-badge {
-      background: rgba(253, 224, 71, 0.25);
-      color: #fde047;
-    }
-
-    /* 双模面板切换与平滑入场动效 */
+    /* 双模面板切换动效 */
     .recap-tab-panel {
       display: none;
       animation: tabFadeIn 0.22s ease-out;
@@ -460,112 +445,213 @@
       border-bottom: 1px solid #f1f5f9;
     }
 
+    /* 💡 球星追踪：单行横滑无滚动条极简滑轨 (解放首屏高度) */
     .filter-chips {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       gap: 6px;
-      margin-bottom: 12px;
+      padding: 2px 2px 8px 2px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-chips::-webkit-scrollbar {
+      display: none;
     }
 
     .player-chip {
-      padding: 4px 10px;
-      border-radius: 99px;
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border-radius: 8px;
       font-size: 12px;
-      font-weight: 600;
-      background: #ffffff;
-      color: var(--text-main);
-      border: 1px solid #cbd5e1;
+      font-weight: 700;
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #e2e8f0;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.16s ease;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      white-space: nowrap;
     }
 
     .player-chip.active {
-      background: var(--primary);
+      background: #065f46;
       color: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+      border-color: #065f46;
+      box-shadow: 0 2px 6px rgba(6, 95, 70, 0.25);
     }
 
     .round-card {
       background: #ffffff;
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 11px 12px;
       border: 1px solid #e2e8f0;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
     }
 
     .round-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #e2e8f0;
     }
 
     .round-badge {
-      background: #e2e8f0;
-      color: #334155;
+      background: #065f46;
+      color: #ffffff;
       font-size: 11px;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 4px;
+      padding: 2.5px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
     }
 
-    .round-rest {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      font-weight: 600;
+    /* 💡 优化项 3：候场轮空灵动微标 */
+    .round-rest-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .round-rest-pill.rest {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .round-rest-pill.all {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
     }
 
+    /* 💡 优化项 2：赛事转播级对阵流水卡片 */
     .match-item {
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 6px;
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
+      gap: 8px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .match-item:last-child { margin-bottom: 0; }
-    .match-item.court-1 { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 3.5px solid var(--primary); }
-    .match-item.court-2 { background: var(--court2-bg); border: 1px solid var(--court2-border); border-left: 3.5px solid var(--court2); }
+    
+    .match-item.court-1 { 
+      background: #f8fafc; 
+      border: 1px solid #e2e8f0; 
+      border-left: 3.5px solid #10b981; 
+    }
+    .match-item.court-2 { 
+      background: #f8fafc; 
+      border: 1px solid #e2e8f0; 
+      border-left: 3.5px solid #0284c7; 
+    }
 
     .match-left {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       flex-wrap: wrap;
       flex: 1;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13px;
     }
 
-    .match-tag { font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
-    .court-1 .match-tag { background: #dcfce7; color: #15803d; }
-    .court-2 .match-tag { background: #e0f2fe; color: #0369a1; }
-
-    .team-t.win { color: #047857; font-weight: 800; }
-    .trophy-icon { font-size: 12px; margin-left: 2px; }
-    .vs-sep { font-size: 10px; color: var(--accent); margin: 0 3px; font-weight: 900; }
-
-    .score-badge {
-      padding: 2px 8px;
+    /* 场地专属标识标签 */
+    .match-court-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
       border-radius: 5px;
+      white-space: nowrap;
+    }
+    .match-item.court-1 .match-court-tag { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .match-item.court-2 .match-court-tag { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+
+    .match-vs-wrap {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px;
+      font-size: 13px;
+    }
+
+    .team-t {
+      font-weight: 700;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .team-t.win { color: #047857; font-weight: 800; }
+    .team-player-name { font-weight: 700; }
+    .team-sep-dot { color: #94a3b8; font-weight: 900; margin: 0 1px; font-size: 10px; }
+    .trophy-icon { font-size: 12px; margin-left: 2px; }
+    
+    .vs-tag {
+      font-size: 10px;
+      font-weight: 900;
+      color: #f59e0b;
+      margin: 0 4px;
+      letter-spacing: 0.5px;
+      background: #fffbeb;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid #fef3c7;
+    }
+
+    /* 待开赛与已完赛记分牌微晶样式 */
+    .score-badge {
+      padding: 3px 8px;
+      border-radius: 6px;
       font-size: 12px;
       font-weight: 800;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+      user-select: none;
     }
-    .score-badge.pending { color: #94a3b8; font-weight: 600; border-color: #e2e8f0; }
+    .score-badge.pending {
+      background: #f0fdf4;
+      border: 1px solid #a7f3d0;
+      color: #059669;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pending-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+    .score-badge.finished {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-size: 13px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .sc-val.win { color: #047857; font-weight: 900; }
+    .sc-val { color: #64748b; font-weight: 700; }
+    .sc-div { color: #cbd5e1; margin: 0 3px; font-weight: 700; }
 
-    body.has-filter .match-item { opacity: 0.22; transition: all 0.2s; }
+    body.has-filter .match-item { opacity: 0.2; transition: all 0.2s; }
     body.has-filter .match-item.is-highlighted {
       opacity: 1 !important;
-      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.2);
-      transform: scale(1.01);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+      transform: scale(1.015);
       background: #ffffff !important;
     }
 
@@ -674,11 +760,9 @@
     <div class="segmented-tab-bar">
       <button type="button" class="seg-tab-btn" id="tabBtnPoster" onclick="switchRecapTab('poster')">
         <span id="tabPosterText">📸 完赛战报</span>
-        <span class="seg-tab-badge">海报</span>
       </button>
       <button type="button" class="seg-tab-btn" id="tabBtnSchedule" onclick="switchRecapTab('schedule')">
         <span id="tabScheduleText">⏱️ 赛程复盘</span>
-        <span class="seg-tab-badge" id="scheduleTotalBadge">0场</span>
       </button>
     </div>
   </div>
@@ -700,7 +784,7 @@
         <span id="scheduleSectionTitle">⏱️ 终局全场对决流水</span>
         <span id="scheduleCourtDesc" style="font-size: 11.5px; font-weight: normal; color: var(--text-muted);"></span>
       </div>
-      <div style="font-size:12px; color:#64748b; margin-bottom:8px;">🔍 球星追踪 (支持多选高亮)：</div>
+      <div style="font-size:12px; color:#64748b; margin-bottom:6px;">🔍 球星追踪 (单手横滑·多选高亮)：</div>
       <div class="filter-chips" id="filterChipsContainer"></div>
       <div id="scheduleCardsContainer"></div>
     </div>
@@ -851,23 +935,8 @@
     renderFilterChips();
     renderScheduleCards();
 
-    // 6. 动态同步赛程 Tab 角标场次 (如 "22场")
-    updateTabBadgeCount();
-
-    // 7. 动态绘制并注入 1080×1920 海报
+    // 6. 动态绘制并注入 1080×1920 海报
     renderPosterImage();
-  }
-
-  function updateTabBadgeCount() {
-    const badgeEl = document.getElementById('scheduleTotalBadge');
-    if (!badgeEl || !currentSeasonData) return;
-
-    let matchCount = 0;
-    (currentSeasonData.schedule || []).forEach(r => {
-      if (r.m1) matchCount++;
-      if (r.m2) matchCount++;
-    });
-    badgeEl.innerText = `${matchCount}场`;
   }
 
   function renderHeaderBranding(data) {
@@ -1147,6 +1216,15 @@
       return;
     }
 
+    // 搭档高精点阵排版解析器 (如 "鹏鹏 · 芳舒")
+    const formatTeamHtml = (teamStr, isWin) => {
+      const players = extractPlayers(teamStr);
+      if (players.length <= 1) {
+        return `<span class="team-t ${isWin ? 'win' : ''}"><span class="team-player-name">${escapeHtml(teamStr)}</span></span>`;
+      }
+      return `<span class="team-t ${isWin ? 'win' : ''}">${players.map(p => `<span class="team-player-name">${escapeHtml(p)}</span>`).join('<span class="team-sep-dot">·</span>')}</span>`;
+    };
+
     const renderResultMatch = (match, cNum) => {
       if (!match) return '';
       const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
@@ -1158,27 +1236,35 @@
       return `
         <div class="match-item court-${cNum}" data-match-players="${escapeAttr(matchPlayers)}">
           <div class="match-left">
-            <span class="match-tag">第${match.num || 1}场</span>
-            <span class="team-t ${t1Win ? 'win' : ''}">${escapeHtml(match.t1)}</span>
-            ${t1Win ? '<span class="trophy-icon">🏆</span>' : ''}
-            <span class="vs-sep">VS</span>
-            <span class="team-t ${t2Win ? 'win' : ''}">${escapeHtml(match.t2)}</span>
-            ${t2Win ? '<span class="trophy-icon">🏆</span>' : ''}
+            <span class="match-court-tag">${cNum}号场·第${match.num || 1}场</span>
+            <div class="match-vs-wrap">
+              ${formatTeamHtml(match.t1, t1Win)}
+              ${t1Win ? '<span class="trophy-icon">🏆</span>' : ''}
+              <span class="vs-tag">VS</span>
+              ${formatTeamHtml(match.t2, t2Win)}
+              ${t2Win ? '<span class="trophy-icon">🏆</span>' : ''}
+            </div>
           </div>
-          <div class="score-badge ${hasScore ? '' : 'pending'}">
-            ${hasScore ? `${n1} : ${n2}` : '未赛'}
+          <div class="score-badge ${hasScore ? 'finished' : 'pending'}">
+            ${hasScore 
+              ? `<span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span><span class="sc-div">:</span><span class="sc-val ${t2Win ? 'win' : ''}">${n2}</span>` 
+              : '<span class="pending-dot"></span>待开赛'}
           </div>
         </div>
       `;
     };
 
     container.innerHTML = schedule.map(item => {
-      const restText = (item.rest && item.rest !== '全员上场') ? ('☕ 候场: ' + escapeHtml(item.rest)) : '⚡ 全员上场';
+      const isResting = (item.rest && item.rest !== '全员上场');
+      const restHtml = isResting 
+        ? `<span class="round-rest-pill rest">☕ 候场: ${escapeHtml(item.rest)}</span>`
+        : `<span class="round-rest-pill all">⚡ 全员上场</span>`;
+
       return `
         <div class="round-card">
           <div class="round-card-top">
             <span class="round-badge">第 ${item.round} 轮</span>
-            <span class="round-rest">${restText}</span>
+            ${restHtml}
           </div>
           ${renderResultMatch(item.m1, 1)}
           ${isSingle ? '' : renderResultMatch(item.m2, 2)}
