@@ -88,12 +88,38 @@
       transition: transform 0.2s ease;
     }
 
+    .season-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .season-archived-count {
       font-size: 11.5px;
       font-weight: 600;
       color: var(--text-muted);
       white-space: nowrap;
     }
+
+    /* 🏛️ 维度四：俱乐部名人堂入口微晶药丸 */
+    .fame-trigger-btn {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.2px solid #f59e0b;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 1px 3px rgba(245, 158, 11, 0.15);
+      transition: all 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .fame-trigger-btn:active { transform: scale(0.96); background: #fde68a; }
 
     /* =================== 头部主视觉横幅 (顶级翡翠极光) =================== */
     .header {
@@ -419,6 +445,44 @@
       text-align: center;
     }
 
+    /* 📋 维度一：海报极速分发操作栏 (复制微信群播报 + 保存高清海报) */
+    .poster-actions-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .poster-action-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .poster-action-btn.copy-btn {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1.5px solid #10b981;
+    }
+    .poster-action-btn.copy-btn:active { background: #d1fae5; transform: scale(0.98); }
+
+    .poster-action-btn.download-btn {
+      background: linear-gradient(135deg, #065f46 0%, #042f2e 100%);
+      color: #ffffff;
+      border: 1.5px solid #065f46;
+      box-shadow: 0 2px 8px rgba(6, 95, 70, 0.22);
+    }
+    .poster-action-btn.download-btn:active { transform: scale(0.98); background: #022c22; }
+
     .poster-img-wrap {
       border-radius: 14px;
       overflow: hidden;
@@ -531,6 +595,38 @@
       color: #047857;
     }
 
+    /* 🎯 维度三：球星专属本期战力雷达数据条 (朋友圈晒图利器) */
+    .spotlight-stats-ribbon {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 4px;
+      margin-bottom: 9px;
+    }
+
+    .s-stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .s-stat-num {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .s-stat-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
     /* 💡 轮次与赛事卡片：去胶囊化 · 人文赛事排版 */
     .round-card {
       background: #ffffff;
@@ -550,7 +646,6 @@
       border-bottom: 1px solid #f1f5f9;
     }
 
-    /* 纯文字轮次标题 (彻底告别绿色大药丸) */
     .round-title-text {
       font-size: 13.5px;
       font-weight: 800;
@@ -558,15 +653,12 @@
       letter-spacing: 0.3px;
     }
 
-    /* 纯文字候场/轮空提示 (彻底告别黄色大药丸) */
     .round-rest-text {
       font-size: 11.5px;
       font-weight: 500;
       color: #64748b;
     }
-    .round-rest-text.is-resting {
-      color: #b45309;
-    }
+    .round-rest-text.is-resting { color: #b45309; }
 
     /* 💡 对阵流水行：极简赛事转播排版 */
     .match-item {
@@ -583,13 +675,8 @@
     }
     .match-item:last-child { margin-bottom: 0; }
     
-    /* 仅保留左侧 3px 极细场地色彩标识线 */
-    .match-item.court-1 { 
-      border-left: 3px solid #10b981; 
-    }
-    .match-item.court-2 { 
-      border-left: 3px solid #0284c7; 
-    }
+    .match-item.court-1 { border-left: 3px solid #10b981; }
+    .match-item.court-2 { border-left: 3px solid #0284c7; }
 
     .match-left {
       display: flex;
@@ -600,7 +687,6 @@
       font-size: 13px;
     }
 
-    /* 场地索引微字阶 (纯文本 · 无底色胶囊) */
     .match-court-tag {
       font-size: 11px;
       font-weight: 700;
@@ -626,25 +712,11 @@
       align-items: center;
       gap: 2px;
     }
-    .team-t.win { 
-      color: #047857; 
-      font-weight: 800; 
-    }
-    .team-player-name { 
-      font-weight: 700; 
-    }
-    .team-sep-dot { 
-      color: #cbd5e1; 
-      font-weight: 900; 
-      margin: 0 1px; 
-      font-size: 10px; 
-    }
-    .trophy-icon { 
-      font-size: 12px; 
-      margin-left: 1px; 
-    }
+    .team-t.win { color: #047857; font-weight: 800; }
+    .team-player-name { font-weight: 700; }
+    .team-sep-dot { color: #cbd5e1; font-weight: 900; margin: 0 1px; font-size: 10px; }
+    .trophy-icon { font-size: 12px; margin-left: 1px; }
     
-    /* 纯文字 vs 标识 (彻底告别黄色方块盒) */
     .vs-tag {
       font-size: 11px;
       font-style: italic;
@@ -654,7 +726,22 @@
       user-select: none;
     }
 
-    /* 💡 Apple Sports 级电子比分 (纯等宽字阶 · 无外层多余药丸) */
+    /* 🔥 维度二：巅峰绝杀 / 关键一分轻量微晶勋标 */
+    .clutch-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 1px 4px;
+      border-radius: 4px;
+      margin-left: 3px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    /* 💡 Apple Sports 级电子比分 */
     .score-display {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
       font-size: 13.5px;
@@ -667,7 +754,6 @@
       justify-content: flex-end;
     }
     
-    /* 待开赛纯净占位符 */
     .score-display.pending {
       font-size: 12px;
       font-weight: 600;
@@ -675,19 +761,9 @@
       letter-spacing: 1px;
     }
 
-    .sc-val.win { 
-      color: #047857; 
-      font-weight: 900; 
-    }
-    .sc-val { 
-      color: #64748b; 
-      font-weight: 700; 
-    }
-    .sc-div { 
-      color: #cbd5e1; 
-      margin: 0 2px; 
-      font-weight: 700; 
-    }
+    .sc-val.win { color: #047857; font-weight: 900; }
+    .sc-val { color: #64748b; font-weight: 700; }
+    .sc-div { color: #cbd5e1; margin: 0 2px; font-weight: 700; }
 
     /* 仅对下方全场大流水执行未选淡化 */
     body.has-filter #scheduleCardsContainer .match-item { opacity: 0.18; transition: all 0.2s; }
@@ -928,12 +1004,59 @@
     .drawer-season-item.active .drawer-item-check {
       display: block;
     }
+  /* =================== 🏛️ 俱乐部荣誉名人堂弹窗样式 =================== */
+    .fame-podium-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .fame-podium-card {
+      flex: 1;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .fame-podium-card.rank-1 { background: linear-gradient(180deg, #fef9c3 0%, #ffffff 100%); border-color: #fde047; }
+    .fame-podium-card.rank-2 { background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 100%); border-color: #cbd5e1; }
+    .fame-podium-card.rank-3 { background: linear-gradient(180deg, #ffedd5 0%, #ffffff 100%); border-color: #fdba74; }
+
+    .fame-card-icon { font-size: 20px; margin-bottom: 2px; }
+    .fame-card-name { font-size: 13.5px; font-weight: 800; color: #1e293b; }
+    .fame-card-titles { font-size: 11px; font-weight: 700; color: #b45309; margin-top: 1px; }
+
+    .fame-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .fame-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      padding: 6px 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .fame-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+      font-weight: 600;
+    }
+    .fame-table tr:last-child td { border-bottom: none; }
   </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- 顶部期数穿梭微晶控制栏 (点击唤起 iOS 抽屉) -->
+  <!-- 顶部期数穿梭微晶控制栏 -->
   <div class="season-nav-bar">
     <div class="season-nav-left">
       <span>🏸 往期战报：</span>
@@ -942,7 +1065,12 @@
         <span class="season-trigger-arrow">▾</span>
       </button>
     </div>
-    <div class="season-archived-count" id="archivedSummary">已归档 0 期</div>
+    <div class="season-nav-right">
+      <button type="button" class="fame-trigger-btn" onclick="openHallOfFame()">
+        <span>🏛️</span> 名人堂
+      </button>
+      <div class="season-archived-count" id="archivedSummary">已归档 0 期</div>
+    </div>
   </div>
 
   <!-- 头部主视觉横幅 -->
@@ -982,6 +1110,16 @@
   <div class="recap-tab-panel" id="tabPanelPoster">
     <div class="poster-card">
       <div class="poster-tip" id="posterTipText">📱 微信/手机端提示：长按下方海报可直接“保存到手机”分享群聊！</div>
+      <!-- 📋 维度一：一键复制群战报 + 下载高清海报 -->
+      <div class="poster-actions-bar">
+        <button type="button" class="poster-action-btn copy-btn" onclick="copyWechatRecapText()">
+          <span>📋</span> 复制群战报
+        </button>
+        <button type="button" class="poster-action-btn download-btn" onclick="downloadPosterImage()">
+          <span>📥</span> 保存高清海报
+        </button>
+      </div>
+
       <div class="poster-img-wrap">
         <img id="posterImgTag" class="poster-img" alt="羽毛球赛事战报海报" src="">
       </div>
@@ -1025,6 +1163,22 @@
     </div>
     <div class="drawer-content" id="seasonDrawerList">
       <!-- 动态生成高定期数卡片列表 -->
+    </div>
+  </div>
+</div>
+
+<!-- 🏛️ 维度四：俱乐部全景名人堂抽屉 (Bottom Sheet) -->
+<div class="drawer-overlay" id="fameDrawerOverlay" onclick="closeHallOfFame(event)">
+  <div class="season-drawer" id="fameDrawer" onclick="event.stopPropagation()">
+    <div class="drawer-handle-bar">
+      <div class="drawer-handle"></div>
+    </div>
+    <div class="drawer-header">
+      <div class="drawer-title">🏛️ 俱乐部荣誉名人堂 (全周期)</div>
+      <button type="button" class="drawer-close-btn" onclick="closeHallOfFame()">✕</button>
+    </div>
+    <div class="drawer-content" id="fameDrawerContent">
+      <!-- 动态生成名人堂领奖台与天梯榜 -->
     </div>
   </div>
 </div>
@@ -1511,6 +1665,10 @@
       const t2Win = hasScore && n2 > n1;
       const matchPlayers = [...extractPlayers(match.t1), ...extractPlayers(match.t2)].join('||');
 
+      // 🔥 维度二：分差 <= 2 自动触发绝杀局勋章
+      const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
+      const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥 险胜' : '🔥 加时'}</span>` : '';
+
       return `
         <div class="match-item court-${cNum}" data-match-players="${escapeAttr(matchPlayers)}">
           <div class="match-left">
@@ -1521,6 +1679,7 @@
               <span class="vs-tag">vs</span>
               ${formatTeamHtml(match.t2, t2Win)}
               ${t2Win ? '<span class="trophy-icon">🏆</span>' : ''}
+              ${clutchBadge}
             </div>
           </div>
           <div class="score-display ${hasScore ? 'finished' : 'pending'}">
@@ -1639,6 +1798,9 @@
       const t1Win = hasScore && n1 > n2;
       const t2Win = hasScore && n2 > n1;
 
+      const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
+      const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥 险胜' : '🔥 加时'}</span>` : '';
+
       return `
         <div class="match-item court-${cNum}" style="margin-bottom:6px;">
           <div class="match-left">
@@ -1649,6 +1811,7 @@
               <span class="vs-tag">vs</span>
               ${formatSpotlightTeamHtml(match.t2, t2Win)}
               ${t2Win ? '<span class="trophy-icon">🏆</span>' : ''}
+              ${clutchBadge}
             </div>
           </div>
           <div class="score-display ${hasScore ? 'finished' : 'pending'}">
@@ -1660,12 +1823,35 @@
       `;
     }).join('');
 
+    // 🎯 维度三：计算单人选中时的个人本期战绩条
+    let ribbonHtml = '';
+    if (selectedArr.length === 1) {
+      const pName = selectedArr[0];
+      const { ranked } = calculateStats(currentSeasonData);
+      const pStat = ranked.find(p => p.name === pName);
+      if (pStat && pStat.played > 0) {
+        const winRate = Math.round((pStat.wins / pStat.played) * 100);
+        const diffStr = pStat.diff > 0 ? `+${pStat.diff}` : `${pStat.diff}`;
+        const avgScore = (pStat.pointsFor / pStat.played).toFixed(1);
+
+        ribbonHtml = `
+          <div class="spotlight-stats-ribbon">
+            <div class="s-stat-item"><span class="s-stat-num">${pStat.wins}胜${pStat.losses}负</span><span class="s-stat-lbl">本期战绩</span></div>
+            <div class="s-stat-item"><span class="s-stat-num">${winRate}%</span><span class="s-stat-lbl">胜率</span></div>
+            <div class="s-stat-item"><span class="s-stat-num">${diffStr}</span><span class="s-stat-lbl">净胜分</span></div>
+            <div class="s-stat-item"><span class="s-stat-num">${avgScore}</span><span class="s-stat-lbl">场均得分</span></div>
+          </div>
+        `;
+      }
+    }
+
     spotlightContainer.innerHTML = `
       <div class="spotlight-box">
         <div class="spotlight-header">
           <span class="spotlight-title">🎯 ${escapeHtml(selectedArr.join('、'))} · 专属出战时刻</span>
           <span class="spotlight-count">共 ${matchedList.length} 场对决</span>
         </div>
+        ${ribbonHtml}
         ${spotlightRowsHtml}
       </div>
     `;
@@ -2138,6 +2324,184 @@
 
   function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function escapeAttr(str) { return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+/* ==========================================================================
+     📋 维度一：一键复制群战报与下载高清海报
+     ========================================================================== */
+  function copyWechatRecapText() {
+    if (!currentSeasonData) return;
+    const { ranked, completedMatches, itemLabel } = calculateStats(currentSeasonData);
+    const edNum = currentSeasonData.tournamentEdition || (currentSelectedEdition ? `第 ${currentSelectedEdition} 期` : '本期');
+    const bName = currentSeasonData.texts?.brandName || '球个乐羽毛球';
+    const isPreMatch = (completedMatches === 0);
+
+    let text = '';
+    if (isPreMatch) {
+      const roster = currentSeasonData.roster || [];
+      text = `🏸【${bName}】${edNum} 赛前排阵已就绪！\n⚡ 挥拍充气 · 上班发力\n━━━━━━━━━━━━━━━\n👥 参赛球友：${roster.join('、')}\n⏱️ 赛制规则：抢15/21分制 · 率先达标者胜\n━━━━━━━━━━━━━━━\n📱 今日专属对阵与候场速查：\n👉 https://recap.badminton-soda.top/\n思之所向 · 行之必达`;
+    } else {
+      const top3 = ranked.slice(0, 3);
+      const r1 = top3[0] ? `🥇 冠军：${top3[0].name} (${top3[0].wins}胜${top3[0].losses}负 · 净胜${top3[0].diff > 0 ? '+' : ''}${top3[0].diff})` : '';
+      const r2 = top3[1] ? `🥈 亚军：${top3[1].name} (${top3[1].wins}胜${top3[1].losses}负 · 净胜${top3[1].diff > 0 ? '+' : ''}${top3[1].diff})` : '';
+      const r3 = top3[2] ? `🥉 季军：${top3[2].name} (${top3[2].wins}胜${top3[2].losses}负 · 净胜${top3[2].diff > 0 ? '+' : ''}${top3[2].diff})` : '';
+      const vipHit = ranked.filter(p => p.statusType === 'vip').map(p => p.name).join('、');
+      const vipLine = vipHit ? `👑 特邀榜首：${vipHit} (荣誉领跑 · 奖励顺延)\n` : '';
+
+      text = `🏸【${bName}】${edNum} 巅峰战报正式出炉！\n⚡ 挥拍充气 · 上班发力\n━━━━━━━━━━━━━━━\n${r1}\n${r2}\n${r3}\n${vipLine}━━━━━━━━━━━━━━━\n📊 完整比分流水与高清战报海报：\n👉 https://recap.badminton-soda.top/\n思之所向 · 行之必达`;
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert('📋 群播报文案已复制到剪贴板！可直接粘贴至微信群分享！');
+      }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    alert('📋 群播报文案已复制到剪贴板！可直接粘贴至微信群！');
+  }
+
+  function downloadPosterImage() {
+    const img = document.getElementById('posterImgTag');
+    if (!img || !img.src) {
+      alert('海报正在生成中，请稍候点击！');
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = img.src;
+    a.download = `season-${currentSelectedEdition || 'recap'}-poster.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  /* ==========================================================================
+     🏛️ 维度四：全周期名人堂大数据聚合引擎 (秒级内存运算)
+     ========================================================================== */
+  function openHallOfFame() {
+    const overlay = document.getElementById('fameDrawerOverlay');
+    if (overlay) overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    renderHallOfFameContent();
+  }
+
+  function closeHallOfFame() {
+    const overlay = document.getElementById('fameDrawerOverlay');
+    if (overlay) overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function renderHallOfFameContent() {
+    const container = document.getElementById('fameDrawerContent');
+    if (!container) return;
+
+    if (!availableSeasons || availableSeasons.length === 0) {
+      container.innerHTML = '<div style="text-align:center; padding:24px 0; color:#94a3b8;">暂无历史归档数据</div>';
+      return;
+    }
+
+    // 聚合全周期数据
+    const fameMap = {};
+    availableSeasons.forEach(sItem => {
+      const sData = sItem.data;
+      if (!sData) return;
+      const { ranked, completedMatches } = calculateStats(sData);
+      if (completedMatches === 0) return; // 略过待开赛期
+
+      ranked.forEach((p, idx) => {
+        if (!fameMap[p.name]) {
+          fameMap[p.name] = { name: p.name, titles: 0, podiums: 0, wins: 0, matches: 0, diff: 0, seasonsPlayed: 0 };
+        }
+        const f = fameMap[p.name];
+        f.seasonsPlayed++;
+        f.wins += p.wins;
+        f.matches += p.played;
+        f.diff += p.diff;
+        if (idx === 0) f.titles++;
+        if (idx < 3) f.podiums++;
+      });
+    });
+
+    const fameList = Object.values(fameMap).sort((a, b) => {
+      if (b.titles !== a.titles) return b.titles - a.titles;
+      if (b.podiums !== a.podiums) return b.podiums - a.podiums;
+      if (b.wins !== a.wins) return b.wins - a.wins;
+      return b.diff - a.diff;
+    });
+
+    if (fameList.length === 0) {
+      container.innerHTML = '<div style="text-align:center; padding:24px 0; color:#94a3b8;">暂无完赛历史记录</div>';
+      return;
+    }
+
+    // 前三名领奖台
+    const top1 = fameList[0] || { name: '—', titles: 0 };
+    const top2 = fameList[1] || { name: '—', titles: 0 };
+    const top3 = fameList[2] || { name: '—', titles: 0 };
+
+    const podiumHtml = `
+      <div class="fame-podium-wrap">
+        <div class="fame-podium-card rank-2">
+          <div class="fame-card-icon">🥈</div>
+          <div class="fame-card-name">${escapeHtml(top2.name)}</div>
+          <div class="fame-card-titles">${top2.titles} 冠 · ${top2.podiums || 0} 登台</div>
+        </div>
+        <div class="fame-podium-card rank-1">
+          <div class="fame-card-icon">👑</div>
+          <div class="fame-card-name">${escapeHtml(top1.name)}</div>
+          <div class="fame-card-titles" style="color:#d97706; font-size:12px;">${top1.titles} 冠 · ${top1.podiums || 0} 登台</div>
+        </div>
+        <div class="fame-podium-card rank-3">
+          <div class="fame-card-icon">🥉</div>
+          <div class="fame-card-name">${escapeHtml(top3.name)}</div>
+          <div class="fame-card-titles">${top3.titles} 冠 · ${top3.podiums || 0} 登台</div>
+        </div>
+      </div>
+    `;
+
+    // 全员天梯榜
+    const rowsHtml = fameList.map((p, idx) => {
+      const winRate = p.matches > 0 ? Math.round((p.wins / p.matches) * 100) : 0;
+      const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
+      return `
+        <tr>
+          <td style="font-weight:800; color:${idx < 3 ? '#d97706' : '#64748b'};">${idx + 1}</td>
+          <td style="font-weight:700; color:#0f172a;">${escapeHtml(p.name)}</td>
+          <td style="font-weight:800; color:#b45309;">${p.titles > 0 ? `🏆 ${p.titles}` : '—'}</td>
+          <td>${p.wins}胜 / ${p.matches}场</td>
+          <td style="font-weight:700; color:#047857;">${winRate}%</td>
+          <td style="font-weight:700; color:${p.diff >= 0 ? '#047857' : '#dc2626'};">${diffStr}</td>
+        </tr>
+      `;
+    }).join('');
+
+    container.innerHTML = `
+      ${podiumHtml}
+      <div style="font-size:12px; font-weight:700; color:#64748b; margin-bottom:6px;">📈 全周期战绩天梯榜 (共归档 ${availableSeasons.length} 期)：</div>
+      <table class="fame-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>球友</th>
+            <th>冠军</th>
+            <th>总战绩</th>
+            <th>胜率</th>
+            <th>净胜</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+    `;
+  }
 </script>
 </body>
 </html>
