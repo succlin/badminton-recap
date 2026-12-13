@@ -689,12 +689,21 @@
       font-weight: 700; 
     }
 
-    body.has-filter .match-item { opacity: 0.18; transition: all 0.2s; }
-    body.has-filter .match-item.is-highlighted {
+    /* 仅对下方全场大流水执行未选淡化 */
+    body.has-filter #scheduleCardsContainer .match-item { opacity: 0.18; transition: all 0.2s; }
+    body.has-filter #scheduleCardsContainer .match-item.is-highlighted {
       opacity: 1 !important;
       box-shadow: 0 3px 12px rgba(16, 185, 129, 0.2);
       transform: scale(1.01);
       background: #ffffff !important;
+    }
+
+    /* 🎯 顶置专属出战舱：强制 100% 满色高亮，绝不变灰 */
+    #spotlightScheduleContainer .match-item {
+      opacity: 1 !important;
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
     }
 
     /* =================== 底部定制专属徽标 =================== */
@@ -1612,6 +1621,16 @@
       return `<span class="team-t ${isWin ? 'win' : ''}">${players.map(p => `<span class="team-player-name">${escapeHtml(p)}</span>`).join('<span class="team-sep-dot">·</span>')}</span>`;
     };
 
+    // 专属舱搭档排版：自动高亮被筛选选手的名字 (翡翠金标)
+    const formatSpotlightTeamHtml = (teamStr, isWin) => {
+      const players = extractPlayers(teamStr);
+      return `<span class="team-t ${isWin ? 'win' : ''}">${players.map(p => {
+        const isSelf = selectedArr.includes(p);
+        const nameStyle = isSelf ? 'color:#047857; font-weight:900;' : 'color:#334155; font-weight:600;';
+        return `<span class="team-player-name" style="${nameStyle}">${escapeHtml(p)}</span>`;
+      }).join('<span class="team-sep-dot">·</span>')}</span>`;
+    };
+
     const spotlightRowsHtml = matchedList.map(({ round, cNum, match }) => {
       const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
       const hasScore = !isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0);
@@ -1623,10 +1642,10 @@
           <div class="match-left">
             <span class="match-court-tag" style="font-weight:800; color:#065f46;">第${round}轮${isSingle ? '' : ` · ${cNum}号场`}</span>
             <div class="match-vs-wrap">
-              ${formatTeamHtml(match.t1, t1Win)}
+              ${formatSpotlightTeamHtml(match.t1, t1Win)}
               ${t1Win ? '<span class="trophy-icon">🏆</span>' : ''}
               <span class="vs-tag">vs</span>
-              ${formatTeamHtml(match.t2, t2Win)}
+              ${formatSpotlightTeamHtml(match.t2, t2Win)}
               ${t2Win ? '<span class="trophy-icon">🏆</span>' : ''}
             </div>
           </div>
