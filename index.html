@@ -492,14 +492,66 @@
     /* =================== 底部定制专属徽标 =================== */
     .custom-footer {
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 28px 20px 24px;
+      margin-top: 18px;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 实体可见的渐隐极细封底微光线 (浅色底上清晰呈现) */
+    .custom-footer::before {
+      content: '';
+      display: block;
+      width: 160px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(5, 150, 105, 0.4) 30%, rgba(217, 119, 6, 0.45) 50%, rgba(5, 150, 105, 0.4) 70%, transparent 100%);
+      margin-bottom: 2px;
+    }
+
+    .footer-inner-content {
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 16px 20px 8px;
-      margin-top: 10px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
     }
-    .footer-slogan { font-size: 12.5px; font-weight: 700; color: #e05344; }
-    .footer-copy { font-size: 11.5px; color: #64748b; font-weight: 600; }
+
+    /* 思之所向·行之必达：强制纤细优雅 (去除系统伪加粗) */
+    .footer-slogan {
+      font-size: 10.5px !important;
+      font-weight: 400 !important;
+      color: #991b1b !important;
+      opacity: 0.78;
+      letter-spacing: 2px !important;
+      font-family: -apple-system, BlinkMacSystemFont, "STHeiti", "PingFang SC", "Hiragino Sans GB", sans-serif !important;
+      line-height: 1 !important;
+    }
+
+    .footer-divider-dot {
+      color: #94a3b8 !important;
+      opacity: 0.5;
+      font-size: 9px !important;
+      font-weight: 300 !important;
+      line-height: 1 !important;
+      margin: 0 2px;
+    }
+
+    /* 版权声明：极简克制英文等宽体 */
+    .footer-copy {
+      font-size: 10px !important;
+      font-weight: 400 !important;
+      color: #64748b !important;
+      opacity: 0.8;
+      letter-spacing: 0.8px !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, sans-serif !important;
+      line-height: 1 !important;
+    }
   </style>
 </head>
 <body>
