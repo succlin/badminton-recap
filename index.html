@@ -1466,7 +1466,7 @@
       return `
         <div class="match-item court-${cNum}" data-match-players="${escapeAttr(matchPlayers)}">
           <div class="match-left">
-            <span class="match-court-tag">${cNum}号场 · #${match.num || 1}</span>
+            ${isSingle ? '' : `<span class="match-court-tag">${cNum}号场</span>`}
             <div class="match-vs-wrap">
               ${formatTeamHtml(match.t1, t1Win)}
               ${t1Win ? '<span class="trophy-icon">🏆</span>' : ''}
