@@ -661,7 +661,7 @@
 
       <!-- 🏆 前三名高光极光跑马灯轮播条 -->
       <div class="top-marquee-container" id="topMarqueeContainer" style="display: none;">
-        <div class="marquee-badge">🏆 巅峰战报</div>
+        <div class="marquee-badge" id="marqueeBadge">🏆 巅峰战报</div>
         <div class="marquee-track-mask">
           <div class="marquee-track" id="topMarqueeTrack"></div>
         </div>
@@ -672,32 +672,32 @@
   <!-- 📱 行业顶级吸顶分段式 TAB 控制器 -->
   <div class="segmented-tab-sticky-wrap">
     <div class="segmented-tab-bar">
-      <button type="button" class="seg-tab-btn active" id="tabBtnPoster" onclick="switchRecapTab('poster')">
-        <span>📸 完赛战报</span>
+      <button type="button" class="seg-tab-btn" id="tabBtnPoster" onclick="switchRecapTab('poster')">
+        <span id="tabPosterText">📸 完赛战报</span>
         <span class="seg-tab-badge">海报</span>
       </button>
       <button type="button" class="seg-tab-btn" id="tabBtnSchedule" onclick="switchRecapTab('schedule')">
-        <span>⏱️ 赛程复盘</span>
+        <span id="tabScheduleText">⏱️ 赛程复盘</span>
         <span class="seg-tab-badge" id="scheduleTotalBadge">0场</span>
       </button>
     </div>
   </div>
 
-  <!-- 面板 ①：完赛海报专区 -->
-  <div class="recap-tab-panel active" id="tabPanelPoster">
+  <!-- 面板 ①：海报专区 -->
+  <div class="recap-tab-panel" id="tabPanelPoster">
     <div class="poster-card">
-      <div class="poster-tip">📱 微信/手机端提示：长按下方海报可直接“保存到手机”分享群聊！</div>
+      <div class="poster-tip" id="posterTipText">📱 微信/手机端提示：长按下方海报可直接“保存到手机”分享群聊！</div>
       <div class="poster-img-wrap">
         <img id="posterImgTag" class="poster-img" alt="羽毛球赛事战报海报" src="">
       </div>
     </div>
   </div>
 
-  <!-- 面板 ②：赛程终局比分复盘专区 -->
+  <!-- 面板 ②：对阵流水专区 -->
   <div class="recap-tab-panel" id="tabPanelSchedule">
     <div class="section-card">
       <div class="section-title">
-        <span>⏱️ 终局全场对决流水</span>
+        <span id="scheduleSectionTitle">⏱️ 终局全场对决流水</span>
         <span id="scheduleCourtDesc" style="font-size: 11.5px; font-weight: normal; color: var(--text-muted);"></span>
       </div>
       <div style="font-size:12px; color:#64748b; margin-bottom:8px;">🔍 球星追踪 (支持多选高亮)：</div>
@@ -807,6 +807,9 @@
     }
   }
 
+  /* ==========================================================================
+     🔄 期数智能载入引擎 (赛前/赛后状态感应 · Tab文案与默认聚焦自愈)
+     ========================================================================== */
   function loadSeasonByEdition(edNum) {
     const target = availableSeasons.find(item => item.edition === edNum);
     if (!target) return;
@@ -814,20 +817,44 @@
     currentSeasonData = target.data;
     activeFilterPlayers.clear();
 
-    // 渲染品牌头图与横幅
+    const { completedMatches } = calculateStats(currentSeasonData);
+    const isPreMatch = (completedMatches === 0);
+
+    // 1. 动态自适应双模 Tab 按钮文案与版块标题
+    const tabPosterText = document.getElementById('tabPosterText');
+    const tabScheduleText = document.getElementById('tabScheduleText');
+    const posterTipText = document.getElementById('posterTipText');
+    const sectionTitleEl = document.getElementById('scheduleSectionTitle');
+
+    if (isPreMatch) {
+      if (tabPosterText) tabPosterText.innerText = '⏳ 赛事预告';
+      if (tabScheduleText) tabScheduleText.innerText = '🏸 赛程对阵';
+      if (posterTipText) posterTipText.innerText = '📱 微信/手机端提示：长按可保存本期赛事预告海报分享群聊！';
+      if (sectionTitleEl) sectionTitleEl.innerText = '📋 今日对决与候场排布';
+    } else {
+      if (tabPosterText) tabPosterText.innerText = '📸 完赛战报';
+      if (tabScheduleText) tabScheduleText.innerText = '⏱️ 赛程复盘';
+      if (posterTipText) posterTipText.innerText = '📱 微信/手机端提示：长按下方海报可直接“保存到手机”分享群聊！';
+      if (sectionTitleEl) sectionTitleEl.innerText = '⏱️ 终局全场对决流水';
+    }
+
+    // 2. 状态自适应默认激活 Tab 面板：赛前直奔【赛程对阵】，赛后聚焦【完赛战报】
+    switchRecapTab(isPreMatch ? 'schedule' : 'poster');
+
+    // 3. 渲染品牌头图与横幅
     renderHeaderBranding(currentSeasonData);
 
-    // 渲染跑马灯
+    // 4. 渲染跑马灯 (自动分流 赛前规则速递 vs 赛后战报)
     renderTopMarquee();
 
-    // 渲染多选追踪胶囊与对阵流水
+    // 5. 渲染多选追踪胶囊与对阵流水
     renderFilterChips();
     renderScheduleCards();
 
-    // 动态同步赛程 Tab 角标场次 (如 "22场")
+    // 6. 动态同步赛程 Tab 角标场次 (如 "22场")
     updateTabBadgeCount();
 
-    // 动态绘制并注入 1080×1920 海报
+    // 7. 动态绘制并注入 1080×1920 海报
     renderPosterImage();
   }
 
@@ -871,14 +898,69 @@
   }
 
   /* ==========================================================================
-     🏆 顶部前三名极光跑马灯渲染引擎 (流式无框排版 · 竖线优雅分割)
+     🏆 顶部极光微晶跑马灯双模自愈引擎 (赛前规则速递 vs 赛后巅峰战报)
      ========================================================================== */
   function renderTopMarquee() {
     const container = document.getElementById('topMarqueeContainer');
     const track = document.getElementById('topMarqueeTrack');
+    const badgeEl = document.getElementById('marqueeBadge');
     if (!container || !track) return;
 
-    const { ranked } = calculateStats(currentSeasonData);
+    const { ranked, completedMatches } = calculateStats(currentSeasonData);
+    const isPreMatch = (completedMatches === 0);
+
+    // ──────────────── 1. 赛前状态：重点循环轮播赛制与奖惩契约 ────────────────
+    if (isPreMatch) {
+      if (badgeEl) badgeEl.innerHTML = '📢 赛事快讯';
+
+      const rules = currentSeasonData?.rulesConfig || {};
+      const pointsCap = rules.pointsCap || '15分制（抢15）';
+      const handicapRaw = (rules.handicapPlayer || currentSeasonData?.vipNames || '种子选手').trim();
+      const hMen = rules.handicapMen !== undefined ? rules.handicapMen : 8;
+      const hMix = rules.handicapMix !== undefined ? rules.handicapMix : 10;
+      const hDual = rules.handicapDual !== undefined ? rules.handicapDual : 14;
+      const gMen = rules.genderMenVsWomen || 0;
+      const gMix = rules.genderMixVsWomen || 3;
+      const rCount = rules.rewardCount !== undefined ? rules.rewardCount : 3;
+      const pCount = rules.penaltyCount !== undefined ? rules.penaltyCount : 3;
+      const rText = rules.rewardText || '获赠次日美味下午茶';
+      const pText = rules.penaltyText || '全额承包优胜者的下午茶赞助款！';
+
+      const singleBatchHtml = `
+        <div class="marquee-item">
+          <span class="marquee-rank-text marquee-rank-1">⚡ 赛制基准</span>
+          <span class="marquee-player-name">${escapeHtml(pointsCap)} · 率先达标者胜</span>
+        </div>
+        <span class="marquee-bar-divider">|</span>
+        <div class="marquee-item">
+          <span class="marquee-rank-text marquee-rank-2">👑 种子选手</span>
+          <span class="marquee-player-name">${escapeHtml(handicapRaw)} (男双让${hMen}分 · 混双让${hMix}分 · 合体让${hDual}分)</span>
+        </div>
+        <span class="marquee-bar-divider">|</span>
+        <div class="marquee-item">
+          <span class="marquee-rank-text marquee-rank-3">🏆 优胜荣耀</span>
+          <span class="marquee-player-name">总积分前 ${rCount} 位 ${escapeHtml(rText)}</span>
+        </div>
+        <span class="marquee-bar-divider">|</span>
+        <div class="marquee-item">
+          <span class="marquee-rank-text" style="color:#fca5a5;">💸 赞助预警</span>
+          <span class="marquee-player-name">总积分末尾 ${pCount} 位 ${escapeHtml(pText)}</span>
+        </div>
+        <span class="marquee-bar-divider">|</span>
+        <div class="marquee-item">
+          <span class="marquee-stats-text">🚻 基础让分</span>
+          <span class="marquee-player-name">男双让女双 ${gMen}分 · 混双让女双 ${gMix}分</span>
+        </div>
+        <span class="marquee-bar-divider">|</span>
+      `;
+
+      track.innerHTML = singleBatchHtml + singleBatchHtml;
+      container.style.display = 'flex';
+      return;
+    }
+
+    // ──────────────── 2. 赛后状态：高光流式轮播前三名巅峰战报 ────────────────
+    if (badgeEl) badgeEl.innerHTML = '🏆 巅峰战报';
 
     if (!ranked || ranked.length === 0) {
       container.style.display = 'none';
@@ -908,7 +990,6 @@
       `;
     }).join('');
 
-    // 双重无缝平滑衔接
     track.innerHTML = singleBatchHtml + singleBatchHtml;
     container.style.display = 'flex';
   }
