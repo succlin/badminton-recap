@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>球个乐 · 赛事战报与比分复盘</title>
+  <title>badminton-soda-recap</title>
   <style>
     :root {
       --primary: #10b981;
       --primary-dark: #059669;
+      --primary-deep: #064e3b;
       --court2: #0284c7;
       --court2-bg: #f0f9ff;
       --court2-border: #bae6fd;
@@ -20,96 +21,133 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
       background-color: var(--bg);
       color: var(--text-main);
       padding: 14px 10px 48px;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    .container { max-width: 680px; margin: 0 auto; }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
 
-    /* =================== 顶部期数穿梭机指挥舱 =================== */
+    /* =================== 顶部期数穿梭微晶控制栏 =================== */
     .season-nav-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
       background: #ffffff;
-      padding: 10px 14px;
+      border: 1px solid #e2e8f0;
       border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      border: 1px solid rgba(226, 232, 240, 0.85);
-      margin-bottom: 14px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      gap: 10px;
     }
 
-    .season-select-wrap {
+    .season-nav-left {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex: 1;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
     }
 
-    .season-select-label {
+    .season-select {
+      background: #f8fafc;
+      border: 1.5px solid #059669;
+      color: #064e3b;
       font-size: 13px;
       font-weight: 800;
-      color: #064e3b;
+      padding: 4px 10px;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .season-select:focus {
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .season-archived-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
       white-space: nowrap;
     }
 
-    .season-dropdown {
-      flex: 1;
-      max-width: 260px;
-      padding: 6px 12px;
-      border-radius: 99px;
-      border: 1.5px solid #10b981;
-      background: #f0fdf4;
-      color: #047857;
-      font-size: 13.5px;
-      font-weight: 800;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .season-status-badge {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    /* =================== 头部主视觉横幅 (带呼吸动效) =================== */
+    /* =================== 头部主视觉横幅 (顶级翡翠极光) =================== */
     .header {
       position: relative;
       overflow: hidden;
       background: radial-gradient(120% 120% at 50% 10%, #065f46 0%, #042f2e 60%, #022c22 100%);
       color: white;
       text-align: center;
-      padding: 24px 14px 20px;
+      padding: 22px 14px 18px;
       border-radius: 18px;
       border: 1px solid rgba(16, 185, 129, 0.35);
       box-shadow: 0 10px 28px -5px rgba(2, 44, 34, 0.45);
       margin-bottom: 14px;
     }
 
-    .header-inner { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 2; }
-    
-    /* 🌟 恢复极光呼吸光晕 */
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 35%, rgba(16, 185, 129, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 88% 65%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      pointer-events: none;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.85), transparent);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-section {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 12px;
+    }
+
     .logo-wrapper {
       position: relative;
-      max-width: 280px;
-      min-height: 60px;
-      max-height: 95px;
+      max-width: 260px;
+      min-height: 55px;
+      max-height: 85px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 8px;
-      padding: 6px 16px;
-      border-radius: 16px;
+      margin-bottom: 6px;
+      padding: 4px 12px;
+      border-radius: 14px;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 80%);
       animation: logoBreathingGlow 3.6s infinite ease-in-out;
-      user-select: none;
     }
 
     @keyframes logoBreathingGlow {
@@ -118,33 +156,181 @@
         background: radial-gradient(circle, rgba(52, 211, 153, 0.08) 0%, transparent 75%);
       }
       50% {
-        filter: drop-shadow(0 6px 22px rgba(52, 211, 153, 0.65)) drop-shadow(0 0 14px rgba(253, 224, 71, 0.28));
+        filter: drop-shadow(0 6px 20px rgba(52, 211, 153, 0.65)) drop-shadow(0 0 14px rgba(253, 224, 71, 0.28));
         background: radial-gradient(circle, rgba(52, 211, 153, 0.2) 0%, transparent 85%);
       }
     }
 
-    .company-logo { max-width: 240px; max-height: 75px; width: auto; height: auto; object-fit: contain; }
-    .brand-title { font-size: 24px; font-weight: 900; letter-spacing: 3px; color: #ffffff; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
-    .brand-slogan { font-size: 12.5px; font-weight: 700; color: #fde047; margin-top: 3px; letter-spacing: 2px; }
+    .company-logo {
+      max-width: 240px;
+      max-height: 75px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
 
-    /* =================== 📸 置顶超清海报卡片 =================== */
-    .card {
+    .brand-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.38), 0 0 20px rgba(52, 211, 153, 0.35);
+    }
+
+    .brand-slogan {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(180deg, #ffffff 0%, #fef08a 45%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding: 3px 6px;
+      margin-top: 2px;
+      white-space: nowrap;
+      text-shadow: 0 2px 12px rgba(245, 158, 11, 0.28);
+    }
+
+    .brand-slogan::before, .brand-slogan::after {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      vertical-align: middle;
+      opacity: 0.65;
+    }
+    .brand-slogan::before { margin-right: 10px; background: linear-gradient(90deg, transparent, #fde047); }
+    .brand-slogan::after { margin-left: 10px; background: linear-gradient(90deg, #fde047, transparent); }
+
+    /* =================== 🏆 顶部极光微晶跑马灯条 (高定专属) =================== */
+    .top-marquee-container {
+      width: 100%;
+      max-width: 620px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 99px;
+      padding: 4px 10px 4px 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .marquee-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+      z-index: 2;
+    }
+
+    .marquee-track-mask {
+      flex: 1;
+      overflow: hidden;
+      margin-left: 8px;
+      position: relative;
+      mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      white-space: nowrap;
+      will-change: transform;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .top-marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .marquee-rank-pill {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 4px;
+      line-height: 1.2;
+    }
+    .marquee-rank-1 { background: #fef08a; color: #854d0e; }
+    .marquee-rank-2 { background: #e2e8f0; color: #1e293b; }
+    .marquee-rank-3 { background: #ffedd5; color: #9a3412; }
+
+    .marquee-player-name {
+      color: #ffffff;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .marquee-stats-tag {
+      color: #a7f3d0;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .marquee-status-pill {
+      color: #fde047;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .marquee-dot-sep {
+      color: rgba(255, 255, 255, 0.28);
+      font-weight: 900;
+      margin: 0 4px;
+    }
+
+    /* =================== 📸 置顶高定战报海报专区 =================== */
+    .poster-card {
       background: #ffffff;
       border-radius: 16px;
       padding: 14px;
       border: 1px solid #e2e8f0;
       margin-bottom: 14px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
     .poster-tip {
       background: #ecfdf5;
       color: #047857;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       border: 1px solid #a7f3d0;
       text-align: center;
     }
@@ -155,159 +341,208 @@
       box-shadow: 0 10px 28px -4px rgba(2, 44, 34, 0.38);
       border: 1px solid rgba(16, 185, 129, 0.3);
       background: #042f2e;
-      min-height: 300px;
       display: flex;
-      align-items: center;
       justify-content: center;
     }
 
-    .poster-img { width: 100%; height: auto; display: block; }
+    .poster-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
 
-    /* =================== 🏆 个人积分榜卡片 =================== */
+    /* =================== 赛程复盘与终局对决比分 =================== */
+    .section-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
     .section-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
       border-bottom: 1px solid #f1f5f9;
     }
 
-    .rank-list { display: flex; flex-direction: column; gap: 8px; }
-    .rank-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .rank-card-top {
+    .filter-chips {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
     }
-    .rank-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      font-weight: 800;
-      font-size: 12px;
-      background: #e2e8f0;
-      color: #475569;
-    }
-    .rank-1 { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
-    .rank-2 { background: #f1f5f9; color: #334155; border: 1px solid #94a3b8; }
-    .rank-3 { background: #ffedd5; color: #c2410c; border: 1px solid #fb923c; }
 
-    .tag-safe { background: #f0fdfa; color: #0f766e; border: 1px solid #ccfbf1; font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
-    .tag-vip { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
-    .tag-tea { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
-    .tag-sponsor { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
-
-    .rank-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: #ffffff;
-      padding: 6px;
-      border-radius: 8px;
-      text-align: center;
-      border: 1px solid #edf2f7;
-    }
-    .stat-item { display: flex; flex-direction: column; gap: 2px; }
-    .stat-lbl { font-size: 10px; color: #64748b; font-weight: 600; }
-    .stat-val { font-size: 12.5px; font-weight: 800; color: #1e293b; }
-
-    /* =================== ⏱️ 赛程复盘卡片 =================== */
-    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .player-chip {
       padding: 4px 10px;
       border-radius: 99px;
       font-size: 12px;
       font-weight: 600;
       background: #ffffff;
+      color: var(--text-main);
       border: 1px solid #cbd5e1;
       cursor: pointer;
+      transition: all 0.15s;
+      -webkit-tap-highlight-color: transparent;
     }
-    .player-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .round-card { background: #ffffff; border-radius: 12px; padding: 10px 12px; border: 1px solid #e2e8f0; margin-bottom: 8px; }
-    .round-card-top { display: flex; align-items: center; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #f1f5f9; }
-    .round-badge { background: #e2e8f0; color: #334155; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 4px; }
+    .player-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+    }
 
-    .match-item { border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .round-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .round-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .round-badge {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .round-rest {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .match-item {
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .match-item:last-child { margin-bottom: 0; }
     .match-item.court-1 { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 3.5px solid var(--primary); }
     .match-item.court-2 { background: var(--court2-bg); border: 1px solid var(--court2-border); border-left: 3.5px solid var(--court2); }
-    .match-left { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; flex: 1; font-size: 12.5px; font-weight: 700; }
+
+    .match-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      flex: 1;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
     .match-tag { font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 4px; }
     .court-1 .match-tag { background: #dcfce7; color: #15803d; }
     .court-2 .match-tag { background: #e0f2fe; color: #0369a1; }
+
     .team-t.win { color: #047857; font-weight: 800; }
+    .trophy-icon { font-size: 12px; margin-left: 2px; }
     .vs-sep { font-size: 10px; color: var(--accent); margin: 0 3px; font-weight: 900; }
-    .score-badge { padding: 2px 8px; border-radius: 5px; font-size: 12px; font-weight: 800; background: #ffffff; border: 1px solid #cbd5e1; }
 
-    body.has-filter .match-item { opacity: 0.25; transition: all 0.2s; }
-    body.has-filter .match-item.is-highlighted { opacity: 1 !important; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.2); transform: scale(1.01); background: #ffffff !important; }
+    .score-badge {
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+    .score-badge.pending { color: #94a3b8; font-weight: 600; border-color: #e2e8f0; }
 
-    /* =================== 底部纯文字极简署名 =================== */
-    .custom-footer { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; margin-top: 14px; user-select: none; }
+    body.has-filter .match-item { opacity: 0.22; transition: all 0.2s; }
+    body.has-filter .match-item.is-highlighted {
+      opacity: 1 !important;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.2);
+      transform: scale(1.01);
+      background: #ffffff !important;
+    }
+
+    /* =================== 底部定制专属徽标 =================== */
+    .custom-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 20px 8px;
+      margin-top: 10px;
+    }
     .footer-slogan { font-size: 12.5px; font-weight: 700; color: #e05344; }
     .footer-copy { font-size: 11.5px; color: #64748b; font-weight: 600; }
   </style>
 </head>
 <body>
-
 <div class="container">
 
-  <!-- 顶部期数穿梭机 -->
+  <!-- 顶部期数穿梭微晶控制栏 -->
   <div class="season-nav-bar">
-    <div class="season-select-wrap">
-      <span class="season-select-label">🏸 往期战报：</span>
-      <select id="seasonSelect" class="season-dropdown" onchange="onSeasonSelectChange(this.value)">
-        <option value="">正在检测历史期数...</option>
+    <div class="season-nav-left">
+      <span>🏸 往期战报：</span>
+      <select id="seasonSelector" class="season-select" onchange="handleSeasonChange(this.value)">
+        <option value="">载入中...</option>
       </select>
     </div>
-    <span class="season-status-badge" id="seasonStatusHint">探测中...</span>
+    <div class="season-archived-count" id="archivedSummary">已归档 0 期</div>
   </div>
 
   <!-- 头部主视觉横幅 -->
-  <div class="header" id="headerBanner">
+  <div class="header" id="recapHeader">
     <div class="header-inner">
-      <div class="logo-wrapper">
-        <img id="companyLogoImg" class="company-logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>">
+      <div class="brand-section">
+        <div class="logo-wrapper">
+          <img id="companyLogoImg" class="company-logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>" alt="品牌Logo">
+        </div>
+        <div class="brand-title" id="brandName">球个乐羽毛球</div>
+        <div class="brand-slogan" id="brandSlogan">⚡ 挥拍充气 · 上班发力</div>
       </div>
-      <div class="brand-title" id="brandTitle">球个乐羽毛球</div>
-      <div class="brand-slogan" id="brandSlogan">⚡ 挥拍充气 · 上班发力</div>
+
+      <!-- 🏆 前三名高光极光跑马灯轮播条 -->
+      <div class="top-marquee-container" id="topMarqueeContainer" style="display: none;">
+        <div class="marquee-badge">🏆 巅峰战报</div>
+        <div class="marquee-track-mask">
+          <div class="marquee-track" id="topMarqueeTrack"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- 📸 官方高定战报海报置顶专区 (图2款超清长图) -->
-  <div class="card">
+  <!-- 📸 官方高定战报海报置顶专区 (图2超清大图) -->
+  <div class="poster-card">
     <div class="poster-tip">📱 微信/手机端提示：长按下方海报可直接“保存到手机”分享群聊！</div>
     <div class="poster-img-wrap">
-      <img id="posterImgTag" class="poster-img" alt="战报海报渲染中...">
+      <img id="posterImgTag" class="poster-img" alt="羽毛球赛事战报海报" src="">
     </div>
-  </div>
-
-  <!-- 🏆 实时个人积分榜 -->
-  <div class="card">
-    <div class="section-title">
-      <span>🏆 本期个人积分榜</span>
-      <span style="font-size:11.5px; color:var(--text-muted); font-weight:normal;">胜场优先 → 净胜分优先</span>
-    </div>
-    <div class="rank-list" id="rankListContainer"></div>
   </div>
 
   <!-- ⏱️ 赛程复盘与终局对决比分流水 -->
-  <div class="card">
+  <div class="section-card">
     <div class="section-title">
-      <span>⏱️ 终局比分复盘流水</span>
+      <span>⏱️ 赛程复盘与终局对决比分</span>
+      <span id="scheduleCourtDesc" style="font-size: 11.5px; font-weight: normal; color: var(--text-muted);"></span>
     </div>
     <div style="font-size:12px; color:#64748b; margin-bottom:8px;">🔍 球星追踪 (支持多选高亮)：</div>
     <div class="filter-chips" id="filterChipsContainer"></div>
@@ -316,48 +551,36 @@
 
   <!-- 底部专属署名 -->
   <div class="custom-footer">
-    <span class="footer-slogan">思之所向·行之必达</span>
+    <span class="footer-slogan" id="footerSlogan">思之所向·行之必达</span>
     <span>·</span>
-    <span class="footer-copy">© 2026 SODA—达！</span>
+    <span class="footer-copy" id="footerCopy">© 2026 SODA—达！</span>
   </div>
-
 </div>
 
 <script>
-  let discoveredSeasons = [];
+  let availableSeasons = []; // 探测到的有效期数列表 [{ edition: 9, data: {...} }]
   let currentSeasonData = null;
   let activeFilterPlayers = new Set();
-  let globalFallbackLogo = null; // 全局自愈 Logo 缓存池
+  let globalInheritedLogo = '';
+
+  const DEFAULT_FALLBACK_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>";
 
   window.onload = async function() {
-    await runAutoSeasonDiscovery();
+    await sniffAllSeasons();
   };
 
   /* ==========================================================================
-     🔍 宽幅全域并发扫描引擎 (带跨期 Logo 自愈池)
+     🔍 全域并发嗅探引擎 (1~30期探测 · 容错跳期/非1起点 · 自动按期数降序)
      ========================================================================== */
-  async function runAutoSeasonDiscovery() {
-    const statusHint = document.getElementById('seasonStatusHint');
-    const selectEl = document.getElementById('seasonSelect');
-    discoveredSeasons = [];
-
-    const maxScan = 30;
+  async function sniffAllSeasons() {
+    const maxProbe = 30;
     const probePromises = [];
 
-    for (let i = 1; i <= maxScan; i++) {
+    for (let i = 1; i <= maxProbe; i++) {
       probePromises.push(
-        fetch(`/data/season-${i}.json`, { cache: 'no-cache' })
-          .then(async res => {
-            if (!res.ok) return null;
-            const data = await res.json();
-            if (data && (data.schedule || data.roster)) {
-              const rawEd = String(data.tournamentEdition || i).replace(/\D/g, '') || String(i);
-              // 自动萃取任意一期存在的有效企业 Logo 作为全局自愈种子
-              if (!globalFallbackLogo && data.customTopLogo && String(data.customTopLogo).startsWith('data:image/')) {
-                globalFallbackLogo = data.customTopLogo;
-              }
-              return { id: i, title: `第 ${rawEd} 期`, data: data };
-            }
+        fetch(`data/season-${i}.json`, { cache: 'no-cache' })
+          .then(res => {
+            if (res.ok) return res.json().then(data => ({ edition: i, data }));
             return null;
           })
           .catch(() => null)
@@ -365,294 +588,365 @@
     }
 
     const results = await Promise.all(probePromises);
-    discoveredSeasons = results.filter(Boolean);
+    availableSeasons = results.filter(Boolean).sort((a, b) => b.edition - a.edition);
 
-    if (discoveredSeasons.length === 0) {
-      if (selectEl) selectEl.innerHTML = `<option value="">⚠️ 暂未检测到 data/ 存档</option>`;
-      if (statusHint) statusHint.innerText = '请上传 season-x.json';
-      alert('💡 提示：尚未在 data/ 目录下检测到历史赛况！\n请将主看板导出的 season-x.json 放入 data/ 文件夹中并提交。');
-      return;
-    }
-
-    discoveredSeasons.sort((a, b) => b.id - a.id);
-
-    // 兜底扫描：确保全局自愈 Logo 100% 捕获
-    for (const s of discoveredSeasons) {
-      if (s.data?.customTopLogo && String(s.data.customTopLogo).startsWith('data:image/')) {
-        globalFallbackLogo = s.data.customTopLogo;
+    // 跨期 Logo 自动继承逻辑：找到包含有效 Logo 的最新一期
+    for (const item of availableSeasons) {
+      if (item.data?.customTopLogo) {
+        globalInheritedLogo = item.data.customTopLogo;
         break;
       }
     }
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const targetSeasonId = parseInt(urlParams.get('season'), 10);
+    const sel = document.getElementById('seasonSelector');
+    const summary = document.getElementById('archivedSummary');
 
-    let defaultItem = discoveredSeasons[0];
-    if (targetSeasonId) {
-      const match = discoveredSeasons.find(s => s.id === targetSeasonId);
-      if (match) defaultItem = match;
+    if (availableSeasons.length === 0) {
+      sel.innerHTML = '<option value="">暂无归档数据</option>';
+      summary.innerText = '已归档 0 期';
+      alert('⚠️ 未探测到 data/season-x.json 存档文件，请先在主看板导出并上传至 data/ 目录！');
+      return;
     }
 
-    if (selectEl) {
-      selectEl.innerHTML = discoveredSeasons.map((s, idx) => {
-        const isLatest = (idx === 0) ? ' (最新)' : '';
-        return `<option value="${s.id}">${s.title}${isLatest}</option>`;
-      }).join('');
-      selectEl.value = defaultItem.id;
-    }
+    summary.innerText = `已归档 ${availableSeasons.length} 期`;
 
-    if (statusHint) statusHint.innerText = `已归档 ${discoveredSeasons.length} 期`;
+    sel.innerHTML = availableSeasons.map((item, idx) => {
+      const isLatest = (idx === 0);
+      return `<option value="${item.edition}">第 ${item.edition} 期 ${isLatest ? '(最新)' : ''}</option>`;
+    }).join('');
 
-    loadSeason(defaultItem.id);
+    // 默认加载最新一期
+    loadSeasonByEdition(availableSeasons[0].edition);
   }
 
-  function onSeasonSelectChange(seasonId) {
-    if (!seasonId) return;
-    loadSeason(parseInt(seasonId, 10));
+  function handleSeasonChange(val) {
+    if (!val) return;
+    loadSeasonByEdition(parseInt(val, 10));
   }
 
-  function loadSeason(seasonId) {
-    const item = discoveredSeasons.find(s => s.id === seasonId);
-    if (!item) return;
+  function loadSeasonByEdition(edNum) {
+    const target = availableSeasons.find(item => item.edition === edNum);
+    if (!target) return;
 
-    currentSeasonData = item.data;
+    currentSeasonData = target.data;
     activeFilterPlayers.clear();
 
-    const brandName = currentSeasonData.texts?.brandName || '球个乐羽毛球';
-    const brandSlogan = currentSeasonData.texts?.brandSlogan || '⚡ 挥拍充气 · 上班发力';
-    document.getElementById('brandTitle').innerText = brandName.replace(/<[^>]+>/g, '');
-    document.getElementById('brandSlogan').innerText = brandSlogan.replace(/<[^>]+>/g, '');
+    // 渲染品牌头图与横幅
+    renderHeaderBranding(currentSeasonData);
 
-    // 🛡️ Logo 自愈继承：本期没有则自动继承全局有效 Logo
-    const effectiveLogo = currentSeasonData.customTopLogo || globalFallbackLogo;
-    if (effectiveLogo) {
-      document.getElementById('companyLogoImg').src = effectiveLogo;
+    // 渲染跑马灯
+    renderTopMarquee();
+
+    // 渲染多选追踪胶囊与对阵流水
+    renderFilterChips();
+    renderScheduleCards();
+
+    // 动态绘制并注入 1080×1920 海报
+    renderPosterImage();
+  }
+
+  function renderHeaderBranding(data) {
+    const brandNameEl = document.getElementById('brandName');
+    const brandSloganEl = document.getElementById('brandSlogan');
+    const logoImg = document.getElementById('companyLogoImg');
+    const headerEl = document.getElementById('recapHeader');
+
+    const bName = data?.texts?.brandName || '球个乐羽毛球';
+    const bSlogan = data?.texts?.brandSlogan || '⚡ 挥拍充气 · 上班发力';
+
+    if (brandNameEl) brandNameEl.innerHTML = bName;
+    if (brandSloganEl) brandSloganEl.innerHTML = bSlogan;
+
+    // Logo 优先使用本期，本期缺失则跨期继承，再缺失则兜底 SVG
+    const finalLogo = data?.customTopLogo || globalInheritedLogo || DEFAULT_FALLBACK_LOGO;
+    if (logoImg) logoImg.src = finalLogo;
+
+    // 自定义横幅背景
+    if (data?.customHeaderBg) {
+      headerEl.style.backgroundImage = `linear-gradient(rgba(4, 47, 46, 0.65), rgba(2, 44, 34, 0.8)), url("${data.customHeaderBg}")`;
+      headerEl.style.backgroundSize = 'cover';
+      headerEl.style.backgroundPosition = 'center';
+    } else {
+      headerEl.style.backgroundImage = '';
+      headerEl.style.backgroundSize = '';
     }
-
-    renderLeaderboard();
-    renderSchedule();
-    generateAndDisplayPoster();
   }
 
   /* ==========================================================================
-     🏆 积分榜核心计算引擎
+     🏆 顶部前三名极光跑马灯渲染引擎 (双重循环无缝拼接 · 自动平滑滚动)
      ========================================================================== */
-  function calculateStats() {
-    if (!currentSeasonData) return { ranked: [] };
-    const roster = currentSeasonData.roster || [];
-    const schedule = currentSeasonData.schedule || [];
+  function renderTopMarquee() {
+    const container = document.getElementById('topMarqueeContainer');
+    const track = document.getElementById('topMarqueeTrack');
+    if (!container || !track) return;
 
-    const pSet = new Set(roster);
+    const { ranked } = calculateStats(currentSeasonData);
+
+    if (!ranked || ranked.length === 0) {
+      container.style.display = 'none';
+      return;
+    }
+
+    const top3 = ranked.slice(0, 3);
+    const medalIcons = ['🥇', '🥈', '🥉'];
+    const rankClass = ['marquee-rank-1', 'marquee-rank-2', 'marquee-rank-3'];
+
+    const singleBatchHtml = top3.map((p, idx) => {
+      const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
+      const medal = medalIcons[idx] || '🏅';
+      const rCls = rankClass[idx] || 'marquee-rank-3';
+      const statusLabel = p.statusLabel || (idx === 0 ? '🏆 登顶荣耀' : '🎁 尊享奖励');
+
+      return `
+        <div class="marquee-item">
+          <span class="marquee-rank-pill ${rCls}">${medal} TOP ${idx + 1}</span>
+          <span class="marquee-player-name">${escapeHtml(p.name)}</span>
+          <span class="marquee-stats-tag">${p.wins}胜${p.losses}负 · ${diffStr}分</span>
+          <span class="marquee-status-pill">${escapeHtml(statusLabel)}</span>
+        </div>
+        <span class="marquee-dot-sep">✦</span>
+      `;
+    }).join('');
+
+    // 双重无缝平滑衔接
+    track.innerHTML = singleBatchHtml + singleBatchHtml;
+    container.style.display = 'flex';
+  }
+
+  /* ==========================================================================
+     📊 积分统计核心函数 (支持种子荣誉顺延)
+     ========================================================================== */
+  function calculateStats(data) {
+    if (!data) return { ranked: [], totalMatches: 0, completedMatches: 0, itemLabel: '奶茶' };
+
+    const schedule = Array.isArray(data.schedule) ? data.schedule : [];
+    const roster = Array.isArray(data.roster) ? data.roster : [];
+    const set = new Set(roster);
+
     schedule.forEach(r => {
       [r.m1, r.m2].forEach(m => {
         if (m) {
-          extractPlayers(m.t1).forEach(p => pSet.add(p));
-          extractPlayers(m.t2).forEach(p => pSet.add(p));
+          extractPlayers(m.t1).forEach(p => set.add(p));
+          extractPlayers(m.t2).forEach(p => set.add(p));
         }
       });
     });
 
+    const players = Array.from(set);
     const statsMap = {};
-    pSet.forEach(p => {
+    players.forEach(p => {
       statsMap[p] = { name: p, played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0 };
     });
 
-    let completedMatches = 0;
+    let totalMatches = 0, completedMatches = 0;
     schedule.forEach(r => {
       [r.m1, r.m2].forEach(m => {
         if (!m) return;
+        totalMatches++;
         const n1 = parseInt(m.s1, 10), n2 = parseInt(m.s2, 10);
         if (!isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0)) {
           completedMatches++;
           const t1 = extractPlayers(m.t1), t2 = extractPlayers(m.t2);
           t1.forEach(p => {
             if (!statsMap[p]) statsMap[p] = { name: p, played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0 };
-            statsMap[p].played++; statsMap[p].pointsFor += n1; statsMap[p].pointsAgainst += n2;
-            if (n1 > n2) statsMap[p].wins++; else if (n1 < n2) statsMap[p].losses++;
+            statsMap[p].played++;
+            statsMap[p].pointsFor += n1;
+            statsMap[p].pointsAgainst += n2;
+            if (n1 > n2) statsMap[p].wins++;
+            else if (n1 < n2) statsMap[p].losses++;
           });
           t2.forEach(p => {
             if (!statsMap[p]) statsMap[p] = { name: p, played: 0, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0 };
-            statsMap[p].played++; statsMap[p].pointsFor += n2; statsMap[p].pointsAgainst += n1;
-            if (n2 > n1) statsMap[p].wins++; else if (n2 < n1) statsMap[p].losses++;
+            statsMap[p].played++;
+            statsMap[p].pointsFor += n2;
+            statsMap[p].pointsAgainst += n1;
+            if (n2 > n1) statsMap[p].wins++;
+            else if (n2 < n1) statsMap[p].losses++;
           });
         }
       });
     });
 
-    const ranked = Object.values(statsMap).map(p => ({
-      ...p,
-      diff: p.pointsFor - p.pointsAgainst
+    const ranked = Object.values(statsMap).map(item => ({
+      ...item,
+      diff: item.pointsFor - item.pointsAgainst
     })).sort((a, b) => {
       if (b.wins !== a.wins) return b.wins - a.wins;
       if (b.diff !== a.diff) return b.diff - a.diff;
       return b.pointsFor - a.pointsFor;
     });
 
-    const rules = currentSeasonData.rulesConfig || { rewardCount: 3, penaltyCount: 3 };
-    const vipList = (currentSeasonData.vipNames || '').split(/[,，\s]+/).filter(Boolean).map(v => v.toLowerCase());
-
-    const itemLabel = (rules.rewardText || '奶茶').includes('下午茶') ? '下午茶' :
-                      (rules.rewardText || '').includes('咖啡') ? '咖啡' :
-                      (rules.rewardText || '').includes('饮料') ? '饮料' : '奶茶';
+    const rules = data.rulesConfig || { rewardCount: 3, penaltyCount: 3 };
+    const vipRaw = data.vipNames || '种子选手';
+    const vipList = vipRaw.split(/[,，、\s]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
 
     let rewardQuota = rules.rewardCount !== undefined ? rules.rewardCount : 3;
-    const penaltyCount = rules.penaltyCount !== undefined ? rules.penaltyCount : 3;
     const totalCount = ranked.length;
+    const penaltyCount = rules.penaltyCount !== undefined ? rules.penaltyCount : 3;
 
-    const midTierTitles = ['⚡ 稳步上分', '🔥 稳中求进', '🎯 蓄势待发', '🏸 渐入佳境', '💫 战力在线', '🚀 势头强劲'];
-    let midIdx = 0;
+    const rewardCombined = (rules.rewardText || '') + (rules.penaltyText || '');
+    let itemLabel = '奶茶';
+    if (rewardCombined.includes('饮料')) itemLabel = '饮料';
+    else if (rewardCombined.includes('咖啡')) itemLabel = '咖啡';
+    else if (rewardCombined.includes('下午茶')) itemLabel = '下午茶';
+
+    const midTierTitles = ['⚡ 战力爆棚 · 稳步上分', '🔥 攻防兼备 · 稳中求进', '🎯 棋逢对手 · 渐入佳境', '🏸 韧性拉满 · 蓄势待发', '💫 关键搭档 · 战力在线', '🚀 潜能觉醒 · 下期黑马'];
+    let midTierCursor = 0;
 
     ranked.forEach((p, idx) => {
       p.rank = idx + 1;
-      const isVip = vipList.some(v => v === p.name.toLowerCase());
-      if (completedMatches === 0) {
-        p.statusType = 'pending'; p.statusLabel = '赛前就绪';
-      } else if (isVip && idx < rules.rewardCount) {
-        p.statusType = 'vip'; p.statusLabel = '👑 荣誉榜首';
+      const pLow = p.name.toLowerCase();
+      const isVip = vipList.some(v => v === pLow || v.includes(pLow) || pLow.includes(v));
+
+      if (isVip && idx < rules.rewardCount) {
+        p.statusType = 'vip';
+        p.statusLabel = '👑 荣誉领跑 · 特邀榜首';
       } else if (rewardQuota > 0) {
         p.statusType = 'tea';
-        p.statusLabel = (idx === 0) ? `🏆 登顶${itemLabel}` : `🎁 尊享${itemLabel}`;
+        p.statusLabel = `🏆 优胜荣耀 · 尊享${itemLabel}`;
         rewardQuota--;
       } else if (penaltyCount > 0 && totalCount > penaltyCount && idx >= totalCount - penaltyCount) {
-        p.statusType = 'sponsor'; p.statusLabel = `🎁 ${itemLabel}赞助`;
+        p.statusType = 'sponsor';
+        p.statusLabel = `🎁 豪气买单 · ${itemLabel}赞助`;
       } else {
         p.statusType = 'safe';
-        p.statusLabel = (p.diff > 0 && p.losses > p.wins) ? '💪 尽力局战神' : midTierTitles[midIdx % midTierTitles.length];
-        midIdx++;
+        p.statusLabel = midTierTitles[midTierCursor % midTierTitles.length];
+        midTierCursor++;
       }
     });
 
-    return { ranked, itemLabel, completedMatches };
-  }
-
-  function renderLeaderboard() {
-    const { ranked } = calculateStats();
-    const container = document.getElementById('rankListContainer');
-    if (!container) return;
-
-    if (ranked.length === 0) {
-      container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:20px 0;">— 暂无积分数据 —</div>`;
-      return;
-    }
-
-    container.innerHTML = ranked.map(p => {
-      const rankClass = p.rank <= 3 ? `rank-${p.rank}` : '';
-      const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
-      let badgeClass = 'tag-safe';
-      if (p.statusType === 'vip') badgeClass = 'tag-vip';
-      if (p.statusType === 'tea') badgeClass = 'tag-tea';
-      if (p.statusType === 'sponsor') badgeClass = 'tag-sponsor';
-
-      return `
-        <div class="rank-card">
-          <div class="rank-card-top">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="rank-badge ${rankClass}">${p.rank}</span>
-              <strong style="font-size:14px;">${escapeHtml(p.name)}</strong>
-            </div>
-            <span class="${badgeClass}">${p.statusLabel}</span>
-          </div>
-          <div class="rank-stats-grid">
-            <div class="stat-item"><span class="stat-lbl">已赛</span><span class="stat-val">${p.played}场</span></div>
-            <div class="stat-item"><span class="stat-lbl">胜/负</span><span class="stat-val" style="color:#059669;">${p.wins}/${p.losses}</span></div>
-            <div class="stat-item"><span class="stat-lbl">总得分</span><span class="stat-val">${p.pointsFor}</span></div>
-            <div class="stat-item"><span class="stat-lbl">净胜分</span><span class="stat-val" style="color:${p.diff>=0?'#059669':'#dc2626'};">${diffStr}</span></div>
-          </div>
-        </div>
-      `;
-    }).join('');
+    return { ranked, totalMatches, completedMatches, itemLabel };
   }
 
   /* ==========================================================================
-     ⏱️ 赛程比分流水与球星多选追踪
+     🔍 球星多选追踪胶囊与赛程卡片
      ========================================================================== */
-  function renderSchedule() {
-    const chipsEl = document.getElementById('filterChipsContainer');
-    const cardsEl = document.getElementById('scheduleCardsContainer');
-    if (!chipsEl || !cardsEl || !currentSeasonData) return;
+  function renderFilterChips() {
+    const container = document.getElementById('filterChipsContainer');
+    if (!container) return;
 
-    const { ranked } = calculateStats();
-    const allPlayers = ranked.map(p => p.name);
+    const { ranked } = calculateStats(currentSeasonData);
+    if (!ranked || ranked.length === 0) {
+      container.innerHTML = '';
+      return;
+    }
 
-    chipsEl.innerHTML = `<span class="player-chip active" onclick="togglePlayerFilter('')">全部显示</span>` +
-      allPlayers.map(p => `<span class="player-chip" onclick="togglePlayerFilter('${escapeAttr(p)}')">${escapeHtml(p)}</span>`).join('');
-
-    const schedule = currentSeasonData.schedule || [];
-    const isSingle = (currentSeasonData.courtCount === 1);
-
-    cardsEl.innerHTML = schedule.map(r => {
-      const renderMatch = (m, cNum) => {
-        if (!m) return '';
-        const n1 = parseInt(m.s1, 10), n2 = parseInt(m.s2, 10);
-        const hasScore = !isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0);
-        const t1Win = hasScore && n1 > n2;
-        const t2Win = hasScore && n2 > n1;
-        const mPlayers = [...extractPlayers(m.t1), ...extractPlayers(m.t2)].join('||');
-
-        return `
-          <div class="match-item court-${cNum}" data-match-players="${escapeAttr(mPlayers)}">
-            <div class="match-left">
-              <span class="match-tag">第${m.num || 1}场</span>
-              <span class="team-t ${t1Win ? 'win' : ''}">${escapeHtml(m.t1)}</span>
-              ${t1Win ? '🏆' : ''}
-              <span class="vs-sep">VS</span>
-              <span class="team-t ${t2Win ? 'win' : ''}">${escapeHtml(m.t2)}</span>
-              ${t2Win ? '🏆' : ''}
-            </div>
-            <div class="score-badge">${hasScore ? `${n1} : ${n2}` : '未赛'}</div>
-          </div>
-        `;
-      };
-
-      return `
-        <div class="round-card">
-          <div class="round-card-top"><span class="round-badge">第 ${r.round} 轮</span></div>
-          ${renderMatch(r.m1, 1)}
-          ${isSingle ? '' : renderMatch(r.m2, 2)}
-        </div>
-      `;
-    }).join('');
+    const isAll = (activeFilterPlayers.size === 0);
+    let html = `<span class="player-chip ${isAll ? 'active' : ''}" onclick="filterChipClick('')">全部显示</span>`;
+    ranked.forEach(p => {
+      const active = activeFilterPlayers.has(p.name);
+      html += `<span class="player-chip ${active ? 'active' : ''}" onclick="filterChipClick('${escapeAttr(p.name)}')">${escapeHtml(p.name)}</span>`;
+    });
+    container.innerHTML = html;
   }
 
-  function togglePlayerFilter(pName) {
+  function filterChipClick(pName) {
     if (!pName) {
       activeFilterPlayers.clear();
     } else {
       if (activeFilterPlayers.has(pName)) activeFilterPlayers.delete(pName);
       else activeFilterPlayers.add(pName);
     }
+    renderFilterChips();
+    applyFilterHighlight();
+  }
 
+  function renderScheduleCards() {
+    const container = document.getElementById('scheduleCardsContainer');
+    const descEl = document.getElementById('scheduleCourtDesc');
+    if (!container) return;
+
+    const schedule = currentSeasonData?.schedule || [];
+    const isSingle = (currentSeasonData?.courtCount === 1);
+
+    if (descEl) descEl.innerText = `${isSingle ? '单场地轮转' : '双场地齐开'} · 共 ${schedule.length} 轮`;
+
+    if (schedule.length === 0) {
+      container.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:24px 0;">— 本期暂无赛程记录 —</div>';
+      return;
+    }
+
+    const renderResultMatch = (match, cNum) => {
+      if (!match) return '';
+      const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
+      const hasScore = !isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0);
+      const t1Win = hasScore && n1 > n2;
+      const t2Win = hasScore && n2 > n1;
+      const matchPlayers = [...extractPlayers(match.t1), ...extractPlayers(match.t2)].join('||');
+
+      return `
+        <div class="match-item court-${cNum}" data-match-players="${escapeAttr(matchPlayers)}">
+          <div class="match-left">
+            <span class="match-tag">第${match.num || 1}场</span>
+            <span class="team-t ${t1Win ? 'win' : ''}">${escapeHtml(match.t1)}</span>
+            ${t1Win ? '<span class="trophy-icon">🏆</span>' : ''}
+            <span class="vs-sep">VS</span>
+            <span class="team-t ${t2Win ? 'win' : ''}">${escapeHtml(match.t2)}</span>
+            ${t2Win ? '<span class="trophy-icon">🏆</span>' : ''}
+          </div>
+          <div class="score-badge ${hasScore ? '' : 'pending'}">
+            ${hasScore ? `${n1} : ${n2}` : '未赛'}
+          </div>
+        </div>
+      `;
+    };
+
+    container.innerHTML = schedule.map(item => {
+      const restText = (item.rest && item.rest !== '全员上场') ? ('☕ 候场: ' + escapeHtml(item.rest)) : '⚡ 全员上场';
+      return `
+        <div class="round-card">
+          <div class="round-card-top">
+            <span class="round-badge">第 ${item.round} 轮</span>
+            <span class="round-rest">${restText}</span>
+          </div>
+          ${renderResultMatch(item.m1, 1)}
+          ${isSingle ? '' : renderResultMatch(item.m2, 2)}
+        </div>
+      `;
+    }).join('');
+
+    applyFilterHighlight();
+  }
+
+  function applyFilterHighlight() {
     const isAll = (activeFilterPlayers.size === 0);
-    document.querySelectorAll('.player-chip').forEach(c => {
-      const txt = c.innerText.trim();
-      if (txt === '全部显示') c.classList.toggle('active', isAll);
-      else c.classList.toggle('active', activeFilterPlayers.has(txt));
-    });
+    const allMatches = document.querySelectorAll('.match-item');
 
-    const matches = document.querySelectorAll('.match-item');
     if (isAll) {
       document.body.classList.remove('has-filter');
-      matches.forEach(m => m.classList.remove('is-highlighted'));
+      allMatches.forEach(m => m.classList.remove('is-highlighted'));
       return;
     }
 
     document.body.classList.add('has-filter');
     const selectedArr = Array.from(activeFilterPlayers);
-    matches.forEach(m => {
-      const pStr = m.getAttribute('data-match-players') || '';
-      const pList = pStr.split('||');
-      const isHit = selectedArr.every(p => pList.includes(p));
-      m.classList.toggle('is-highlighted', isHit);
+    allMatches.forEach(matchDiv => {
+      const pStr = matchDiv.getAttribute('data-match-players') || '';
+      const matchPlayersArr = pStr.split('||');
+      const isMatch = selectedArr.every(p => matchPlayersArr.includes(p));
+      if (isMatch) matchDiv.classList.add('is-highlighted');
+      else matchDiv.classList.remove('is-highlighted');
     });
   }
 
   /* ==========================================================================
-     📸 【100% 满血版】图 2 同款 9:16 高定深绿翡翠极光战报海报生成引擎
+     📸 1080×1920 顶级翡翠极光战报海报实时 Canvas 渲染引擎
      ========================================================================== */
-  async function generateAndDisplayPoster() {
-    if (!currentSeasonData) return;
-    const { ranked, itemLabel } = calculateStats();
-    if (ranked.length === 0) return;
+  async function renderPosterImage() {
+    const posterImgTag = document.getElementById('posterImgTag');
+    if (!posterImgTag || !currentSeasonData) return;
+
+    try {
+      const dataUrl = await generateBattlePosterDataUrl(currentSeasonData);
+      if (dataUrl) posterImgTag.src = dataUrl;
+    } catch (e) {
+      console.warn('[球个乐] 战报海报渲染降级:', e);
+    }
+  }
+
+  async function generateBattlePosterDataUrl(data) {
+    const { ranked } = calculateStats(data);
+    if (!ranked || ranked.length === 0) return '';
 
     const width = 1080;
     const height = 1920;
@@ -661,11 +955,7 @@
     canvas.height = height;
     const ctx = canvas.getContext('2d');
 
-    const rulesCfg = currentSeasonData.rulesConfig || {};
-    const rewardCount = rulesCfg.rewardCount !== undefined ? rulesCfg.rewardCount : 3;
-    const penaltyCount = rulesCfg.penaltyCount !== undefined ? rulesCfg.penaltyCount : 3;
-
-    // 1. 深绿极光底色
+    // 1. 深绿墨玉极光背景
     const bgGrad = ctx.createRadialGradient(width / 2, height * 0.1, 40, width / 2, height * 0.5, width * 0.95);
     bgGrad.addColorStop(0, '#065f46');
     bgGrad.addColorStop(0.55, '#042f2e');
@@ -673,7 +963,7 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, width, height);
 
-    // 2. 双层柔光微晶氛围 (Ambient Bloom)
+    // 2. 双层柔焦微光
     ctx.save();
     ctx.translate(width / 2, -20);
     ctx.scale(1.3, 0.75);
@@ -688,183 +978,110 @@
     ctx.fill();
     ctx.restore();
 
-    // 3. Logo 绘制 (🛡️ 优先当前期，空缺时自动继承全局自愈 Logo)
+    // 3. Logo 渲染
     const headerTopY = 54;
     const logoCenterY = headerTopY + 44;
-    let logoDrawn = false;
-    const activeLogoData = currentSeasonData.customTopLogo || globalFallbackLogo;
+    const activeLogoSrc = data.customTopLogo || globalInheritedLogo || DEFAULT_FALLBACK_LOGO;
 
-    if (activeLogoData) {
-      try {
-        const logoImg = new Image();
-        await new Promise((res, rej) => { logoImg.onload = res; logoImg.onerror = rej; logoImg.src = activeLogoData; });
-        const scale = Math.min(280 / logoImg.naturalWidth, 88 / logoImg.naturalHeight);
-        const dw = logoImg.naturalWidth * scale, dh = logoImg.naturalHeight * scale;
-        ctx.drawImage(logoImg, (width - dw) / 2, logoCenterY - dh / 2, dw, dh);
-        logoDrawn = true;
-      } catch (e) { logoDrawn = false; }
-    }
-
-    if (!logoDrawn) {
+    try {
+      const logoImg = new Image();
+      await new Promise((res, rej) => { logoImg.onload = res; logoImg.onerror = rej; logoImg.src = activeLogoSrc; });
+      const nw = logoImg.naturalWidth, nh = logoImg.naturalHeight;
+      const maxW = 280, maxH = 88;
+      const scale = Math.min(maxW / nw, maxH / nh);
+      const dw = nw * scale, dh = nh * scale;
+      ctx.drawImage(logoImg, (width - dw) / 2, logoCenterY - dh / 2, dw, dh);
+    } catch (e) {
+      // 兜底羽球 Logo
       ctx.save();
-      ctx.beginPath();
-      if (typeof ctx.roundRect === 'function') ctx.roundRect((width - 64) / 2, logoCenterY - 32, 64, 64, 16);
-      else ctx.rect((width - 64) / 2, logoCenterY - 32, 64, 64);
-      ctx.fillStyle = 'rgba(16, 185, 129, 0.25)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = '#ffffff'; ctx.font = '34px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       ctx.fillText('🏸', width / 2, logoCenterY);
       ctx.restore();
     }
 
-    // 4. 品牌大标题与口号 (带双翼流线)
-    const brandName = (currentSeasonData.texts?.brandName || '球个乐羽毛球').replace(/<[^>]+>/g, '').trim();
+    // 4. 品牌大字与宣言
+    const brandName = (data?.texts?.brandName || '球个乐羽毛球').trim();
     const brandTitleY = headerTopY + 118;
     ctx.save();
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     const titleGrad = ctx.createLinearGradient(0, brandTitleY - 20, 0, brandTitleY + 20);
-    titleGrad.addColorStop(0, '#ffffff'); titleGrad.addColorStop(0.6, '#ecfdf5'); titleGrad.addColorStop(1, '#a7f3d0');
+    titleGrad.addColorStop(0, '#ffffff');
+    titleGrad.addColorStop(0.6, '#ecfdf5');
+    titleGrad.addColorStop(1, '#a7f3d0');
     ctx.fillStyle = titleGrad;
     ctx.font = '800 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 3;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 3;
     ctx.fillText(brandName, width / 2, brandTitleY);
     ctx.restore();
 
-    const slogan = (currentSeasonData.texts?.brandSlogan || '⚡ 挥拍充气 · 上班发力').replace(/<[^>]+>/g, '').trim();
+    const rawSlogan = (data?.texts?.brandSlogan || '⚡ 挥拍充气 · 上班发力').trim();
+    const cleanSlogan = rawSlogan.replace(/^[“"”\s]+|[“"”\s]+$/g, '');
     const sloganY = headerTopY + 162;
+
     ctx.save();
     ctx.font = '600 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    const sloganW = ctx.measureText(slogan).width;
+    const sloganW = ctx.measureText(cleanSlogan).width;
     const sloganGrad = ctx.createLinearGradient(width / 2 - sloganW / 2, 0, width / 2 + sloganW / 2, 0);
-    sloganGrad.addColorStop(0, '#fef08a'); sloganGrad.addColorStop(1, '#f59e0b');
-    ctx.fillStyle = sloganGrad; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(slogan, width / 2, sloganY);
-
-    const wingW = 54, wingGap = 14;
-    const leftWingStart = width / 2 - sloganW / 2 - wingGap;
-    const rightWingStart = width / 2 + sloganW / 2 + wingGap;
-
-    const leftGrad = ctx.createLinearGradient(leftWingStart - wingW, 0, leftWingStart, 0);
-    leftGrad.addColorStop(0, 'rgba(253, 224, 71, 0)'); leftGrad.addColorStop(1, 'rgba(253, 224, 71, 0.75)');
-    ctx.strokeStyle = leftGrad; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(leftWingStart - wingW, sloganY); ctx.lineTo(leftWingStart, sloganY); ctx.stroke();
-
-    const rightGrad = ctx.createLinearGradient(rightWingStart, 0, rightWingStart + wingW, 0);
-    rightGrad.addColorStop(0, 'rgba(253, 224, 71, 0.75)'); rightGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
-    ctx.strokeStyle = rightGrad; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(rightWingStart, sloganY); ctx.lineTo(rightWingStart + wingW, sloganY); ctx.stroke();
+    sloganGrad.addColorStop(0, '#fef08a');
+    sloganGrad.addColorStop(1, '#f59e0b');
+    ctx.fillStyle = sloganGrad;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(cleanSlogan, width / 2, sloganY);
     ctx.restore();
 
-    // 5. 奖惩契约与顺延批注
+    // 5. 规则契约横幅文案
     const contractCenterY = sloganY + 38;
+    const rules = data.rulesConfig || { rewardCount: 3, penaltyCount: 3 };
+    const rCount = rules.rewardCount !== undefined ? rules.rewardCount : 3;
+    const pCount = rules.penaltyCount !== undefined ? rules.penaltyCount : 3;
+
+    const rewardCombined = (rules.rewardText || '') + (rules.penaltyText || '');
+    let itemLabel = '奶茶';
+    if (rewardCombined.includes('饮料')) itemLabel = '饮料';
+    else if (rewardCombined.includes('咖啡')) itemLabel = '咖啡';
+    else if (rewardCombined.includes('下午茶')) itemLabel = '下午茶';
+
     const actualHitVips = ranked.filter(p => p.statusType === 'vip').map(p => p.name);
     const deferNotice = actualHitVips.length > 0 ? ` (${actualHitVips.join('、')}仅荣誉榜首·奖励顺延)` : '';
 
-    let mainRuleText = (rewardCount > 0 && penaltyCount > 0)
-      ? `本期奖惩规则 · 前 ${rewardCount} 位尊享${itemLabel}，末尾 ${penaltyCount} 位全额赞助`
-      : `本期赛后奖励 · 前 ${rewardCount} 位尊享${itemLabel}`;
+    const mainRuleText = (rCount > 0 && pCount > 0)
+      ? `本期奖惩规则 · 前 ${rCount} 位尊享${itemLabel}，末尾 ${pCount} 位全额赞助`
+      : `本期赛后奖励 · 前 ${rCount} 位尊享${itemLabel}`;
 
     ctx.save();
     ctx.textBaseline = 'middle';
-    if (deferNotice) {
-      ctx.font = '700 17.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      const mainW = ctx.measureText(mainRuleText).width;
-      ctx.font = '500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      const deferW = ctx.measureText(deferNotice).width;
-      const startX = (width - (mainW + deferW)) / 2;
-
-      ctx.textAlign = 'left';
-      ctx.font = '700 17.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillStyle = '#fef08a'; ctx.fillText(mainRuleText, startX, contractCenterY);
-      ctx.font = '500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.78)'; ctx.fillText(deferNotice, startX + mainW, contractCenterY);
-    } else {
-      ctx.textAlign = 'center';
-      ctx.font = '700 17.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillStyle = '#fef08a'; ctx.fillText(mainRuleText, width / 2, contractCenterY);
-    }
-    ctx.restore();
+    ctx.textAlign = 'center';
+    ctx.font = '700 17.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillStyle = '#fef08a';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 2;
+    ctx.fillText(mainRuleText + deferNotice, width / 2, contractCenterY);
 
     const ruleRuleY = contractCenterY + 28;
-    ctx.save();
     ctx.font = '500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillStyle = 'rgba(203, 213, 225, 0.72)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(203, 213, 225, 0.72)';
+    ctx.shadowColor = 'transparent';
     ctx.fillText('积分排序规则：胜场数优先  ➔  净胜分优先  ➔  总得分优先', width / 2, ruleRuleY);
     ctx.restore();
 
-    // 6. 右上角 3D 曜金立体勋章
-    const rawEd = String(currentSeasonData.tournamentEdition || '1').replace(/\D/g, '') || '1';
-    const sealPeriodText = `第 ${rawEd} 期`;
+    // 6. 右上角 3D 曜金勋章
+    const rawEd = (data.tournamentEdition || '1').trim();
+    const edNum = rawEd.replace(/\D/g, '') || '1';
+    const sealPeriodText = `第 ${edNum} 期`;
     const now = new Date();
-    const sealDateStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
 
-    const drawLuxuryGoldSeal = (sealX, sealY, radius, periodText, dateText) => {
-      ctx.save();
-      ctx.translate(sealX, sealY);
+    drawGoldMedalSeal(ctx, 915, 168, 92, sealPeriodText, dateStr);
 
-      const goldGrad = ctx.createLinearGradient(-radius, -radius, radius, radius);
-      goldGrad.addColorStop(0.00, '#FFE8A3'); goldGrad.addColorStop(0.25, '#D4AF37');
-      goldGrad.addColorStop(0.50, '#FFF5D6'); goldGrad.addColorStop(0.75, '#996C16');
-      goldGrad.addColorStop(1.00, '#E6C265');
-
-      ctx.save();
-      ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2);
-      const emeraldInnerGrad = ctx.createRadialGradient(0, -15, 10, 0, 0, radius);
-      emeraldInnerGrad.addColorStop(0.00, '#044233'); emeraldInnerGrad.addColorStop(0.70, '#02261d'); emeraldInnerGrad.addColorStop(1.00, '#01150f');
-      ctx.fillStyle = emeraldInnerGrad; ctx.fill();
-      ctx.restore();
-
-      ctx.save();
-      ctx.strokeStyle = 'rgba(255, 232, 163, 0.075)'; ctx.lineWidth = 0.8;
-      for (let i = 0; i < 24; i++) {
-        const a = (i * Math.PI * 2) / 24;
-        ctx.beginPath(); ctx.moveTo(Math.cos(a)*16, Math.sin(a)*16); ctx.lineTo(Math.cos(a)*(radius-18), Math.sin(a)*(radius-18)); ctx.stroke();
-      }
-      ctx.restore();
-
-      ctx.save();
-      ctx.shadowColor = 'rgba(212, 175, 55, 0.5)'; ctx.shadowBlur = 18;
-      ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = goldGrad; ctx.lineWidth = 2.5; ctx.stroke();
-      ctx.restore();
-
-      for (let i = 0; i < 48; i++) {
-        const a = (i * Math.PI * 2) / 48;
-        ctx.beginPath(); ctx.arc(Math.cos(a)*(radius-7), Math.sin(a)*(radius-7), 1.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#FFE5A3'; ctx.fill();
-      }
-
-      ctx.beginPath(); ctx.arc(0, 0, radius - 14, 0, Math.PI * 2); ctx.strokeStyle = goldGrad; ctx.lineWidth = 1.6; ctx.stroke();
-
-      const shuttleSvgD = 'M955.943385 504.713846c-13.508923-7.483077-48.836923-11.106462-70.025847-12.642461 17.211077-23.906462-19.062154-92.947692-23.867076-97.713231-4.253538-4.253538-59.785846-33.673846-88.615385-27.569231 6.025846-28.908308-23.355077-84.361846-27.648-88.615385-4.332308-4.332308-59.785846-33.673846-88.615385-27.56923 6.025846-28.908308-23.355077-84.361846-27.56923-88.694154-4.844308-4.844308-75.736615-42.062769-98.697847-23.04-1.102769-21.307077-4.135385-57.186462-11.657846-70.813539-11.067077-19.849846-52.105846-53.956923-70.537846 1.654154L228.509538 595.101538l1.772308-1.851076 24.812308 24.812307 84.086154-133.513846 28.356923 28.356923-87.433846 130.166154 17.526153 17.486769 100.233847-117.366154 27.726769 27.687385-103.424 114.136615 16.659692 16.580923 114.215385-103.424 27.608615 27.805539-117.366154 100.273231 17.447385 17.447384 130.284308-87.433846 28.435692 28.435692-133.632 84.007385 24.891077 24.930462-1.811692 1.772307 525.430153-220.16c55.532308-18.432 21.464615-59.549538 1.575385-70.537846z';
-      ctx.save();
-      ctx.translate(0, -34);
-      ctx.scale(27/1024, 27/1024);
-      ctx.translate(-500, -600);
-      const shuttlePath = new Path2D(shuttleSvgD);
-      ctx.fillStyle = goldGrad; ctx.shadowColor = 'rgba(255, 232, 163, 0.45)'; ctx.shadowBlur = 8;
-      ctx.fill(shuttlePath);
-      ctx.restore();
-
-      ctx.save();
-      ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillStyle = goldGrad; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.75)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
-      ctx.fillText(periodText, 0, 10);
-      ctx.restore();
-
-      ctx.save();
-      ctx.font = '600 10px "Helvetica Neue", Arial, sans-serif';
-      ctx.fillStyle = 'rgba(255, 236, 174, 0.88)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(dateText, 0, 37);
-      ctx.restore();
-
-      ctx.restore();
-    };
-
-    drawLuxuryGoldSeal(915, 168, 92, sealPeriodText, sealDateStr);
-
-    // 7. 瑞士网格轴线与动态卡片流
+    // 7. 积分卡片流
     const AXIS_RANK_C = 88;
     const AXIS_NAME_L = 155;
     const AXIS_WINLOSS_R = 475;
@@ -877,9 +1094,7 @@
     const availableBottom = targetDockY - 36;
     const totalAvailableSpace = availableBottom - availableTop;
 
-    const thBoxH = 34;
-    const thToCardGap = 12;
-
+    const thBoxH = 34, thToCardGap = 12;
     let rGap = 16, baseHeight = 98;
     if (N <= 6) { rGap = 26; baseHeight = 132; }
     else if (N === 7) { rGap = 22; baseHeight = 120; }
@@ -889,14 +1104,20 @@
     else if (N === 11) { rGap = 12; baseHeight = 88; }
     else if (N === 12) { rGap = 11; baseHeight = 84; }
 
+    const calcTotalH = thBoxH + thToCardGap + (N * baseHeight) + ((N - 1) * rGap);
+    if (calcTotalH > totalAvailableSpace) {
+      rGap = 10;
+      baseHeight = Math.floor((totalAvailableSpace - thBoxH - thToCardGap - (N - 1) * rGap) / N);
+    }
+
     const totalCardsH = (N * baseHeight) + ((N - 1) * rGap);
     const centerOffset = Math.max(0, Math.floor((totalAvailableSpace - (thBoxH + thToCardGap + totalCardsH)) / 2));
     const thBoxY = availableTop + centerOffset;
     const thCenterY = thBoxY + thBoxH / 2;
-
     const cardWidth = 1010;
     const cardX = (width - cardWidth) / 2;
 
+    // 表头
     ctx.save();
     ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
     ctx.font = '600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -908,20 +1129,24 @@
     ctx.textAlign = 'center'; ctx.fillText('本轮奖励', AXIS_HONOR_C, thCenterY);
     ctx.restore();
 
+    // 逐行绘制
     let curY = thBoxY + thBoxH + thToCardGap;
     const uniformRadius = 18;
+    const midTierTags = ['⚡ 稳步上分', '🔥 稳中求进', '🎯 蓄势待发', '🏸 渐入佳境', '💫 战力在线', '🚀 势头强劲'];
 
     ranked.forEach((p, idx) => {
       ctx.save();
       const isVipPerson = (p.statusType === 'vip');
       const isRank1 = (idx === 0);
       const isSponsor = (p.statusType === 'sponsor');
-      const isTeaWinner = (p.statusType === 'tea');
-      const isDeferredWinner = (isTeaWinner && idx >= rewardCount);
+      const isTeaWinner = (p.statusType === 'tea') || (!isVipPerson && isRank1);
+      const isDeferredWinner = (isTeaWinner && idx >= 3);
       const rHeight = baseHeight;
       const rowCenterY = Math.round(curY + rHeight / 2);
 
-      let cardGradStart, cardGradEnd, borderStrokeColor = 'rgba(255, 255, 255, 0.1)', borderWidth = 1.2;
+      let cardGradStart, cardGradEnd;
+      let borderStrokeColor = 'rgba(255, 255, 255, 0.1)';
+      let borderWidth = 1.2;
 
       if (isRank1 && isTeaWinner) {
         cardGradStart = '#9a4708'; cardGradEnd = '#ba5d0c';
@@ -951,25 +1176,20 @@
 
       const cGrad = ctx.createLinearGradient(cardX, curY, cardX + cardWidth, curY + rHeight);
       cGrad.addColorStop(0, cardGradStart); cGrad.addColorStop(1, cardGradEnd);
-      ctx.fillStyle = cGrad; ctx.fill();
+      ctx.fillStyle = cGrad;
+      ctx.fill();
       ctx.shadowColor = 'transparent';
-      ctx.strokeStyle = borderStrokeColor; ctx.lineWidth = borderWidth; ctx.stroke();
+      ctx.strokeStyle = borderStrokeColor;
+      ctx.lineWidth = borderWidth;
+      ctx.stroke();
 
-      if (isVipPerson) {
-        ctx.beginPath(); ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-        ctx.moveTo(cardX + 3, curY + 12); ctx.lineTo(cardX + 3, curY + rHeight - 12); ctx.stroke();
-      }
-      if (isSponsor) {
-        ctx.beginPath(); ctx.strokeStyle = 'rgba(248, 113, 113, 0.85)'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
-        ctx.moveTo(cardX + 3, curY + 12); ctx.lineTo(cardX + 3, curY + rHeight - 12); ctx.stroke();
-      }
-
-      ctx.textBaseline = 'middle';
+      // 排名圆标
       const badgeRadius = Math.min(22, Math.floor(rHeight * 0.23));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(AXIS_RANK_C, rowCenterY, badgeRadius, 0, Math.PI * 2);
 
       if (idx < 3) {
-        ctx.save();
-        ctx.beginPath(); ctx.arc(AXIS_RANK_C, rowCenterY, badgeRadius, 0, Math.PI * 2);
         let metalGrad = ctx.createLinearGradient(AXIS_RANK_C, rowCenterY - badgeRadius, AXIS_RANK_C, rowCenterY + badgeRadius);
         let textColor = '#ffffff';
         if (idx === 0) {
@@ -982,74 +1202,69 @@
           metalGrad.addColorStop(0, '#ffedd5'); metalGrad.addColorStop(0.5, '#fb923c'); metalGrad.addColorStop(1, '#9a3412');
           textColor = '#431407';
         }
-        ctx.fillStyle = metalGrad; ctx.fill();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6; ctx.stroke();
-        ctx.fillStyle = textColor; ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-        ctx.textAlign = 'center'; ctx.fillText(`${p.rank}`, AXIS_RANK_C, rowCenterY);
-        ctx.restore();
-      } else if (isDeferredWinner) {
-        ctx.save();
-        ctx.beginPath(); ctx.arc(AXIS_RANK_C, rowCenterY, badgeRadius, 0, Math.PI * 2);
-        let defGrad = ctx.createLinearGradient(AXIS_RANK_C, rowCenterY - badgeRadius, AXIS_RANK_C, rowCenterY + badgeRadius);
-        defGrad.addColorStop(0, '#78350f'); defGrad.addColorStop(1, '#451a03');
-        ctx.fillStyle = defGrad; ctx.fill();
-        ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)'; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.fillStyle = '#fef08a'; ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-        ctx.textAlign = 'center'; ctx.fillText(`${p.rank}`, AXIS_RANK_C, rowCenterY);
-        ctx.restore();
-      } else {
-        ctx.save();
-        ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)'; ctx.textAlign = 'center';
+        ctx.fillStyle = metalGrad;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.fillStyle = textColor;
+        ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillText(`${p.rank}`, AXIS_RANK_C, rowCenterY);
-        ctx.restore();
+      } else {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${p.rank}`, AXIS_RANK_C, rowCenterY);
       }
+      ctx.restore();
 
+      // 姓名
       ctx.save();
-      ctx.textAlign = 'left'; ctx.fillStyle = isVipPerson ? '#f1f5f9' : '#ffffff';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = isVipPerson ? '#f1f5f9' : '#ffffff';
       ctx.font = '600 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
       ctx.fillText(p.name, AXIS_NAME_L, rowCenterY);
-      ctx.restore();
 
-      ctx.save();
-      ctx.textAlign = 'right'; ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace';
+      // 胜-负
+      ctx.textAlign = 'right';
+      ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
       ctx.fillText(`${p.wins} - ${p.losses}`, AXIS_WINLOSS_R, rowCenterY);
-      ctx.restore();
 
+      // 净胜分
       const diffVal = p.diff;
-      ctx.save();
-      ctx.textAlign = 'right'; ctx.font = '700 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace';
+      const diffText = diffVal > 0 ? `+${diffVal}` : `${diffVal}`;
+      ctx.font = '700 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace';
       ctx.fillStyle = diffVal > 0 ? '#fde047' : (diffVal < 0 ? '#fca5a5' : 'rgba(255,255,255,0.85)');
-      ctx.fillText(`${diffVal > 0 ? '+' : ''}${diffVal}`, AXIS_DIFF_R, rowCenterY);
-      ctx.restore();
+      ctx.fillText(diffText, AXIS_DIFF_R, rowCenterY);
 
+      // 本轮奖励胶囊
+      let pillText = '';
       let badgeTextColor = 'rgba(255, 255, 255, 0.75)';
-      if (isVipPerson) badgeTextColor = '#e2e8f0';
-      else if (isTeaWinner) badgeTextColor = '#ffffff';
-      else if (isSponsor) badgeTextColor = '#fca5a5';
-      else badgeTextColor = 'rgba(203, 213, 225, 0.65)';
+      if (isVipPerson) { pillText = '⭐ 荣誉榜首'; badgeTextColor = '#e2e8f0'; }
+      else if (isRank1) { pillText = `🏆 登顶${itemLabel}`; badgeTextColor = '#ffffff'; }
+      else if (isTeaWinner) { pillText = `🎁 尊享${itemLabel}`; badgeTextColor = '#ffffff'; }
+      else if (isSponsor) { pillText = `🎁 ${itemLabel}赞助`; badgeTextColor = '#fca5a5'; }
+      else { pillText = midTierTags[idx % midTierTags.length]; badgeTextColor = 'rgba(203, 213, 225, 0.65)'; }
 
-      ctx.save();
-      ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
-      ctx.fillStyle = badgeTextColor; ctx.textAlign = 'center';
-      ctx.fillText(p.statusLabel, AXIS_HONOR_C, rowCenterY);
+      ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = badgeTextColor;
+      ctx.textAlign = 'center';
+      ctx.fillText(pillText, AXIS_HONOR_C, rowCenterY);
       ctx.restore();
 
       ctx.restore();
       curY += rHeight + rGap;
     });
 
-    // 8. 底部高定微晶悬浮舱 (光学标靶 + 二维码)
-    const dockW = 324;
-    const dockH = 272;
+    // 8. 底部微晶悬浮二维码舱
+    const dockW = 324, dockH = 272;
     const dockX = (width - dockW) / 2;
     const dockY = height - dockH - 18;
-
-    ctx.save();
-    const dockGlow = ctx.createRadialGradient(width / 2, dockY + dockH / 2, 40, width / 2, dockY + dockH / 2, dockW * 0.7);
-    dockGlow.addColorStop(0, 'rgba(52, 211, 153, 0.16)'); dockGlow.addColorStop(0.7, 'rgba(16, 185, 129, 0.04)'); dockGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = dockGlow; ctx.fillRect(dockX - 40, dockY - 30, dockW + 80, dockH + 60);
 
     ctx.save();
     ctx.beginPath();
@@ -1058,65 +1273,128 @@
     ctx.closePath();
 
     const dockGrad = ctx.createLinearGradient(dockX, dockY, dockX, dockY + dockH);
-    dockGrad.addColorStop(0.00, 'rgba(3, 44, 34, 0.88)'); dockGrad.addColorStop(0.65, 'rgba(2, 28, 22, 0.94)'); dockGrad.addColorStop(1.00, 'rgba(1, 18, 14, 0.98)');
-    ctx.fillStyle = dockGrad; ctx.shadowColor = 'rgba(0, 0, 0, 0.65)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6; ctx.fill();
+    dockGrad.addColorStop(0.00, 'rgba(3, 44, 34, 0.88)');
+    dockGrad.addColorStop(0.65, 'rgba(2, 28, 22, 0.94)');
+    dockGrad.addColorStop(1.00, 'rgba(1, 18, 14, 0.98)');
+    ctx.fillStyle = dockGrad;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 6;
+    ctx.fill();
 
     ctx.shadowColor = 'transparent';
-    const borderGrad = ctx.createLinearGradient(dockX, dockY, dockX + dockW, dockY + dockH);
-    borderGrad.addColorStop(0.0, 'rgba(255, 232, 163, 0.75)'); borderGrad.addColorStop(0.5, 'rgba(52, 211, 153, 0.35)'); borderGrad.addColorStop(1.0, 'rgba(212, 175, 55, 0.6)');
-    ctx.strokeStyle = borderGrad; ctx.lineWidth = 1; ctx.stroke();
-    ctx.restore();
+    ctx.strokeStyle = 'rgba(255, 232, 163, 0.75)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
 
+    // 二维码
     const qrSize = 184;
     const qrX = (width - qrSize) / 2;
     const qrY = dockY + 18;
+    const fallbackQrSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M10 10h30v30h-30z M16 16v18h18v-18z M22 22h6v6h-6z M60 10h30v30h-30z M66 16v18h18v-18z M72 22h6v6h-6z M10 60h30v30h-30z M16 66v18h18v-18z M22 72h6v6h-6z M46 12h8v8h-8z M46 26h8v8h-8z M12 46h8v8h-8z M26 46h8v8h-8z M46 46h8v8h-8z M60 46h12v6h-12z M78 46h12v6h-12z M46 60h8v12h-8z M46 78h8v12h-8z M60 60h8v8h-8z M74 60h8v8h-8z M66 74h8v8h-8z M80 74h10v16h-10z M60 84h12v6h-12z' fill='%2334d399'/><circle cx='50' cy='50' r='10' fill='none' stroke='%23fde047' stroke-width='2'/></svg>";
 
     try {
       const qrImg = new Image();
-      await new Promise((res, rej) => {
-        qrImg.onload = res; qrImg.onerror = rej;
-        const fallbackQrSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M10 10h30v30h-30z M16 16v18h18v-18z M22 22h6v6h-6z M60 10h30v30h-30z M66 16v18h18v-18z M72 22h6v6h-6z M10 60h30v30h-30z M16 66v18h18v-18z M22 72h6v6h-6z M46 12h8v8h-8z M46 26h8v8h-8z M12 46h8v8h-8z M26 46h8v8h-8z M46 46h8v8h-8z M60 46h12v6h-12z M78 46h12v6h-12z M46 60h8v12h-8z M46 78h8v12h-8z M60 60h8v8h-8z M74 60h8v8h-8z M66 74h8v8h-8z M80 74h10v16h-10z M60 84h12v6h-12z' fill='%2334d399'/><circle cx='50' cy='50' r='10' fill='none' stroke='%23fde047' stroke-width='2'/></svg>";
-        qrImg.src = currentSeasonData.customPosterQr || fallbackQrSvg;
-      });
+      await new Promise((res, rej) => { qrImg.onload = res; qrImg.onerror = rej; qrImg.src = data.customPosterQr || fallbackQrSvg; });
       ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
     } catch (e) {}
 
-    // 精密光学四角钛金标靶
-    ctx.save();
-    const reticlePad = 8, rLen = 14;
-    const rX1 = qrX - reticlePad, rY1 = qrY - reticlePad, rX2 = qrX + qrSize + reticlePad, rY2 = qrY + qrSize + reticlePad;
-    ctx.strokeStyle = '#FFE5A3'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(rX1, rY1 + rLen); ctx.lineTo(rX1, rY1); ctx.lineTo(rX1 + rLen, rY1); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(rX2 - rLen, rY1); ctx.lineTo(rX2, rY1); ctx.lineTo(rX2, rY1 + rLen); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(rX1, rY2 - rLen); ctx.lineTo(rX1, rY2); ctx.lineTo(rX1 + rLen, rY2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(rX2 - rLen, rY2); ctx.lineTo(rX2, rY2); ctx.lineTo(rX2, rY2 - rLen); ctx.stroke();
-    ctx.restore();
+    // 精密光学四角钛金对焦标靶
+    const reticlePad = 8;
+    const rX1 = qrX - reticlePad, rY1 = qrY - reticlePad;
+    const rX2 = qrX + qrSize + reticlePad, rY2 = qrY + qrSize + reticlePad;
+    const rLen = 14;
+    ctx.strokeStyle = '#FFE5A3';
+    ctx.lineWidth = 1.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(rX1, rY1 + rLen); ctx.lineTo(rX1, rY1); ctx.lineTo(rX1 + rLen, rY1);
+    ctx.moveTo(rX2 - rLen, rY1); ctx.lineTo(rX2, rY1); ctx.lineTo(rX2, rY1 + rLen);
+    ctx.moveTo(rX1, rY2 - rLen); ctx.lineTo(rX1, rY2); ctx.lineTo(rX1 + rLen, rY2);
+    ctx.moveTo(rX2 - rLen, rY2); ctx.lineTo(rX2, rY2); ctx.lineTo(rX2, rY2 - rLen);
+    ctx.stroke();
 
+    // 二维码指引文案
     const divY = qrY + qrSize + 15;
-    const divLineGrad = ctx.createLinearGradient(dockX + 35, divY, dockX + dockW - 35, divY);
-    divLineGrad.addColorStop(0.0, 'rgba(212, 175, 55, 0)'); divLineGrad.addColorStop(0.5, 'rgba(255, 232, 163, 0.45)'); divLineGrad.addColorStop(1.0, 'rgba(212, 175, 55, 0)');
-    ctx.beginPath(); ctx.moveTo(dockX + 35, divY); ctx.lineTo(dockX + dockW - 35, divY); ctx.strokeStyle = divLineGrad; ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(dockX + 35, divY); ctx.lineTo(dockX + dockW - 35, divY);
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
 
-    ctx.save();
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillStyle = '#FFFFFF'; ctx.letterSpacing = '0.6px';
+    ctx.fillStyle = '#FFFFFF';
     ctx.fillText('长按识别二维码 · 查看完整赛程与比分', width / 2, divY + 23);
     ctx.restore();
 
-    ctx.restore();
+    return canvas.toDataURL('image/png');
+  }
 
-    const dataUrl = canvas.toDataURL('image/png');
-    document.getElementById('posterImgTag').src = dataUrl;
+  function drawGoldMedalSeal(ctx, sealX, sealY, radius, periodText, dateText) {
+    ctx.save();
+    ctx.translate(sealX, sealY);
+
+    const goldGrad = ctx.createLinearGradient(-radius, -radius, radius, radius);
+    goldGrad.addColorStop(0.00, '#FFE8A3');
+    goldGrad.addColorStop(0.25, '#D4AF37');
+    goldGrad.addColorStop(0.50, '#FFF5D6');
+    goldGrad.addColorStop(0.75, '#996C16');
+    goldGrad.addColorStop(1.00, '#E6C265');
+
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    const emeraldInnerGrad = ctx.createRadialGradient(0, -15, 10, 0, 0, radius);
+    emeraldInnerGrad.addColorStop(0.00, '#044233');
+    emeraldInnerGrad.addColorStop(0.70, '#02261d');
+    emeraldInnerGrad.addColorStop(1.00, '#01150f');
+    ctx.fillStyle = emeraldInnerGrad;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = goldGrad;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // 放射细线
+    ctx.strokeStyle = 'rgba(255, 232, 163, 0.08)';
+    ctx.lineWidth = 0.8;
+    for (let i = 0; i < 24; i++) {
+      const angle = (i * Math.PI * 2) / 24;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(angle) * 16, Math.sin(angle) * 16);
+      ctx.lineTo(Math.cos(angle) * (radius - 18), Math.sin(angle) * (radius - 18));
+      ctx.stroke();
+    }
+
+    // 羽毛球小矢量
+    ctx.fillStyle = goldGrad;
+    ctx.font = '22px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🏸', 0, -32);
+
+    // 期数大字
+    ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.fillText(periodText, 0, 10);
+
+    // 日期
+    ctx.font = '600 10px monospace';
+    ctx.fillStyle = 'rgba(255, 236, 174, 0.88)';
+    ctx.fillText(dateText, 0, 37);
+
+    ctx.restore();
   }
 
   function extractPlayers(teamStr) {
     if (!teamStr) return [];
     return teamStr.split(/[/／+&＋、,，]+/).map(s => s.trim()).filter(Boolean);
   }
-  function escapeHtml(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function escapeAttr(str) { return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 </script>
-
 </body>
 </html>
