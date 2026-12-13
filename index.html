@@ -1048,9 +1048,11 @@
     const maxProbe = 30;
     const probePromises = [];
 
+    const timestamp = Date.now(); // 动态防缓存时间戳：穿透移动端磁盘与 Cloudflare 边缘节点
+
     for (let i = 1; i <= maxProbe; i++) {
       probePromises.push(
-        fetch(`data/season-${i}.json`, { cache: 'no-cache' })
+        fetch(`data/season-${i}.json?_t=${timestamp}`, { cache: 'no-store' })
           .then(res => {
             if (res.ok) return res.json().then(data => ({ edition: i, data }));
             return null;
