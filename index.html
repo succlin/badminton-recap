@@ -209,14 +209,14 @@
     .top-marquee-container {
       width: 100%;
       max-width: 620px;
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
       align-items: center;
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(52, 211, 153, 0.28);
       border-radius: 99px;
-      padding: 4px 10px 4px 8px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.25);
+      padding: 5px 12px 5px 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.2);
       overflow: hidden;
       user-select: none;
     }
@@ -241,16 +241,15 @@
     .marquee-track-mask {
       flex: 1;
       overflow: hidden;
-      margin-left: 8px;
+      margin-left: 10px;
       position: relative;
-      mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, black 3%, black 97%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 3%, black 97%, transparent 100%);
     }
 
     .marquee-track {
       display: inline-flex;
       align-items: center;
-      gap: 18px;
       white-space: nowrap;
       will-change: transform;
       animation: marqueeScroll 24s linear infinite;
@@ -271,46 +270,54 @@
       gap: 6px;
       font-size: 12.5px;
       color: #ffffff;
-      font-weight: 600;
+      white-space: nowrap;
     }
 
-    .marquee-rank-pill {
-      font-size: 11px;
+    /* 名次无底框着色文字 */
+    .marquee-rank-text {
+      font-size: 12px;
       font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 4px;
-      line-height: 1.2;
+      letter-spacing: 0.5px;
     }
-    .marquee-rank-1 { background: #fef08a; color: #854d0e; }
-    .marquee-rank-2 { background: #e2e8f0; color: #1e293b; }
-    .marquee-rank-3 { background: #ffedd5; color: #9a3412; }
+    .marquee-rank-1 { color: #fde047; text-shadow: 0 0 8px rgba(253, 224, 71, 0.4); }
+    .marquee-rank-2 { color: #e2e8f0; text-shadow: 0 0 8px rgba(226, 232, 240, 0.3); }
+    .marquee-rank-3 { color: #fdba74; text-shadow: 0 0 8px rgba(251, 146, 60, 0.3); }
 
+    /* 球友姓名：通透大字主角 */
     .marquee-player-name {
       color: #ffffff;
       font-weight: 800;
+      font-size: 13px;
       letter-spacing: 0.2px;
     }
 
-    .marquee-stats-tag {
+    .marquee-inner-dot {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 11px;
+    }
+
+    /* 战绩净胜分：清爽等宽纯文字 */
+    .marquee-stats-text {
       color: #a7f3d0;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: rgba(16, 185, 129, 0.2);
-      padding: 1px 6px;
-      border-radius: 4px;
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
     }
 
-    .marquee-status-pill {
-      color: #fde047;
-      font-size: 11.5px;
+    /* 荣誉文案：微金柔和文字 */
+    .marquee-status-text {
+      color: #fef08a;
+      font-size: 12px;
       font-weight: 700;
     }
 
-    .marquee-dot-sep {
-      color: rgba(255, 255, 255, 0.28);
-      font-weight: 900;
-      margin: 0 4px;
+    /* 单元间隔竖线 */
+    .marquee-bar-divider {
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 11.5px;
+      font-weight: 300;
+      margin: 0 14px;
+      vertical-align: middle;
     }
 
     /* =================== 📸 置顶高定战报海报专区 =================== */
@@ -673,7 +680,7 @@
   }
 
   /* ==========================================================================
-     🏆 顶部前三名极光跑马灯渲染引擎 (双重循环无缝拼接 · 自动平滑滚动)
+     🏆 顶部前三名极光跑马灯渲染引擎 (流式无框排版 · 竖线优雅分割)
      ========================================================================== */
   function renderTopMarquee() {
     const container = document.getElementById('topMarqueeContainer');
@@ -699,12 +706,14 @@
 
       return `
         <div class="marquee-item">
-          <span class="marquee-rank-pill ${rCls}">${medal} TOP ${idx + 1}</span>
+          <span class="marquee-rank-text ${rCls}">${medal} NO.${idx + 1}</span>
           <span class="marquee-player-name">${escapeHtml(p.name)}</span>
-          <span class="marquee-stats-tag">${p.wins}胜${p.losses}负 · ${diffStr}分</span>
-          <span class="marquee-status-pill">${escapeHtml(statusLabel)}</span>
+          <span class="marquee-inner-dot">·</span>
+          <span class="marquee-stats-text">${p.wins}胜${p.losses}负 (${diffStr})</span>
+          <span class="marquee-inner-dot">·</span>
+          <span class="marquee-status-text">${escapeHtml(statusLabel)}</span>
         </div>
-        <span class="marquee-dot-sep">✦</span>
+        <span class="marquee-bar-divider">|</span>
       `;
     }).join('');
 
