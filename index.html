@@ -457,14 +457,14 @@
       border-bottom: 1px solid #f1f5f9;
     }
 
-    /* 💡 球星追踪：单行横滑无滚动条极简滑轨 (解放首屏高度) */
+    /* 💡 球星追踪：iOS 极简灵动微滑轨 (去厚重胶囊) */
     .filter-chips {
       display: flex;
       flex-wrap: nowrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       gap: 6px;
-      padding: 2px 2px 8px 2px;
+      padding: 2px 2px 6px 2px;
       margin-bottom: 10px;
       scrollbar-width: none;
     }
@@ -474,15 +474,15 @@
 
     .player-chip {
       flex-shrink: 0;
-      padding: 5px 12px;
-      border-radius: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
       font-size: 12px;
-      font-weight: 700;
-      background: #f8fafc;
-      color: #334155;
+      font-weight: 600;
+      background: transparent;
+      color: #475569;
       border: 1px solid #e2e8f0;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       white-space: nowrap;
@@ -492,80 +492,68 @@
       background: #065f46;
       color: #ffffff;
       border-color: #065f46;
-      box-shadow: 0 2px 6px rgba(6, 95, 70, 0.25);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(6, 95, 70, 0.18);
     }
 
+    /* 💡 轮次与赛事卡片：去胶囊化 · 人文赛事排版 */
     .round-card {
       background: #ffffff;
-      border-radius: 14px;
-      padding: 11px 12px;
+      border-radius: 12px;
+      padding: 10px 12px;
       border: 1px solid #e2e8f0;
       margin-bottom: 10px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.02);
     }
 
     .round-card-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       margin-bottom: 8px;
       padding-bottom: 6px;
-      border-bottom: 1px dashed #e2e8f0;
+      border-bottom: 1px solid #f1f5f9;
     }
 
-    .round-badge {
-      background: #065f46;
-      color: #ffffff;
-      font-size: 11px;
+    /* 纯文字轮次标题 (彻底告别绿色大药丸) */
+    .round-title-text {
+      font-size: 13.5px;
       font-weight: 800;
-      padding: 2.5px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.5px;
+      color: #0f172a;
+      letter-spacing: 0.3px;
     }
 
-    /* 💡 优化项 3：候场轮空灵动微标 */
-    .round-rest-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2.5px 9px;
-      border-radius: 99px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    /* 纯文字候场/轮空提示 (彻底告别黄色大药丸) */
+    .round-rest-text {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #64748b;
     }
-    .round-rest-pill.rest {
-      background: #fef3c7;
+    .round-rest-text.is-resting {
       color: #b45309;
-      border: 1px solid #fde68a;
-    }
-    .round-rest-pill.all {
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
     }
 
-    /* 💡 优化项 2：赛事转播级对阵流水卡片 */
+    /* 💡 对阵流水行：极简赛事转播排版 */
     .match-item {
-      border-radius: 10px;
-      padding: 9px 11px;
-      margin-bottom: 7px;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .match-item:last-child { margin-bottom: 0; }
     
+    /* 仅保留左侧 3px 极细场地色彩标识线 */
     .match-item.court-1 { 
-      background: #f8fafc; 
-      border: 1px solid #e2e8f0; 
-      border-left: 3.5px solid #10b981; 
+      border-left: 3px solid #10b981; 
     }
     .match-item.court-2 { 
-      background: #f8fafc; 
-      border: 1px solid #e2e8f0; 
-      border-left: 3.5px solid #0284c7; 
+      border-left: 3px solid #0284c7; 
     }
 
     .match-left {
@@ -577,16 +565,16 @@
       font-size: 13px;
     }
 
-    /* 场地专属标识标签 */
+    /* 场地索引微字阶 (纯文本 · 无底色胶囊) */
     .match-court-tag {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      margin-right: 2px;
       white-space: nowrap;
     }
-    .match-item.court-1 .match-court-tag { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-    .match-item.court-2 .match-court-tag { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .court-1 .match-court-tag { color: #059669; }
+    .court-2 .match-court-tag { color: #0284c7; }
 
     .match-vs-wrap {
       display: inline-flex;
@@ -603,67 +591,74 @@
       align-items: center;
       gap: 2px;
     }
-    .team-t.win { color: #047857; font-weight: 800; }
-    .team-player-name { font-weight: 700; }
-    .team-sep-dot { color: #94a3b8; font-weight: 900; margin: 0 1px; font-size: 10px; }
-    .trophy-icon { font-size: 12px; margin-left: 2px; }
+    .team-t.win { 
+      color: #047857; 
+      font-weight: 800; 
+    }
+    .team-player-name { 
+      font-weight: 700; 
+    }
+    .team-sep-dot { 
+      color: #cbd5e1; 
+      font-weight: 900; 
+      margin: 0 1px; 
+      font-size: 10px; 
+    }
+    .trophy-icon { 
+      font-size: 12px; 
+      margin-left: 1px; 
+    }
     
+    /* 纯文字 vs 标识 (彻底告别黄色方块盒) */
     .vs-tag {
-      font-size: 10px;
-      font-weight: 900;
-      color: #f59e0b;
-      margin: 0 4px;
-      letter-spacing: 0.5px;
-      background: #fffbeb;
-      padding: 1px 4px;
-      border-radius: 4px;
-      border: 1px solid #fef3c7;
+      font-size: 11px;
+      font-style: italic;
+      font-weight: 800;
+      color: #94a3b8;
+      margin: 0 3px;
+      user-select: none;
     }
 
-    /* 待开赛与已完赛记分牌微晶样式 */
-    .score-badge {
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 12px;
+    /* 💡 Apple Sports 级电子比分 (纯等宽字阶 · 无外层多余药丸) */
+    .score-display {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-size: 13.5px;
       font-weight: 800;
       white-space: nowrap;
       user-select: none;
-    }
-    .score-badge.pending {
-      background: #f0fdf4;
-      border: 1px solid #a7f3d0;
-      color: #059669;
-      font-size: 11px;
-      font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      min-width: 44px;
+      justify-content: flex-end;
     }
-    .pending-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    
+    /* 待开赛纯净占位符 */
+    .score-display.pending {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      letter-spacing: 1px;
     }
-    .score-badge.finished {
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      display: inline-flex;
-      align-items: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-      font-size: 13px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    .sc-val.win { color: #047857; font-weight: 900; }
-    .sc-val { color: #64748b; font-weight: 700; }
-    .sc-div { color: #cbd5e1; margin: 0 3px; font-weight: 700; }
 
-    body.has-filter .match-item { opacity: 0.2; transition: all 0.2s; }
+    .sc-val.win { 
+      color: #047857; 
+      font-weight: 900; 
+    }
+    .sc-val { 
+      color: #64748b; 
+      font-weight: 700; 
+    }
+    .sc-div { 
+      color: #cbd5e1; 
+      margin: 0 2px; 
+      font-weight: 700; 
+    }
+
+    body.has-filter .match-item { opacity: 0.18; transition: all 0.2s; }
     body.has-filter .match-item.is-highlighted {
       opacity: 1 !important;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
-      transform: scale(1.015);
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.2);
+      transform: scale(1.01);
       background: #ffffff !important;
     }
 
@@ -1451,7 +1446,7 @@
       return;
     }
 
-    // 搭档高精点阵排版解析器 (如 "鹏鹏 · 芳舒")
+    // 搭档纯净点阵排版 (如 "鹏鹏 · 芳舒")
     const formatTeamHtml = (teamStr, isWin) => {
       const players = extractPlayers(teamStr);
       if (players.length <= 1) {
@@ -1471,19 +1466,19 @@
       return `
         <div class="match-item court-${cNum}" data-match-players="${escapeAttr(matchPlayers)}">
           <div class="match-left">
-            <span class="match-court-tag">${cNum}号场·第${match.num || 1}场</span>
+            <span class="match-court-tag">${cNum}号场 · #${match.num || 1}</span>
             <div class="match-vs-wrap">
               ${formatTeamHtml(match.t1, t1Win)}
               ${t1Win ? '<span class="trophy-icon">🏆</span>' : ''}
-              <span class="vs-tag">VS</span>
+              <span class="vs-tag">vs</span>
               ${formatTeamHtml(match.t2, t2Win)}
               ${t2Win ? '<span class="trophy-icon">🏆</span>' : ''}
             </div>
           </div>
-          <div class="score-badge ${hasScore ? 'finished' : 'pending'}">
+          <div class="score-display ${hasScore ? 'finished' : 'pending'}">
             ${hasScore 
               ? `<span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span><span class="sc-div">:</span><span class="sc-val ${t2Win ? 'win' : ''}">${n2}</span>` 
-              : '<span class="pending-dot"></span>待开赛'}
+              : '— : —'}
           </div>
         </div>
       `;
@@ -1492,13 +1487,13 @@
     container.innerHTML = schedule.map(item => {
       const isResting = (item.rest && item.rest !== '全员上场');
       const restHtml = isResting 
-        ? `<span class="round-rest-pill rest">☕ 候场: ${escapeHtml(item.rest)}</span>`
-        : `<span class="round-rest-pill all">⚡ 全员上场</span>`;
+        ? `<span class="round-rest-text is-resting">候场 · ${escapeHtml(item.rest)}</span>`
+        : `<span class="round-rest-text">⚡ 全员上场</span>`;
 
       return `
         <div class="round-card">
           <div class="round-card-top">
-            <span class="round-badge">第 ${item.round} 轮</span>
+            <span class="round-title-text">第 ${item.round} 轮</span>
             ${restHtml}
           </div>
           ${renderResultMatch(item.m1, 1)}
