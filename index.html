@@ -320,13 +320,93 @@
       vertical-align: middle;
     }
 
-    /* =================== 📸 置顶高定战报海报专区 =================== */
+    /* =================== 📱 行业顶级吸顶分段式 TAB 控制器 =================== */
+    .segmented-tab-sticky-wrap {
+      position: sticky;
+      top: 8px;
+      z-index: 99;
+      margin-bottom: 14px;
+      padding: 2px 0;
+    }
+
+    .segmented-tab-bar {
+      display: flex;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 14px;
+      padding: 4px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      gap: 4px;
+    }
+
+    .seg-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .seg-tab-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* 激活态：深墨翡翠微晶高光药丸 */
+    .seg-tab-btn.active {
+      background: linear-gradient(135deg, #065f46 0%, #042f2e 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .seg-tab-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #047857;
+      transition: all 0.2s;
+    }
+
+    .seg-tab-btn.active .seg-tab-badge {
+      background: rgba(253, 224, 71, 0.25);
+      color: #fde047;
+    }
+
+    /* 双模面板切换与平滑入场动效 */
+    .recap-tab-panel {
+      display: none;
+      animation: tabFadeIn 0.22s ease-out;
+    }
+
+    .recap-tab-panel.active {
+      display: block;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =================== 📸 战报海报卡片 =================== */
     .poster-card {
       background: #ffffff;
       border-radius: 16px;
       padding: 14px;
       border: 1px solid #e2e8f0;
-      margin-bottom: 14px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
@@ -589,23 +669,41 @@
     </div>
   </div>
 
-  <!-- 📸 官方高定战报海报置顶专区 (图2超清大图) -->
-  <div class="poster-card">
-    <div class="poster-tip">📱 微信/手机端提示：长按下方海报可直接“保存到手机”分享群聊！</div>
-    <div class="poster-img-wrap">
-      <img id="posterImgTag" class="poster-img" alt="羽毛球赛事战报海报" src="">
+  <!-- 📱 行业顶级吸顶分段式 TAB 控制器 -->
+  <div class="segmented-tab-sticky-wrap">
+    <div class="segmented-tab-bar">
+      <button type="button" class="seg-tab-btn active" id="tabBtnPoster" onclick="switchRecapTab('poster')">
+        <span>📸 完赛战报</span>
+        <span class="seg-tab-badge">海报</span>
+      </button>
+      <button type="button" class="seg-tab-btn" id="tabBtnSchedule" onclick="switchRecapTab('schedule')">
+        <span>⏱️ 赛程复盘</span>
+        <span class="seg-tab-badge" id="scheduleTotalBadge">0场</span>
+      </button>
     </div>
   </div>
 
-  <!-- ⏱️ 赛程复盘与终局对决比分流水 -->
-  <div class="section-card">
-    <div class="section-title">
-      <span>⏱️ 赛程复盘与终局对决比分</span>
-      <span id="scheduleCourtDesc" style="font-size: 11.5px; font-weight: normal; color: var(--text-muted);"></span>
+  <!-- 面板 ①：完赛海报专区 -->
+  <div class="recap-tab-panel active" id="tabPanelPoster">
+    <div class="poster-card">
+      <div class="poster-tip">📱 微信/手机端提示：长按下方海报可直接“保存到手机”分享群聊！</div>
+      <div class="poster-img-wrap">
+        <img id="posterImgTag" class="poster-img" alt="羽毛球赛事战报海报" src="">
+      </div>
     </div>
-    <div style="font-size:12px; color:#64748b; margin-bottom:8px;">🔍 球星追踪 (支持多选高亮)：</div>
-    <div class="filter-chips" id="filterChipsContainer"></div>
-    <div id="scheduleCardsContainer"></div>
+  </div>
+
+  <!-- 面板 ②：赛程终局比分复盘专区 -->
+  <div class="recap-tab-panel" id="tabPanelSchedule">
+    <div class="section-card">
+      <div class="section-title">
+        <span>⏱️ 终局全场对决流水</span>
+        <span id="scheduleCourtDesc" style="font-size: 11.5px; font-weight: normal; color: var(--text-muted);"></span>
+      </div>
+      <div style="font-size:12px; color:#64748b; margin-bottom:8px;">🔍 球星追踪 (支持多选高亮)：</div>
+      <div class="filter-chips" id="filterChipsContainer"></div>
+      <div id="scheduleCardsContainer"></div>
+    </div>
   </div>
 
   <!-- 底部专属署名 (行业顶级高定微晶版) -->
@@ -685,6 +783,30 @@
     loadSeasonByEdition(parseInt(val, 10));
   }
 
+  /* ==========================================================================
+     📱 双模 TAB 切换控制器 (原生触感 · 状态记忆)
+     ========================================================================== */
+  let currentActiveTab = 'poster'; // 'poster' | 'schedule'
+
+  function switchRecapTab(tabKey) {
+    currentActiveTab = tabKey;
+    const isPoster = (tabKey === 'poster');
+
+    const btnPoster = document.getElementById('tabBtnPoster');
+    const btnSchedule = document.getElementById('tabBtnSchedule');
+    const panelPoster = document.getElementById('tabPanelPoster');
+    const panelSchedule = document.getElementById('tabPanelSchedule');
+
+    if (btnPoster && btnSchedule) {
+      btnPoster.classList.toggle('active', isPoster);
+      btnSchedule.classList.toggle('active', !isPoster);
+    }
+    if (panelPoster && panelSchedule) {
+      panelPoster.classList.toggle('active', isPoster);
+      panelSchedule.classList.toggle('active', !isPoster);
+    }
+  }
+
   function loadSeasonByEdition(edNum) {
     const target = availableSeasons.find(item => item.edition === edNum);
     if (!target) return;
@@ -702,8 +824,23 @@
     renderFilterChips();
     renderScheduleCards();
 
+    // 动态同步赛程 Tab 角标场次 (如 "22场")
+    updateTabBadgeCount();
+
     // 动态绘制并注入 1080×1920 海报
     renderPosterImage();
+  }
+
+  function updateTabBadgeCount() {
+    const badgeEl = document.getElementById('scheduleTotalBadge');
+    if (!badgeEl || !currentSeasonData) return;
+
+    let matchCount = 0;
+    (currentSeasonData.schedule || []).forEach(r => {
+      if (r.m1) matchCount++;
+      if (r.m2) matchCount++;
+    });
+    badgeEl.innerText = `${matchCount}场`;
   }
 
   function renderHeaderBranding(data) {
