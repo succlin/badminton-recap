@@ -496,6 +496,41 @@
       box-shadow: 0 2px 6px rgba(6, 95, 70, 0.18);
     }
 
+    /* 🎯 球星专属出战顶置舱 (无候场 · 纯对决聚焦) */
+    .spotlight-box {
+      background: #ffffff;
+      border: 1.5px solid #10b981;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.1);
+      animation: tabFadeIn 0.2s ease-out;
+    }
+
+    .spotlight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #bbf7d0;
+    }
+
+    .spotlight-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #065f46;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .spotlight-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #047857;
+    }
+
     /* 💡 轮次与赛事卡片：去胶囊化 · 人文赛事排版 */
     .round-card {
       background: #ffffff;
@@ -953,6 +988,8 @@
       </div>
       <div style="font-size:12px; color:#64748b; margin-bottom:6px;">🔍 球星追踪 (单手横滑·多选高亮)：</div>
       <div class="filter-chips" id="filterChipsContainer"></div>
+      <!-- 🎯 球星专属出战顶置舱 (忽略候场，仅置顶对阵) -->
+      <div id="spotlightScheduleContainer" style="display: none;"></div>
       <div id="scheduleCardsContainer"></div>
     </div>
   </div>
@@ -1505,18 +1542,28 @@
     applyFilterHighlight();
   }
 
+  /* ==========================================================================
+     🔍 球星追踪引擎：置顶生成专属出战时刻表 (彻底忽略候场)
+     ========================================================================== */
   function applyFilterHighlight() {
     const isAll = (activeFilterPlayers.size === 0);
-    const allMatches = document.querySelectorAll('.match-item');
+    const spotlightContainer = document.getElementById('spotlightScheduleContainer');
+    const allMatches = document.querySelectorAll('#scheduleCardsContainer .match-item');
 
     if (isAll) {
       document.body.classList.remove('has-filter');
       allMatches.forEach(m => m.classList.remove('is-highlighted'));
+      if (spotlightContainer) {
+        spotlightContainer.style.display = 'none';
+        spotlightContainer.innerHTML = '';
+      }
       return;
     }
 
     document.body.classList.add('has-filter');
     const selectedArr = Array.from(activeFilterPlayers);
+
+    // 1. 下方全场流水保持高亮对比
     allMatches.forEach(matchDiv => {
       const pStr = matchDiv.getAttribute('data-match-players') || '';
       const matchPlayersArr = pStr.split('||');
@@ -1524,6 +1571,84 @@
       if (isMatch) matchDiv.classList.add('is-highlighted');
       else matchDiv.classList.remove('is-highlighted');
     });
+
+    // 2. 顶置专属出战舱：严格忽略候场，只提取该球星所有出战场次
+    if (!spotlightContainer) return;
+
+    const schedule = currentSeasonData?.schedule || [];
+    const isSingle = (currentSeasonData?.courtCount === 1);
+    const matchedList = [];
+
+    schedule.forEach(roundItem => {
+      [ { m: roundItem.m1, cNum: 1 }, { m: roundItem.m2, cNum: 2 } ].forEach(({ m, cNum }) => {
+        if (!m || (isSingle && cNum === 2)) return;
+        const matchPlayers = [...extractPlayers(m.t1), ...extractPlayers(m.t2)];
+        const isHit = selectedArr.every(p => matchPlayers.includes(p));
+        if (isHit) {
+          matchedList.push({ round: roundItem.round, cNum, match: m });
+        }
+      });
+    });
+
+    if (matchedList.length === 0) {
+      spotlightContainer.innerHTML = `
+        <div class="spotlight-box">
+          <div class="spotlight-header">
+            <span class="spotlight-title">🎯 ${escapeHtml(selectedArr.join('、'))} · 专属赛程</span>
+            <span class="spotlight-count">共 0 场</span>
+          </div>
+          <div style="font-size:12.5px; color:#94a3b8; text-align:center; padding:8px 0;">本期暂无出战对决</div>
+        </div>
+      `;
+      spotlightContainer.style.display = 'block';
+      return;
+    }
+
+    const formatTeamHtml = (teamStr, isWin) => {
+      const players = extractPlayers(teamStr);
+      if (players.length <= 1) {
+        return `<span class="team-t ${isWin ? 'win' : ''}"><span class="team-player-name">${escapeHtml(teamStr)}</span></span>`;
+      }
+      return `<span class="team-t ${isWin ? 'win' : ''}">${players.map(p => `<span class="team-player-name">${escapeHtml(p)}</span>`).join('<span class="team-sep-dot">·</span>')}</span>`;
+    };
+
+    const spotlightRowsHtml = matchedList.map(({ round, cNum, match }) => {
+      const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
+      const hasScore = !isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0);
+      const t1Win = hasScore && n1 > n2;
+      const t2Win = hasScore && n2 > n1;
+
+      return `
+        <div class="match-item court-${cNum}" style="margin-bottom:6px;">
+          <div class="match-left">
+            <span class="match-court-tag" style="font-weight:800; color:#065f46;">第${round}轮${isSingle ? '' : ` · ${cNum}号场`}</span>
+            <div class="match-vs-wrap">
+              ${formatTeamHtml(match.t1, t1Win)}
+              ${t1Win ? '<span class="trophy-icon">🏆</span>' : ''}
+              <span class="vs-tag">vs</span>
+              ${formatTeamHtml(match.t2, t2Win)}
+              ${t2Win ? '<span class="trophy-icon">🏆</span>' : ''}
+            </div>
+          </div>
+          <div class="score-display ${hasScore ? 'finished' : 'pending'}">
+            ${hasScore 
+              ? `<span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span><span class="sc-div">:</span><span class="sc-val ${t2Win ? 'win' : ''}">${n2}</span>` 
+              : '— : —'}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    spotlightContainer.innerHTML = `
+      <div class="spotlight-box">
+        <div class="spotlight-header">
+          <span class="spotlight-title">🎯 ${escapeHtml(selectedArr.join('、'))} · 专属出战时刻</span>
+          <span class="spotlight-count">共 ${matchedList.length} 场对决</span>
+        </div>
+        ${spotlightRowsHtml}
+      </div>
+    `;
+    spotlightContainer.style.display = 'block';
   }
 
   /* ==========================================================================
