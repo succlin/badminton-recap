@@ -928,20 +928,29 @@
       font-size: 12.5px;
     }
 
-    /* 奥运金银铜微勋章阶梯 */
+    /* 奥运金银铜固定三槽微栅格 (金·银·铜 垂向绝对对齐) */
     .fame-medals-wrap {
       display: inline-flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 3px;
+      gap: 2px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       white-space: nowrap;
+      min-width: 72px;
+    }
+    .medal-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 23px;
+      text-align: center;
     }
     .m-gold { color: #d97706; }
     .m-silver { color: #475569; }
     .m-bronze { color: #b45309; }
+    .m-dash { color: #cbd5e1; font-weight: 400; font-size: 11px; }
     .m-none { color: #cbd5e1; font-weight: 400; }
   </style>
 </head>
@@ -2353,16 +2362,15 @@
       const isTop3 = (idx < 3); // 前三甲优胜区浅底高光
       const rankText = String(idx + 1).padStart(2, '0');
 
-      // 奥运微勋章金银铜解构呈现
+      // 奥运三槽绝对对齐呈现 (金·银·铜 物理定距)
       let medalHtml = '';
       if (p.gold === 0 && p.silver === 0 && p.bronze === 0) {
         medalHtml = '<span class="m-none">—</span>';
       } else {
-        const parts = [];
-        if (p.gold > 0) parts.push(`<span class="m-gold">🥇${p.gold}</span>`);
-        if (p.silver > 0) parts.push(`<span class="m-silver">🥈${p.silver}</span>`);
-        if (p.bronze > 0) parts.push(`<span class="m-bronze">🥉${p.bronze}</span>`);
-        medalHtml = parts.join(' ');
+        const gSlot = p.gold > 0 ? `<span class="medal-slot m-gold">🥇${p.gold}</span>` : '<span class="medal-slot m-dash">—</span>';
+        const sSlot = p.silver > 0 ? `<span class="medal-slot m-silver">🥈${p.silver}</span>` : '<span class="medal-slot m-dash">—</span>';
+        const bSlot = p.bronze > 0 ? `<span class="medal-slot m-bronze">🥉${p.bronze}</span>` : '<span class="medal-slot m-dash">—</span>';
+        medalHtml = `${gSlot}${sSlot}${bSlot}`;
       }
 
       return `
