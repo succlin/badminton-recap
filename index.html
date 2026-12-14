@@ -504,15 +504,8 @@
       color: #0f172a;
       letter-spacing: 0.2px;
     }
+	/* =================== ⚽ 体育职业联赛级三段式对阵行 (Match Fixture Row) =================== */
 
-    .round-rest-text {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: #64748b;
-    }
-    .round-rest-text.is-resting { color: #b45309; }
-
-    /* =================== ⚽ 体育职业联赛级三段式对阵行 (Match Fixture Row) =================== */
     .match-item {
       border-radius: 8px;
       padding: 9px 8px;
@@ -1747,17 +1740,12 @@
       `;
     };
 
+    // 方案 A：彻底切除卡片右上角密密麻麻的候场名单，专注纯粹竞技交锋
     container.innerHTML = schedule.map(item => {
-      const isResting = (item.rest && item.rest !== '全员上场');
-      const restHtml = isResting 
-        ? `<span class="round-rest-text is-resting">候场 · ${escapeHtml(item.rest)}</span>`
-        : `<span class="round-rest-text">⚡ 全员上场</span>`;
-
       return `
         <div class="round-card">
           <div class="round-card-top">
             <span class="round-title-text">第 ${item.round} 轮</span>
-            ${restHtml}
           </div>
           ${renderResultMatch(item.m1, 1)}
           ${isSingle ? '' : renderResultMatch(item.m2, 2)}
