@@ -985,11 +985,10 @@
     /* 排名红字与等宽阶梯 (01, 02, 03) */
     .fame-rank-num {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 900;
       text-align: center;
       display: inline-block;
-      width: 24px;
     }
     .fame-rank-top {
       color: #dc2626 !important;
@@ -998,54 +997,39 @@
       color: #64748b;
     }
 
-    /* 球友圆形徽章头像 + 姓名 */
-    .fame-player-cell {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .fame-avatar-circle {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #065f46 0%, #042f2e 100%);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-      flex-shrink: 0;
-    }
-    .playoff-zone .fame-avatar-circle {
-      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-    }
-
+    /* 纯净球友全名大字：无头像，抗折行 */
     .fame-player-name {
       font-weight: 800;
       color: #0f172a;
       font-size: 13.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
     }
 
     /* 胜/负与等宽数据 */
     .fame-mono-stat {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
-    .fame-honor-tag {
-      font-size: 10.5px;
+    /* 奥运金银铜微勋章阶梯 */
+    .fame-medals-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 3px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-size: 11px;
       font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-      display: inline-block;
+      white-space: nowrap;
     }
+    .m-gold { color: #d97706; }
+    .m-silver { color: #475569; }
+    .m-bronze { color: #b45309; }
+    .m-none { color: #cbd5e1; font-weight: 400; }
   </style>
 </head>
 <body>
@@ -1117,15 +1101,15 @@
         <span id="fameSummaryCount" style="font-size:11.5px; font-weight:600; color:#64748b;">已聚合历史全周期战绩</span>
       </div>
       <div class="fame-nba-table-scroll">
-        <table class="fame-nba-table">
+        <table class="fame-nba-table" style="table-layout: fixed; width: 100%;">
           <thead>
             <tr>
-              <th style="width:40px; text-align:center;">排名</th>
-              <th style="text-align:left;">球友</th>
-              <th style="text-align:center;">胜/负</th>
-              <th style="text-align:center;">胜率</th>
-              <th style="text-align:center;">净胜</th>
-              <th style="text-align:right; padding-right:12px;">荣誉</th>
+              <th style="width: 10%; text-align: center; padding: 8px 1px;">排名</th>
+              <th style="width: 20%; text-align: left; padding: 8px 2px;">球友</th>
+              <th style="width: 17%; text-align: center; padding: 8px 1px;">胜/负</th>
+              <th style="width: 17%; text-align: center; padding: 8px 1px;">胜率</th>
+              <th style="width: 16%; text-align: center; padding: 8px 1px;">净胜</th>
+              <th style="width: 20%; text-align: right; padding: 8px 4px 8px 1px;">冠/亚/季</th>
             </tr>
           </thead>
           <tbody id="fameNbaTableBody">
@@ -2431,7 +2415,7 @@
 
     if (countEl) countEl.innerText = `已归档全量 ${availableSeasons.length} 期生涯战报`;
 
-    // 内存毫秒级聚合全周期胜负数据
+    // 内存毫秒级聚合全周期胜负与奥运三色奖牌 (金·银·铜)
     const fameMap = {};
     availableSeasons.forEach(sItem => {
       const sData = sItem.data;
@@ -2441,20 +2425,24 @@
 
       ranked.forEach((p, idx) => {
         if (!fameMap[p.name]) {
-          fameMap[p.name] = { name: p.name, titles: 0, podiums: 0, wins: 0, losses: 0, diff: 0, seasonsPlayed: 0 };
+          fameMap[p.name] = { name: p.name, gold: 0, silver: 0, bronze: 0, wins: 0, losses: 0, diff: 0, seasonsPlayed: 0 };
         }
         const f = fameMap[p.name];
         f.seasonsPlayed++;
         f.wins += p.wins;
         f.losses += p.losses;
         f.diff += p.diff;
-        if (idx === 0) f.titles++;
-        if (idx < 3) f.podiums++;
+        if (idx === 0) f.gold++;
+        else if (idx === 1) f.silver++;
+        else if (idx === 2) f.bronze++;
       });
     });
 
+    // 国际奥委会标准天梯排序：金牌 > 银牌 > 铜牌 > 胜率 > 胜场数 > 净胜分
     const fameList = Object.values(fameMap).sort((a, b) => {
-      if (b.titles !== a.titles) return b.titles - a.titles;
+      if (b.gold !== a.gold) return b.gold - a.gold;
+      if (b.silver !== a.silver) return b.silver - a.silver;
+      if (b.bronze !== a.bronze) return b.bronze - a.bronze;
       const rateB = (b.wins + b.losses) > 0 ? (b.wins / (b.wins + b.losses)) : 0;
       const rateA = (a.wins + a.losses) > 0 ? (a.wins / (a.wins + a.losses)) : 0;
       if (rateB !== rateA) return rateB - rateA;
@@ -2467,46 +2455,51 @@
       return;
     }
 
-    // 装配 1:1 对标 NBA 截图的数据行
+    // 渲染无溢出 100% 物理锁宽表格
     tbody.innerHTML = fameList.map((p, idx) => {
       const totalGames = p.wins + p.losses;
       const winRate = totalGames > 0 ? ((p.wins / totalGames) * 100).toFixed(1) + '%' : '0.0%';
       const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
       const isTop3 = (idx < 3); // 前三甲优胜区浅底高光
       const rankText = String(idx + 1).padStart(2, '0');
-      const firstChar = escapeHtml((p.name || '球').charAt(0));
 
-      const honorTag = p.titles > 0 
-        ? `<span class="fame-honor-tag">🏆 ${p.titles}冠 · ${p.podiums}台</span>`
-        : (p.podiums > 0 ? `<span class="fame-honor-tag" style="background:#f1f5f9; color:#475569; border-color:#e2e8f0;">🏅 ${p.podiums}台</span>` : '—');
+      // 奥运微勋章金银铜解构呈现
+      let medalHtml = '';
+      if (p.gold === 0 && p.silver === 0 && p.bronze === 0) {
+        medalHtml = '<span class="m-none">—</span>';
+      } else {
+        const parts = [];
+        if (p.gold > 0) parts.push(`<span class="m-gold">🥇${p.gold}</span>`);
+        if (p.silver > 0) parts.push(`<span class="m-silver">🥈${p.silver}</span>`);
+        if (p.bronze > 0) parts.push(`<span class="m-bronze">🥉${p.bronze}</span>`);
+        medalHtml = parts.join(' ');
+      }
 
       return `
         <tr class="${isTop3 ? 'playoff-zone' : ''}">
-          <td style="text-align:center;">
+          <td style="text-align:center; padding:8px 1px;">
             <span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span>
           </td>
-          <td>
-            <div class="fame-player-cell">
-              <span class="fame-avatar-circle">${firstChar}</span>
-              <span class="fame-player-name">${escapeHtml(p.name)}</span>
-            </div>
+          <td style="text-align:left; padding:8px 2px;">
+            <span class="fame-player-name" title="${escapeAttr(p.name)}">${escapeHtml(p.name)}</span>
           </td>
-          <td style="text-align:center;">
+          <td style="text-align:center; padding:8px 1px;">
             <span class="fame-mono-stat">${p.wins}/${p.losses}</span>
           </td>
-          <td style="text-align:center;">
+          <td style="text-align:center; padding:8px 1px;">
             <span class="fame-mono-stat" style="color:#047857;">${winRate}</span>
           </td>
-          <td style="text-align:center;">
+          <td style="text-align:center; padding:8px 1px;">
             <span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'};">${diffStr}</span>
           </td>
-          <td style="text-align:right; padding-right:12px;">
-            ${honorTag}
+          <td style="text-align:right; padding:8px 4px 8px 1px;">
+            <div class="fame-medals-wrap">${medalHtml}</div>
           </td>
         </tr>
       `;
     }).join('');
   }
+  
 </script>
 </body>
 </html>
