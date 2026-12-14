@@ -835,113 +835,98 @@
       background: #cbd5e1;
     }
 
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #f1f5f9;
-      margin-bottom: 12px;
+    /* =================== 📱 iOS 3D 柱面滚轮视窗 (图 1 像素级复刻) =================== */
+    .picker-wheel-wrap {
+      position: relative;
+      height: 220px;
+      margin: 8px 0 16px;
+      overflow: hidden;
+      /* 上下柱面圆弧透视衰减渐变遮罩 */
+      mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.3) 12%, black 35%, black 65%, rgba(0,0,0,0.3) 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.3) 12%, black 35%, black 65%, rgba(0,0,0,0.3) 88%, transparent 100%);
     }
 
-    .drawer-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f172a;
+    /* 正中央光学对焦双标尺线 (高定 44px 黄金视窗) */
+    .picker-lens {
+      position: absolute;
+      top: 88px;
+      left: 8px;
+      right: 8px;
+      height: 44px;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      pointer-events: none;
+      z-index: 2;
     }
 
-    .drawer-close-btn {
-      border: none;
-      background: #f1f5f9;
-      color: #64748b;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      cursor: pointer;
-      font-weight: 700;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .drawer-close-btn:active {
-      background: #e2e8f0;
-    }
-
-    .drawer-content {
+    /* 原生惯性回弹吸附滚道 (60帧极致性能) */
+    .picker-scroll-track {
+      height: 100%;
       overflow-y: auto;
+      scroll-snap-type: y mandatory;
       -webkit-overflow-scrolling: touch;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-bottom: 14px;
+      padding: 88px 0; /* 允许首尾期数完美居中对焦 */
+      scrollbar-width: none;
     }
-
-    .drawer-season-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      font-size: 14px;
-      font-weight: 700;
-      color: #334155;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .drawer-season-item:active {
-      transform: scale(0.98);
-      background: #f1f5f9;
-    }
-
-    .drawer-season-item.active {
-      background: #ecfdf5;
-      border-color: #059669;
-      color: #064e3b;
-      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.16);
-    }
-
-    .drawer-item-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .drawer-item-badge {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: #e2e8f0;
-      color: #475569;
-    }
-
-    .drawer-season-item.active .drawer-item-badge {
-      background: #059669;
-      color: #ffffff;
-    }
-
-    .drawer-badge-latest {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-      color: #ffffff !important;
-      box-shadow: 0 1px 4px rgba(16, 185, 129, 0.3);
-    }
-
-    .drawer-item-check {
-      font-size: 16px;
-      color: #059669;
-      font-weight: 900;
+    .picker-scroll-track::-webkit-scrollbar {
       display: none;
     }
 
-    .drawer-season-item.active .drawer-item-check {
-      display: block;
+    .picker-wheel-item {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      scroll-snap-align: center;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      user-select: none;
+    }
+
+    /* 💡 底置双操作实体键 (1:1 还原图 1) */
+    .picker-actions-row {
+      display: flex;
+      gap: 12px;
+      padding: 0 4px 6px;
+    }
+
+    .picker-btn {
+      flex: 1;
+      padding: 12px 0;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* 左侧取消键 (浅灰微晶) */
+    .picker-btn.cancel {
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .picker-btn.cancel:active {
+      background: #e2e8f0;
+      transform: scale(0.98);
+    }
+
+    /* 右侧确定键 (翡翠曜石高光) */
+    .picker-btn.confirm {
+      background: #059669;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28);
+    }
+    .picker-btn.confirm:active {
+      background: #047857;
+      transform: scale(0.98);
     }
   /* =================== 🏛️ 俱乐部荣誉名人堂弹窗样式 =================== */
     .fame-podium-wrap {
@@ -1069,12 +1054,20 @@
     <div class="drawer-handle-bar">
       <div class="drawer-handle"></div>
     </div>
-    <div class="drawer-header">
-      <div class="drawer-title">🏸 往期赛事穿梭</div>
-      <button type="button" class="drawer-close-btn" onclick="closeSeasonDrawer()">✕</button>
+    <div style="text-align:center; font-size:14.5px; font-weight:800; color:#0f172a; padding:2px 0 4px;">🏸 选择赛事期数</div>
+    
+    <!-- 3D 柱面滚轮视窗 -->
+    <div class="picker-wheel-wrap">
+      <div class="picker-lens"></div>
+      <div class="picker-scroll-track" id="pickerWheelTrack">
+        <!-- 动态生成滚轮期数条目 -->
+      </div>
     </div>
-    <div class="drawer-content" id="seasonDrawerList">
-      <!-- 动态生成高定期数卡片列表 -->
+
+    <!-- 1:1 还原图 1 双实体按键 -->
+    <div class="picker-actions-row">
+      <button type="button" class="picker-btn cancel" onclick="closeSeasonDrawer()">取消</button>
+      <button type="button" class="picker-btn confirm" onclick="confirmSeasonWheelSelection()">确定</button>
     </div>
   </div>
 </div>
@@ -1170,20 +1163,27 @@
 
     if (summary) summary.innerText = `已归档 ${availableSeasons.length} 期`;
 
-    // 渲染 iOS 底部抽屉列表并默认加载最新一期
-    renderSeasonDrawerList();
+    // 默认加载最新一期
     loadSeasonByEdition(availableSeasons[0].edition);
   }
 
   /* ==========================================================================
-     📱 iOS 灵动微晶期数抽屉控制器 (动效纯滑 · 零依赖)
+     📱 iOS 3D 柱面滚轮选择器控制器 (零依赖 · 惯性吸附 · 确定性交互)
      ========================================================================== */
   let currentSelectedEdition = null;
+  let tempWheelEdition = null;
 
   function openSeasonDrawer() {
     const overlay = document.getElementById('seasonDrawerOverlay');
     if (overlay) overlay.classList.add('active');
-    document.body.style.overflow = 'hidden'; // 防止抽屉滑到底时背景滚动
+    document.body.style.overflow = 'hidden';
+
+    renderSeasonWheel();
+
+    // 打开抽屉时平滑滚至当前查看的期数
+    setTimeout(() => {
+      scrollWheelToEdition(currentSelectedEdition);
+    }, 60);
   }
 
   function closeSeasonDrawer() {
@@ -1192,31 +1192,51 @@
     document.body.style.overflow = '';
   }
 
-  function renderSeasonDrawerList() {
-    const listContainer = document.getElementById('seasonDrawerList');
-    if (!listContainer || availableSeasons.length === 0) return;
+  function renderSeasonWheel() {
+    const track = document.getElementById('pickerWheelTrack');
+    if (!track || availableSeasons.length === 0) return;
 
-    listContainer.innerHTML = availableSeasons.map((item, idx) => {
+    tempWheelEdition = currentSelectedEdition || availableSeasons[0].edition;
+
+    track.innerHTML = availableSeasons.map((item, idx) => {
       const isLatest = (idx === 0);
-      const isSelected = (item.edition === currentSelectedEdition);
-      const badgeText = isLatest ? '🔥 最新' : `第 ${item.edition} 期`;
-      const badgeCls = isLatest ? 'drawer-badge-latest' : '';
-
-      return `
-        <div class="drawer-season-item ${isSelected ? 'active' : ''}" onclick="selectSeasonFromDrawer(${item.edition})">
-          <div class="drawer-item-left">
-            <span class="drawer-item-badge ${badgeCls}">${badgeText}</span>
-            <span>第 ${item.edition} 期 赛事记录</span>
-          </div>
-          <span class="drawer-item-check">✓</span>
-        </div>
-      `;
+      const labelText = `第 ${item.edition} 期 ${isLatest ? '(最新)' : ''}`;
+      return `<div class="picker-wheel-item" data-edition="${item.edition}">${labelText}</div>`;
     }).join('');
+
+    track.onscroll = handleWheelScroll;
   }
 
-  function selectSeasonFromDrawer(edNum) {
+  function handleWheelScroll() {
+    const track = document.getElementById('pickerWheelTrack');
+    if (!track) return;
+
+    const itemHeight = 44;
+    const scrollTop = track.scrollTop;
+    const index = Math.round(scrollTop / itemHeight);
+    const clampedIndex = Math.max(0, Math.min(index, availableSeasons.length - 1));
+
+    if (availableSeasons[clampedIndex]) {
+      tempWheelEdition = availableSeasons[clampedIndex].edition;
+    }
+  }
+
+  function scrollWheelToEdition(edNum) {
+    const track = document.getElementById('pickerWheelTrack');
+    if (!track || availableSeasons.length === 0) return;
+
+    const idx = availableSeasons.findIndex(s => s.edition === edNum);
+    if (idx !== -1) {
+      track.scrollTo({ top: idx * 44, behavior: 'instant' });
+      tempWheelEdition = edNum;
+    }
+  }
+
+  function confirmSeasonWheelSelection() {
+    if (tempWheelEdition !== null && tempWheelEdition !== currentSelectedEdition) {
+      loadSeasonByEdition(tempWheelEdition);
+    }
     closeSeasonDrawer();
-    loadSeasonByEdition(edNum);
   }
 
   /* ==========================================================================
@@ -1254,16 +1274,6 @@
     activeFilterPlayers.clear();
 
     currentSelectedEdition = edNum;
-
-    // 动态同步期数穿梭药丸文案 (带羽球标)
-    const isLatest = (availableSeasons.length > 0 && availableSeasons[0].edition === edNum);
-    const labelEl = document.getElementById('currentSeasonLabel');
-    if (labelEl) {
-      labelEl.innerText = `🏸 第 ${edNum} 期 ${isLatest ? '(最新)' : ''}`;
-    }
-
-    // 同步抽屉中当前期数的选中态高亮与勾选微标
-    renderSeasonDrawerList();
 
     // 动态同步底栏期数指示 (如 "第 9 期 ▾")
     const bNavSeasonLabel = document.getElementById('bNavSeasonLabel');
