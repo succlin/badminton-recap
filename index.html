@@ -479,48 +479,60 @@
       color: #64748b;
     }
 
-    /* 轮次卡片头 (L2 级次级标题 + L5 级辅助候场) */
-    .round-card {
+    /* =================== ⚽ 像素级复刻图 2：去卡片化纯净体育转播流水 =================== */
+    #scheduleCardsContainer {
       background: #ffffff;
       border-radius: 12px;
-      padding: 10px 12px;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.02);
+      border: 1px solid #f1f5f9;
+      overflow: hidden;
     }
 
-    .round-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #f1f5f9;
-    }
-
-    .round-title-text {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: 0.2px;
-    }
-	/* =================== ⚽ 体育职业联赛级三段式对阵行 (Match Fixture Row) =================== */
-
+    /* 单场对阵行：彻底告别 Excel 大框套小框与灰底，改用 1px 极简呼吸微线 */
     .match-item {
-      border-radius: 8px;
-      padding: 9px 8px;
-      margin-bottom: 6px;
+      padding: 13px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      background: #f8fafc;
-      border: 1px solid #f1f5f9;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 6px;
+      background: #ffffff;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background-color 0.15s ease;
     }
-    .match-item:last-child { margin-bottom: 0; }
-    .match-item.court-1 { border-left: 3px solid #10b981; }
-    .match-item.court-2 { border-left: 3px solid #0284c7; }
+    .match-item:last-child {
+      border-bottom: none;
+    }
+    .match-item:active {
+      background: #f8fafc;
+    }
+
+    /* 左侧时间轴式轮次 (图 2 像素级复刻：等宽沉稳) */
+    .fixture-time-axis {
+      flex-shrink: 0;
+      width: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 1px;
+      user-select: none;
+    }
+
+    .fixture-round-num {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      letter-spacing: -0.2px;
+      line-height: 1.1;
+    }
+
+    .fixture-court-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+      line-height: 1;
+    }
+    .court-1 .fixture-court-sub { color: #059669; }
+    .court-2 .fixture-court-sub { color: #0284c7; }
 
     /* 左队：向右对齐，直面交锋中心 */
     .fixture-team-left {
@@ -1645,7 +1657,8 @@
     };
 
     // 渲染体育转播级对阵行 (左右两军对垒 + 中央场地/VS + 右端状态/比分)
-    const renderResultMatch = (match, cNum) => {
+    // 渲染单场转播流 (图 2 像素级复刻：左侧轮次轴 + 主队 + VS/让分 + 客队 + 状态)
+    const renderResultMatch = (match, cNum, roundNum) => {
       if (!match) return '';
       const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
       const hasScore = !isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0);
@@ -1685,20 +1698,17 @@
       t2Players.forEach(p => { if (hMap[p]) load2 += hMap[p]; });
 
       let handicapBadgeHtml = '';
-      if (load1 !== load2) {
+      if (load1 !== load2 && !hasScore) {
         const diff = Math.abs(load1 - load2);
-        // 关键逻辑锁：仅在未赛状态下展示让分标签；完赛后保持纯净
-        if (!hasScore) {
-          handicapBadgeHtml = load1 > load2 
-            ? `<span class="fixture-handicap-tag">左让${diff}分</span>` 
-            : `<span class="fixture-handicap-tag">右让${diff}分</span>`;
-        }
+        handicapBadgeHtml = load1 > load2 
+          ? `<span class="fixture-handicap-tag">左让${diff}分</span>` 
+          : `<span class="fixture-handicap-tag">右让${diff}分</span>`;
       }
 
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
       const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</span>` : '';
 
-      // 右端状态挂靠：赛前显示图 1“未赛”，赛后显示比分
+      // 右端状态挂靠：赛前显示图 2“未赛”，赛后显示比分
       const statusHtml = hasScore ? `
         <div class="fixture-score-wrap">
           <span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span>
@@ -1708,31 +1718,33 @@
         </div>
       ` : `<span class="fixture-unstarted-label">未赛</span>`;
 
-      // 彻底消除“中央场”无意义文字：仅在多场地时才标示几号场
-      const courtLabelHtml = isSingle ? '' : `<span class="fixture-court-badge">${cNum}号场</span>`;
-
       return `
         <div class="match-item court-${cNum}" data-match-players="${escapeAttr(matchPlayers)}">
-          <!-- 左队 (主队 · 居右对齐) -->
+          <!-- 左侧轴：图 2 像素级复刻轮次与场地 -->
+          <div class="fixture-time-axis">
+            <span class="fixture-round-num">第${roundNum}轮</span>
+            ${isSingle ? '' : `<span class="fixture-court-sub">${cNum}号场</span>`}
+          </div>
+
+          <!-- 主队 (向右对齐) -->
           <div class="fixture-team-left">
             ${t1Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
             ${formatTeamNames(match.t1, t1Win)}
           </div>
 
-          <!-- 中央交锋轴 (彻底告别“中央场” · 精准让分指示) -->
+          <!-- 中央交锋轴 (微小 VS + 赛前让分) -->
           <div class="fixture-center-axis">
-            ${courtLabelHtml}
             <span class="fixture-vs-tag">VS</span>
             ${handicapBadgeHtml}
           </div>
 
-          <!-- 右队 (客队 · 居左对齐) -->
+          <!-- 客队 (向左对齐) -->
           <div class="fixture-team-right">
             ${formatTeamNames(match.t2, t2Win)}
             ${t2Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
           </div>
 
-          <!-- 右端状态/比分 (图 1 像素级复刻) -->
+          <!-- 右端状态/比分 -->
           <div class="fixture-status-side">
             ${statusHtml}
           </div>
@@ -1740,18 +1752,15 @@
       `;
     };
 
-    // 方案 A：彻底切除卡片右上角密密麻麻的候场名单，专注纯粹竞技交锋
-    container.innerHTML = schedule.map(item => {
-      return `
-        <div class="round-card">
-          <div class="round-card-top">
-            <span class="round-title-text">第 ${item.round} 轮</span>
-          </div>
-          ${renderResultMatch(item.m1, 1)}
-          ${isSingle ? '' : renderResultMatch(item.m2, 2)}
-        </div>
-      `;
-    }).join('');
+    // 彻底粉碎外层 Excel 嵌套卡片，平铺为图 2 现代专业体育转播流水
+    let flatRowsHtml = '';
+    schedule.forEach(item => {
+      flatRowsHtml += renderResultMatch(item.m1, 1, item.round);
+      if (!isSingle && item.m2) {
+        flatRowsHtml += renderResultMatch(item.m2, 2, item.round);
+      }
+    });
+    container.innerHTML = flatRowsHtml;
 
     applyFilterHighlight();
   }
