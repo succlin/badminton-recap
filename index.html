@@ -173,255 +173,14 @@
       user-select: none;
     }
 
-    .marquee-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 9px;
-      border-radius: 99px;
-      white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
-      flex-shrink: 0;
-      letter-spacing: 0.5px;
-      z-index: 2;
-    }
-
     .marquee-track-mask {
-      flex: 1;
+      width: 100%;
       overflow: hidden;
-      margin-left: 12px;
       position: relative;
-      mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,1) 8%, rgba(0,0,0,1) 92%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,1) 8%, rgba(0,0,0,1) 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, transparent 100%);
     }
 
-    .marquee-track {
-      display: inline-flex;
-      align-items: center;
-      white-space: nowrap;
-      will-change: transform;
-      animation: marqueeScroll 24s linear infinite;
-    }
-
-    .top-marquee-container:hover .marquee-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .marquee-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      color: #ffffff;
-      white-space: nowrap;
-    }
-
-    /* 名次无底框着色文字 */
-    .marquee-rank-text {
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-    }
-    .marquee-rank-1 { color: #fde047; text-shadow: 0 0 8px rgba(253, 224, 71, 0.4); }
-    .marquee-rank-2 { color: #e2e8f0; text-shadow: 0 0 8px rgba(226, 232, 240, 0.3); }
-    .marquee-rank-3 { color: #fdba74; text-shadow: 0 0 8px rgba(251, 146, 60, 0.3); }
-
-    /* 球友姓名：通透大字主角 */
-    .marquee-player-name {
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.2px;
-    }
-
-    .marquee-inner-dot {
-      color: rgba(255, 255, 255, 0.35);
-      font-size: 11px;
-    }
-
-    /* 战绩净胜分：清爽等宽纯文字 */
-    .marquee-stats-text {
-      color: #a7f3d0;
-      font-size: 12px;
-      font-weight: 600;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-    }
-
-    /* 荣誉文案：微金柔和文字 */
-    .marquee-status-text {
-      color: #fef08a;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    /* 单元间隔竖线 */
-    .marquee-bar-divider {
-      color: rgba(255, 255, 255, 0.25);
-      font-size: 11.5px;
-      font-weight: 300;
-      margin: 0 14px;
-      vertical-align: middle;
-    }
-
-    /* =================== 📱 方案 A：原生 App 级底部四核灵动导航栏 (Bottom Bar) =================== */
-    .bottom-nav-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: calc(54px + env(safe-area-inset-bottom, 12px));
-      padding-bottom: env(safe-area-inset-bottom, 12px);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid rgba(226, 232, 240, 0.85);
-      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.05);
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      z-index: 990;
-      user-select: none;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .bottom-nav-item {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      background: transparent;
-      border: none;
-      color: #64748b;
-      cursor: pointer;
-      padding: 6px 0;
-      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .bottom-nav-item:active {
-      transform: scale(0.92);
-    }
-
-    .bottom-nav-icon {
-      font-size: 18px;
-      line-height: 1.1;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .bottom-nav-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      line-height: 1;
-    }
-
-    /* 激活态：墨绿高亮 */
-    .bottom-nav-item.active {
-      color: #065f46;
-    }
-
-    .bottom-nav-item.active .bottom-nav-icon {
-      transform: scale(1.12);
-    }
-
-    .bottom-nav-item.active .bottom-nav-label {
-      color: #065f46;
-      font-weight: 900;
-    }
-
-    /* 双模面板切换动效 */
-    .recap-tab-panel {
-      display: none;
-      animation: tabFadeIn 0.22s ease-out;
-    }
-
-    .recap-tab-panel.active {
-      display: block;
-    }
-
-    @keyframes tabFadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =================== 📸 战报海报卡片 (彻底粉碎胶囊) =================== */
-    .poster-card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 12px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-
-    /* 💡 精密操作双键 (去胶囊 · 现代硬朗实体按键) */
-    .poster-actions-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .poster-action-btn {
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 12px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    .poster-action-btn.copy-btn {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-    }
-    .poster-action-btn.copy-btn:active {
-      background: #f8fafc;
-      transform: scale(0.98);
-    }
-
-    .poster-action-btn.download-btn {
-      background: #065f46;
-      color: #ffffff;
-      border: 1px solid #042f2e;
-      box-shadow: 0 2px 6px rgba(6, 95, 70, 0.22);
-    }
-    .poster-action-btn.download-btn:active {
-      background: #042f2e;
-      transform: scale(0.98);
-    }
-
-    /* 💡 微信长按提示：彻底剥离绿色药丸大框，降级为克制人文浅灰微文字 */
-    .poster-tip {
-      background: transparent !important;
-      border: none !important;
-      color: #64748b !important;
-      font-size: 11px !important;
-      font-weight: 500 !important;
-      padding: 2px 0 8px !important;
-      margin-bottom: 0 !important;
-      text-align: center;
-      letter-spacing: 0.2px;
-    }
     .poster-img-wrap {
       border-radius: 14px;
       overflow: hidden;
@@ -1048,7 +807,6 @@
 
       <!-- 🏆 无界极光广播流 -->
       <div class="top-marquee-container" id="topMarqueeContainer" style="display: none;">
-        <div class="marquee-badge" id="marqueeBadge">🏆 巅峰战报</div>
         <div class="marquee-track-mask">
           <div class="marquee-track" id="topMarqueeTrack"></div>
         </div>
@@ -1056,22 +814,9 @@
     </div>
   </div>
 
-  <!-- 面板 ①：海报专区 -->
+  <!-- 面板 ①：海报专区 (纯粹展陈 · 顶格直出) -->
   <div class="recap-tab-panel" id="tabPanelPoster">
     <div class="poster-card">
-      <!-- 📋 精密双操作键 (前置引导 · 7px 微圆角实体质感) -->
-      <div class="poster-actions-bar">
-        <button type="button" class="poster-action-btn copy-btn" onclick="copyWechatRecapText()">
-          <span>📋</span> 复制群战报
-        </button>
-        <button type="button" class="poster-action-btn download-btn" onclick="downloadPosterImage()">
-          <span>📥</span> 保存高清海报
-        </button>
-      </div>
-
-      <!-- 纯净静默提示 (彻底消灭大绿框) -->
-      <div class="poster-tip" id="posterTipText">📱 提示：长按下方海报亦可直接“保存到手机”分享微信群</div>
-
       <div class="poster-img-wrap">
         <img id="posterImgTag" class="poster-img" alt="羽毛球赛事战报海报" src="">
       </div>
@@ -1422,7 +1167,6 @@
   function renderTopMarquee() {
     const container = document.getElementById('topMarqueeContainer');
     const track = document.getElementById('topMarqueeTrack');
-    const badgeEl = document.getElementById('marqueeBadge');
     if (!container || !track) return;
 
     const { ranked, completedMatches } = calculateStats(currentSeasonData);
@@ -1430,8 +1174,6 @@
 
     // ──────────────── 1. 赛前状态：重点循环轮播赛制与奖惩契约 ────────────────
     if (isPreMatch) {
-      if (badgeEl) badgeEl.innerHTML = '📢 赛事快讯';
-
       const rules = currentSeasonData?.rulesConfig || {};
       const pointsCap = rules.pointsCap || '15分制（抢15）';
       const handicapRaw = (rules.handicapPlayer || currentSeasonData?.vipNames || '种子选手').trim();
@@ -1479,8 +1221,6 @@
     }
 
     // ──────────────── 2. 赛后状态：高光流式轮播前三名巅峰战报 ────────────────
-    if (badgeEl) badgeEl.innerHTML = '🏆 巅峰战报';
-
     if (!ranked || ranked.length === 0) {
       container.style.display = 'none';
       return;
