@@ -1356,6 +1356,15 @@
       const rText = rules.rewardText || '获赠次日美味奶茶！';
       const pText = rules.penaltyText || '全额承包优胜者的次日奶茶！';
 
+      // 动态生成顺延广播条目：若后台配置了特邀顺延名单，立即通告全员
+      const deferHtml = handicapRaw ? `
+        <div class="marquee-item">
+          <span class="marquee-rank-text marquee-rank-2">👑 荣誉顺延</span>
+          <span class="marquee-player-name">若【${escapeHtml(handicapRaw)}】进前${rCount}名仅锁定荣誉榜首 · 奖励名额自动顺延给后续队友</span>
+        </div>
+        <span class="marquee-bar-divider">|</span>
+      ` : '';
+
       const singleBatchHtml = `
         <div class="marquee-item">
           <span class="marquee-rank-text marquee-rank-1">⚡ 赛制基准</span>
@@ -1363,18 +1372,19 @@
         </div>
         <span class="marquee-bar-divider">|</span>
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-2">👑 种子选手</span>
-          <span class="marquee-player-name">${escapeHtml(handicapRaw)} (男双让${hMen}分 · 混双让${hMix}分 · 合体让${hDual}分)</span>
+          <span class="marquee-rank-text marquee-rank-2">👑 种子让分</span>
+          <span class="marquee-player-name">${handicapRaw ? escapeHtml(handicapRaw) : '特邀种子'} (单人出战让${hMen}分 · 强强合体让${hDual}分)</span>
         </div>
         <span class="marquee-bar-divider">|</span>
+        ${deferHtml}
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-3">🏆 优胜荣耀</span>
-          <span class="marquee-player-name">总积分前 ${rCount} 位 ${escapeHtml(rText)}</span>
+          <span class="marquee-rank-text marquee-rank-3">🏆 优胜奖励</span>
+          <span class="marquee-player-name">总积分前 ${rCount} 名 ${escapeHtml(rText)}</span>
         </div>
         <span class="marquee-bar-divider">|</span>
         <div class="marquee-item">
           <span class="marquee-rank-text" style="color:#fca5a5;">💸 赞助预警</span>
-          <span class="marquee-player-name">总积分末尾 ${pCount} 位 ${escapeHtml(pText)}</span>
+          <span class="marquee-player-name">总积分倒数 ${pCount} 名 ${escapeHtml(pText)}</span>
         </div>
         <span class="marquee-bar-divider">|</span>
         <div class="marquee-item">
