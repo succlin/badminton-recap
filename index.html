@@ -1345,10 +1345,42 @@
       const rules = currentSeasonData?.rulesConfig || {};
       // 解决 0 || 3 逻辑漏洞：使用 ?? 操作符严格保留群主填写的 0 分
       const pointsCap = rules.pointsCap || '21分制（抢21）';
-      const handicapRaw = (rules.handicapPlayer || currentSeasonData?.vipNames || '').trim();
-      const hMen = rules.handicapMen ?? 12;
-      const hMix = rules.handicapMix ?? 12;
-      const hDual = rules.handicapDual ?? 16;
+      // 1. 多级种子阶梯负重智能解析引擎 (兼容对象字典、"名字:分" 及 传统纯名字格式)
+      const hMap = {};
+      if (typeof rules.handicapPlayers === 'object' && rules.handicapPlayers !== null) {
+        Object.entries(rules.handicapPlayers).forEach(([k, v]) => {
+          const score = parseInt(v, 10);
+          if (k.trim() && !isNaN(score)) hMap[k.trim()] = score;
+        });
+      } else {
+        const rawStr = String(rules.handicapPlayer || currentSeasonData?.vipNames || '').trim();
+        if (rawStr) {
+          rawStr.split(/[,，、\n]+/).forEach(item => {
+            const trimmed = item.trim();
+            if (!trimmed) return;
+            if (trimmed.includes(':') || trimmed.includes('：')) {
+              const [pName, pScore] = trimmed.split(/[:：]/);
+              const score = parseInt(pScore, 10);
+              if (pName.trim()) hMap[pName.trim()] = isNaN(score) ? (rules.handicapMen ?? 12) : score;
+            } else {
+              hMap[trimmed] = rules.handicapMen ?? 12;
+            }
+          });
+        }
+      }
+
+      const seedNames = Object.keys(hMap);
+      const isMultiTier = seedNames.length > 0;
+
+      // 生成特选种子阶梯播报文案
+      let handicapMarqueeText = '';
+      if (isMultiTier) {
+        const descList = seedNames.map(name => `${name}(让${hMap[name]}分)`);
+        handicapMarqueeText = descList.join(' · ') + ' · 双种子合体让分叠加 · 隔网相遇按分差抵消';
+      } else {
+        handicapMarqueeText = '特邀种子 (单人让分 · 隔网抵消)';
+      }
+
       const gMen = rules.genderMenVsWomen ?? 0;
       const gMix = rules.genderMixVsWomen ?? 0;
       const rCount = rules.rewardCount ?? 3;
@@ -1356,11 +1388,11 @@
       const rText = rules.rewardText || '获赠次日美味奶茶！';
       const pText = rules.penaltyText || '全额承包优胜者的次日奶茶！';
 
-      // 动态生成顺延广播条目：若后台配置了特邀顺延名单，立即通告全员
-      const deferHtml = handicapRaw ? `
+      // 动态生成顺延广播条目：若后台配置了特邀种子，通告荣誉顺延契约
+      const deferHtml = seedNames.length > 0 ? `
         <div class="marquee-item">
           <span class="marquee-rank-text marquee-rank-2">👑 荣誉顺延</span>
-          <span class="marquee-player-name">若【${escapeHtml(handicapRaw)}】进前${rCount}名仅锁定荣誉榜首 · 奖励名额自动顺延给后续队友</span>
+          <span class="marquee-player-name">若【${escapeHtml(seedNames.join('、'))}】进前${rCount}名仅锁定荣誉榜首 · 奖励名额自动顺延给后续队友</span>
         </div>
         <span class="marquee-bar-divider">|</span>
       ` : '';
@@ -1372,8 +1404,8 @@
         </div>
         <span class="marquee-bar-divider">|</span>
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-2">👑 种子让分</span>
-          <span class="marquee-player-name">${handicapRaw ? escapeHtml(handicapRaw) : '特邀种子'} (单人出战让${hMen}分 · 强强合体让${hDual}分)</span>
+          <span class="marquee-rank-text marquee-rank-2">👑 阶梯让分</span>
+          <span class="marquee-player-name">${escapeHtml(handicapMarqueeText)}</span>
         </div>
         <span class="marquee-bar-divider">|</span>
         ${deferHtml}
