@@ -251,6 +251,75 @@
       vertical-align: middle;
     }
 
+    /* =================== 📱 原生 App 级底部四核灵动导航栏 (Bottom Bar) =================== */
+    .bottom-nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(54px + env(safe-area-inset-bottom, 12px));
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 990;
+      user-select: none;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .bottom-nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: transparent;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      padding: 6px 0;
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bottom-nav-item:active {
+      transform: scale(0.92);
+    }
+
+    .bottom-nav-icon {
+      font-size: 18px;
+      line-height: 1.1;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bottom-nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1;
+    }
+
+    /* 激活态：墨绿高亮与微放大 */
+    .bottom-nav-item.active {
+      color: #065f46;
+    }
+
+    .bottom-nav-item.active .bottom-nav-icon {
+      transform: scale(1.12);
+    }
+
+    .bottom-nav-item.active .bottom-nav-label {
+      color: #065f46;
+      font-weight: 900;
+    }
+
     /* 恢复 Tab 面板互斥隔离 (非激活面板绝对隐藏，杜绝全屏平铺堆叠) */
     .recap-tab-panel {
       display: none;
