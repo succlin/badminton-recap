@@ -1388,11 +1388,12 @@
       const rText = rules.rewardText || '获赠次日美味奶茶！';
       const pText = rules.penaltyText || '全额承包优胜者的次日奶茶！';
 
-      // 动态生成顺延广播条目：若后台配置了特邀种子，通告荣誉顺延契约
-      const deferHtml = seedNames.length > 0 ? `
+      // 绝对尊重主看板配置：荣誉顺延名单以 vipNames 为准，绝不擅自越权捆绑其他让分选手
+      const vipRawStr = String(currentSeasonData?.vipNames || rules.vipNames || '').trim();
+      const deferHtml = vipRawStr ? `
         <div class="marquee-item">
           <span class="marquee-rank-text marquee-rank-2">👑 荣誉顺延</span>
-          <span class="marquee-player-name">若【${escapeHtml(seedNames.join('、'))}】进前${rCount}名仅锁定荣誉榜首 · 奖励名额自动顺延给后续队友</span>
+          <span class="marquee-player-name">若【${escapeHtml(vipRawStr)}】进前${rCount}名仅锁定荣誉榜首 · 奖励名额自动顺延给后续队友</span>
         </div>
         <span class="marquee-bar-divider">|</span>
       ` : '';
