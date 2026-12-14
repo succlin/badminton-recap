@@ -1578,7 +1578,7 @@
 
       // 🔥 维度二：分差 <= 2 自动触发绝杀局勋章
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
-      const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥 险胜' : '🔥 加时'}</span>` : '';
+      const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥 险胜' : '🔥 鏖战'}</span>` : '';
 
       return `
         <div class="match-item court-${cNum}" data-match-players="${escapeAttr(matchPlayers)}">
@@ -1710,7 +1710,7 @@
       const t2Win = hasScore && n2 > n1;
 
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
-      const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥 险胜' : '🔥 加时'}</span>` : '';
+      const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥 险胜' : '🔥 鏖战'}</span>` : '';
 
       return `
         <div class="match-item court-${cNum}" style="margin-bottom:6px;">
