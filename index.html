@@ -533,10 +533,12 @@
     .match-left {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 4px;
+      flex-wrap: nowrap; /* 强制单行，严禁掉落换行 */
       flex: 1;
-      font-size: 13px;
+      font-size: 12.5px;
+      min-width: 0;      /* 允许内部文本自适应紧凑收缩 */
+      overflow: hidden;
     }
 
     .match-court-tag {
@@ -545,6 +547,7 @@
       color: #64748b;
       margin-right: 2px;
       white-space: nowrap;
+      flex-shrink: 0;    /* 场次号严禁被挤压 */
     }
     .court-1 .match-court-tag { color: #059669; }
     .court-2 .match-court-tag { color: #0284c7; }
@@ -552,9 +555,12 @@
     .match-vs-wrap {
       display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 3px;
-      font-size: 13px;
+      flex-wrap: nowrap; /* 强制单行 */
+      gap: 2px;
+      font-size: 12.5px;
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .team-t {
