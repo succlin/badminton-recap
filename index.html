@@ -1694,9 +1694,12 @@
       let handicapBadgeHtml = '';
       if (load1 !== load2) {
         const diff = Math.abs(load1 - load2);
-        handicapBadgeHtml = load1 > load2 
-          ? `<span class="fixture-handicap-tag">左让${diff}分</span>` 
-          : `<span class="fixture-handicap-tag">右让${diff}分</span>`;
+        // 关键逻辑锁：仅在未赛状态下展示让分标签；完赛后保持纯净
+        if (!hasScore) {
+          handicapBadgeHtml = load1 > load2 
+            ? `<span class="fixture-handicap-tag">左让${diff}分</span>` 
+            : `<span class="fixture-handicap-tag">右让${diff}分</span>`;
+        }
       }
 
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
