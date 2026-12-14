@@ -599,6 +599,20 @@
       line-height: 1;
     }
 
+    /* 精致微晶净让分标签：指引方向与差值 */
+    .fixture-handicap-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #b45309;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 0.5px 3.5px;
+      border-radius: 3px;
+      white-space: nowrap;
+      transform: scale(0.92);
+      margin-top: 1px;
+    }
+
     /* 右端状态挂靠：图 1 像素级复刻 */
     .fixture-status-side {
       flex-shrink: 0;
@@ -1644,7 +1658,46 @@
       const hasScore = !isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0);
       const t1Win = hasScore && n1 > n2;
       const t2Win = hasScore && n2 > n1;
-      const matchPlayers = [...extractPlayers(match.t1), ...extractPlayers(match.t2)].join('||');
+      const t1Players = extractPlayers(match.t1);
+      const t2Players = extractPlayers(match.t2);
+      const matchPlayers = [...t1Players, ...t2Players].join('||');
+
+      // 实时动态计算两队让分专属负荷差
+      const rules = currentSeasonData?.rulesConfig || {};
+      const hMap = {};
+      if (typeof rules.handicapPlayers === 'object' && rules.handicapPlayers !== null) {
+        Object.entries(rules.handicapPlayers).forEach(([k, v]) => {
+          const s = parseInt(v, 10);
+          if (k.trim() && !isNaN(s)) hMap[k.trim()] = s;
+        });
+      } else {
+        const rawStr = String(rules.handicapPlayer || currentSeasonData?.vipNames || '').trim();
+        if (rawStr) {
+          rawStr.split(/[,，、\n]+/).forEach(item => {
+            const trimmed = item.trim();
+            if (!trimmed) return;
+            if (trimmed.includes(':') || trimmed.includes('：')) {
+              const [pName, pScore] = trimmed.split(/[:：]/);
+              const score = parseInt(pScore, 10);
+              if (pName.trim()) hMap[pName.trim()] = isNaN(score) ? (rules.handicapMen ?? 12) : score;
+            } else {
+              hMap[trimmed] = rules.handicapMen ?? 12;
+            }
+          });
+        }
+      }
+
+      let load1 = 0, load2 = 0;
+      t1Players.forEach(p => { if (hMap[p]) load1 += hMap[p]; });
+      t2Players.forEach(p => { if (hMap[p]) load2 += hMap[p]; });
+
+      let handicapBadgeHtml = '';
+      if (load1 !== load2) {
+        const diff = Math.abs(load1 - load2);
+        handicapBadgeHtml = load1 > load2 
+          ? `<span class="fixture-handicap-tag">左让${diff}分</span>` 
+          : `<span class="fixture-handicap-tag">右让${diff}分</span>`;
+      }
 
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
       const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</span>` : '';
@@ -1659,6 +1712,9 @@
         </div>
       ` : `<span class="fixture-unstarted-label">未赛</span>`;
 
+      // 彻底消除“中央场”无意义文字：仅在多场地时才标示几号场
+      const courtLabelHtml = isSingle ? '' : `<span class="fixture-court-badge">${cNum}号场</span>`;
+
       return `
         <div class="match-item court-${cNum}" data-match-players="${escapeAttr(matchPlayers)}">
           <!-- 左队 (主队 · 居右对齐) -->
@@ -1667,10 +1723,11 @@
             ${formatTeamNames(match.t1, t1Win)}
           </div>
 
-          <!-- 中央交锋轴 (场地/VS) -->
+          <!-- 中央交锋轴 (彻底告别“中央场” · 精准让分指示) -->
           <div class="fixture-center-axis">
-            <span class="fixture-court-badge">${isSingle ? '中央场' : `${cNum}号场`}</span>
+            ${courtLabelHtml}
             <span class="fixture-vs-tag">VS</span>
+            ${handicapBadgeHtml}
           </div>
 
           <!-- 右队 (客队 · 居左对齐) -->
