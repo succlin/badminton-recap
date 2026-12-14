@@ -512,118 +512,128 @@
     }
     .round-rest-text.is-resting { color: #b45309; }
 
-    /* 对阵流水行 (L3 级自然人文姓名 + L4 级等宽比分) */
+    /* =================== ⚽ 体育职业联赛级三段式对阵行 (Match Fixture Row) =================== */
     .match-item {
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 9px 8px;
       margin-bottom: 6px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 4px;
       background: #f8fafc;
       border: 1px solid #f1f5f9;
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .match-item:last-child { margin-bottom: 0; }
-    
     .match-item.court-1 { border-left: 3px solid #10b981; }
     .match-item.court-2 { border-left: 3px solid #0284c7; }
 
-    .match-left {
+    /* 左队：向右对齐，直面交锋中心 */
+    .fixture-team-left {
+      flex: 1;
       display: flex;
       align-items: center;
-      gap: 4px;
-      flex-wrap: nowrap;
+      justify-content: flex-end;
+      text-align: right;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    /* 右队：向左对齐，直面交锋中心 */
+    .fixture-team-right {
       flex: 1;
-      font-size: 12.5px;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    .match-court-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-      margin-right: 2px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .court-1 .match-court-tag { color: #059669; }
-    .court-2 .match-court-tag { color: #0284c7; }
-
-    .match-vs-wrap {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      flex-wrap: nowrap;
-      gap: 2px;
-      font-size: 12.5px;
-      white-space: nowrap;
-      min-width: 0;
+      justify-content: flex-start;
+      text-align: left;
       overflow: hidden;
+      min-width: 0;
     }
 
-    /* 告别 900 傻大黑粗！球友姓名降解为雅致 600 人文粗细 */
-    .team-t {
+    .fixture-team-names {
+      font-size: 13px;
       font-weight: 600;
       color: #1e293b;
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .team-t.win { color: #047857; font-weight: 700; }
-    .team-player-name { font-weight: 600; }
-    .team-sep-dot { color: #cbd5e1; font-weight: 900; margin: 0 1px; font-size: 9px; }
-    .trophy-icon { font-size: 11px; margin-left: 1px; }
-    
-    .vs-tag {
+    .fixture-team-names.win {
+      color: #047857;
+      font-weight: 700;
+    }
+
+    .fixture-sep-dot {
+      color: #cbd5e1;
+      margin: 0 2px;
+      font-size: 9px;
+    }
+
+    /* 中央信息轴：对决/场地与让分提示 */
+    .fixture-center-axis {
+      flex-shrink: 0;
+      width: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      user-select: none;
+    }
+
+    .fixture-court-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.2px;
+    }
+    .court-1 .fixture-court-badge { color: #059669; }
+    .court-2 .fixture-court-badge { color: #0284c7; }
+
+    .fixture-vs-tag {
       font-size: 10.5px;
       font-style: italic;
-      font-weight: 700;
-      color: #94a3b8;
-      margin: 0 3px;
-      user-select: none;
-    }
-
-    /* 险胜/鏖战微晶徽标 (L6 级紧凑元标签) */
-    .clutch-tag {
-      font-size: 9.5px;
       font-weight: 800;
-      color: #dc2626;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      padding: 1px 3.5px;
-      border-radius: 3.5px;
-      margin-left: 2px;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-      user-select: none;
-      flex-shrink: 0;
+      color: #94a3b8;
+      line-height: 1;
     }
 
-    /* 电子比分屏 (L4 级专业等宽数据高光) */
-    .score-display {
+    /* 右端状态挂靠：图 1 像素级复刻 */
+    .fixture-status-side {
+      flex-shrink: 0;
+      width: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      user-select: none;
+    }
+
+    /* 赛前：图 1 极简“未赛”文字 */
+    .fixture-unstarted-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #94a3b8;
+      letter-spacing: 0.5px;
+    }
+
+    /* 赛后：等宽高光比分屏 */
+    .fixture-score-wrap {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
       font-size: 13.5px;
       font-weight: 800;
-      white-space: nowrap;
-      user-select: none;
       display: inline-flex;
       align-items: center;
-      min-width: 44px;
-      justify-content: flex-end;
     }
-    
-    .score-display.pending {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #94a3b8;
-      letter-spacing: 1px;
-    }
-
     .sc-val.win { color: #047857; font-weight: 800; }
     .sc-val { color: #64748b; font-weight: 600; }
-    .sc-div { color: #cbd5e1; margin: 0 2px; font-weight: 700; }
+    .sc-div { color: #cbd5e1; margin: 0 1px; font-weight: 700; }
+
+    .trophy-mini-icon {
+      font-size: 11px;
+      margin: 0 2px;
+      line-height: 1;
+    }
 
     /* 仅对下方全场大流水执行未选淡化 */
     body.has-filter #scheduleCardsContainer .match-item { opacity: 0.18; transition: all 0.2s; }
@@ -1618,15 +1628,16 @@
       return;
     }
 
-    // 搭档纯净点阵排版 (如 "鹏鹏 · 芳舒")
-    const formatTeamHtml = (teamStr, isWin) => {
+    // 格式化纯净点阵姓名 (如 "鹏鹏 · 芳舒")
+    const formatTeamNames = (teamStr, isWin) => {
       const players = extractPlayers(teamStr);
       if (players.length <= 1) {
-        return `<span class="team-t ${isWin ? 'win' : ''}"><span class="team-player-name">${escapeHtml(teamStr)}</span></span>`;
+        return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${escapeHtml(teamStr)}</span>`;
       }
-      return `<span class="team-t ${isWin ? 'win' : ''}">${players.map(p => `<span class="team-player-name">${escapeHtml(p)}</span>`).join('<span class="team-sep-dot">·</span>')}</span>`;
+      return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${players.map(p => escapeHtml(p)).join('<span class="fixture-sep-dot">·</span>')}</span>`;
     };
 
+    // 渲染体育转播级对阵行 (左右两军对垒 + 中央场地/VS + 右端状态/比分)
     const renderResultMatch = (match, cNum) => {
       if (!match) return '';
       const n1 = parseInt(match.s1, 10), n2 = parseInt(match.s2, 10);
@@ -1635,27 +1646,42 @@
       const t2Win = hasScore && n2 > n1;
       const matchPlayers = [...extractPlayers(match.t1), ...extractPlayers(match.t2)].join('||');
 
-      // 🔥 维度二：分差 <= 2 自动触发绝杀局勋章
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
-      const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥 险胜' : '🔥 鏖战'}</span>` : '';
+      const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</span>` : '';
+
+      // 右端状态挂靠：赛前显示图 1“未赛”，赛后显示比分
+      const statusHtml = hasScore ? `
+        <div class="fixture-score-wrap">
+          <span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span>
+          <span class="sc-div">:</span>
+          <span class="sc-val ${t2Win ? 'win' : ''}">${n2}</span>
+          ${clutchBadge}
+        </div>
+      ` : `<span class="fixture-unstarted-label">未赛</span>`;
 
       return `
         <div class="match-item court-${cNum}" data-match-players="${escapeAttr(matchPlayers)}">
-          <div class="match-left">
-            ${isSingle ? '' : `<span class="match-court-tag">${cNum}号场</span>`}
-            <div class="match-vs-wrap">
-              ${formatTeamHtml(match.t1, t1Win)}
-              ${t1Win ? '<span class="trophy-icon">🏆</span>' : ''}
-              <span class="vs-tag">vs</span>
-              ${formatTeamHtml(match.t2, t2Win)}
-              ${t2Win ? '<span class="trophy-icon">🏆</span>' : ''}
-              ${clutchBadge}
-            </div>
+          <!-- 左队 (主队 · 居右对齐) -->
+          <div class="fixture-team-left">
+            ${t1Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
+            ${formatTeamNames(match.t1, t1Win)}
           </div>
-          <div class="score-display ${hasScore ? 'finished' : 'pending'}">
-            ${hasScore 
-              ? `<span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span><span class="sc-div">:</span><span class="sc-val ${t2Win ? 'win' : ''}">${n2}</span>` 
-              : '— : —'}
+
+          <!-- 中央交锋轴 (场地/VS) -->
+          <div class="fixture-center-axis">
+            <span class="fixture-court-badge">${isSingle ? '中央场' : `${cNum}号场`}</span>
+            <span class="fixture-vs-tag">VS</span>
+          </div>
+
+          <!-- 右队 (客队 · 居左对齐) -->
+          <div class="fixture-team-right">
+            ${formatTeamNames(match.t2, t2Win)}
+            ${t2Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
+          </div>
+
+          <!-- 右端状态/比分 (图 1 像素级复刻) -->
+          <div class="fixture-status-side">
+            ${statusHtml}
           </div>
         </div>
       `;
@@ -1755,11 +1781,11 @@
     // 专属舱搭档排版：自动高亮被筛选选手的名字 (翡翠金标)
     const formatSpotlightTeamHtml = (teamStr, isWin) => {
       const players = extractPlayers(teamStr);
-      return `<span class="team-t ${isWin ? 'win' : ''}">${players.map(p => {
+      return `<span class="fixture-team-names ${isWin ? 'win' : ''}">${players.map(p => {
         const isSelf = selectedArr.includes(p);
-        const nameStyle = isSelf ? 'color:#047857; font-weight:900;' : 'color:#334155; font-weight:600;';
-        return `<span class="team-player-name" style="${nameStyle}">${escapeHtml(p)}</span>`;
-      }).join('<span class="team-sep-dot">·</span>')}</span>`;
+        const nameStyle = isSelf ? 'color:#047857; font-weight:800;' : 'color:#1e293b; font-weight:600;';
+        return `<span style="${nameStyle}">${escapeHtml(p)}</span>`;
+      }).join('<span class="fixture-sep-dot">·</span>')}</span>`;
     };
 
     const spotlightRowsHtml = matchedList.map(({ round, cNum, match }) => {
@@ -1769,25 +1795,33 @@
       const t2Win = hasScore && n2 > n1;
 
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
-      const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥 险胜' : '🔥 鏖战'}</span>` : '';
+      const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</span>` : '';
+
+      const statusHtml = hasScore ? `
+        <div class="fixture-score-wrap">
+          <span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span>
+          <span class="sc-div">:</span>
+          <span class="sc-val ${t2Win ? 'win' : ''}">${n2}</span>
+          ${clutchBadge}
+        </div>
+      ` : `<span class="fixture-unstarted-label">未赛</span>`;
 
       return `
         <div class="match-item court-${cNum}" style="margin-bottom:6px;">
-          <div class="match-left">
-            <span class="match-court-tag" style="font-weight:800; color:#065f46;">第${round}轮${isSingle ? '' : ` · ${cNum}号场`}</span>
-            <div class="match-vs-wrap">
-              ${formatSpotlightTeamHtml(match.t1, t1Win)}
-              ${t1Win ? '<span class="trophy-icon">🏆</span>' : ''}
-              <span class="vs-tag">vs</span>
-              ${formatSpotlightTeamHtml(match.t2, t2Win)}
-              ${t2Win ? '<span class="trophy-icon">🏆</span>' : ''}
-              ${clutchBadge}
-            </div>
+          <div class="fixture-team-left">
+            ${t1Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
+            ${formatSpotlightTeamHtml(match.t1, t1Win)}
           </div>
-          <div class="score-display ${hasScore ? 'finished' : 'pending'}">
-            ${hasScore 
-              ? `<span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span><span class="sc-div">:</span><span class="sc-val ${t2Win ? 'win' : ''}">${n2}</span>` 
-              : '— : —'}
+          <div class="fixture-center-axis">
+            <span class="fixture-court-badge" style="color:#065f46; font-weight:800;">第${round}轮</span>
+            <span class="fixture-vs-tag">${isSingle ? 'VS' : `${cNum}号场`}</span>
+          </div>
+          <div class="fixture-team-right">
+            ${formatSpotlightTeamHtml(match.t2, t2Win)}
+            ${t2Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
+          </div>
+          <div class="fixture-status-side">
+            ${statusHtml}
           </div>
         </div>
       `;
