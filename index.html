@@ -1343,17 +1343,18 @@
     // ──────────────── 1. 赛前状态：重点循环轮播赛制与奖惩契约 ────────────────
     if (isPreMatch) {
       const rules = currentSeasonData?.rulesConfig || {};
-      const pointsCap = rules.pointsCap || '15分制（抢15）';
-      const handicapRaw = (rules.handicapPlayer || currentSeasonData?.vipNames || '种子选手').trim();
-      const hMen = rules.handicapMen !== undefined ? rules.handicapMen : 8;
-      const hMix = rules.handicapMix !== undefined ? rules.handicapMix : 10;
-      const hDual = rules.handicapDual !== undefined ? rules.handicapDual : 14;
-      const gMen = rules.genderMenVsWomen || 0;
-      const gMix = rules.genderMixVsWomen || 3;
-      const rCount = rules.rewardCount !== undefined ? rules.rewardCount : 3;
-      const pCount = rules.penaltyCount !== undefined ? rules.penaltyCount : 3;
-      const rText = rules.rewardText || '获赠次日美味下午茶';
-      const pText = rules.penaltyText || '全额承包优胜者的下午茶赞助款！';
+      // 解决 0 || 3 逻辑漏洞：使用 ?? 操作符严格保留群主填写的 0 分
+      const pointsCap = rules.pointsCap || '21分制（抢21）';
+      const handicapRaw = (rules.handicapPlayer || currentSeasonData?.vipNames || '').trim();
+      const hMen = rules.handicapMen ?? 12;
+      const hMix = rules.handicapMix ?? 12;
+      const hDual = rules.handicapDual ?? 16;
+      const gMen = rules.genderMenVsWomen ?? 0;
+      const gMix = rules.genderMixVsWomen ?? 0;
+      const rCount = rules.rewardCount ?? 3;
+      const pCount = rules.penaltyCount ?? 3;
+      const rText = rules.rewardText || '获赠次日美味奶茶！';
+      const pText = rules.penaltyText || '全额承包优胜者的次日奶茶！';
 
       const singleBatchHtml = `
         <div class="marquee-item">
