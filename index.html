@@ -181,6 +181,91 @@
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, transparent 100%);
     }
 
+    /* 恢复 60 帧单行极速平滑滚道 (杜绝纵向折行堆叠) */
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .top-marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    /* 名次与文字纯色渲染 */
+    .marquee-rank-text {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+    .marquee-rank-1 { color: #fde047; text-shadow: 0 0 8px rgba(253, 224, 71, 0.4); }
+    .marquee-rank-2 { color: #e2e8f0; text-shadow: 0 0 8px rgba(226, 232, 240, 0.3); }
+    .marquee-rank-3 { color: #fdba74; text-shadow: 0 0 8px rgba(251, 146, 60, 0.3); }
+
+    .marquee-player-name {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
+
+    .marquee-inner-dot {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 11px;
+    }
+
+    .marquee-stats-text {
+      color: #a7f3d0;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    }
+
+    .marquee-status-text {
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .marquee-bar-divider {
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 11.5px;
+      font-weight: 300;
+      margin: 0 14px;
+      vertical-align: middle;
+    }
+
+    /* 恢复 Tab 面板互斥隔离 (非激活面板绝对隐藏，杜绝全屏平铺堆叠) */
+    .recap-tab-panel {
+      display: none;
+      animation: tabFadeIn 0.22s ease-out;
+    }
+
+    .recap-tab-panel.active {
+      display: block;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .poster-img-wrap {
       border-radius: 14px;
       overflow: hidden;
