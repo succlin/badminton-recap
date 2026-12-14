@@ -981,23 +981,22 @@
   <div class="recap-tab-panel" id="tabPanelSchedule">
     <div class="section-card">
       <div class="section-title">
-        <span id="scheduleSectionTitle">⏱️ 终局全场对决流水</span>
+        <span id="scheduleSectionTitle">⏱️ 比赛记录</span>
         <span id="scheduleCourtDesc" style="font-size: 11.5px; font-weight: normal; color: var(--text-muted);"></span>
       </div>
-      <div style="font-size:12px; color:#64748b; margin-bottom:6px;">🔍 球星追踪 (单手横滑·多选高亮)：</div>
+      <div style="font-size:12px; color:#64748b; margin-bottom:6px;">🏸 选手筛选：</div>
       <div class="filter-chips" id="filterChipsContainer"></div>
-      <!-- 🎯 球星专属出战顶置舱 (忽略候场，仅置顶对阵) -->
+      <!-- 选手参赛对阵快速查看 -->
       <div id="spotlightScheduleContainer" style="display: none;"></div>
       <div id="scheduleCardsContainer"></div>
     </div>
   </div>
 
-  <!-- 面板 ③：🏛️ 名人堂天梯榜专区 (NBA 联赛级数据呈现) -->
+  <!-- 面板 ③：历史总战绩榜专区 -->
   <div class="recap-tab-panel" id="tabPanelFame">
     <div class="fame-nba-wrap">
       <div class="fame-nba-header">
-        <span style="font-size:14.5px; font-weight:800; color:#0f172a;">🏛️ 俱乐部荣誉名人堂</span>
-        <span id="fameSummaryCount" style="font-size:11.5px; font-weight:600; color:#64748b;">已聚合历史全周期战绩</span>
+        <span style="font-size:14.5px; font-weight:800; color:#0f172a;">🏆 历史总战绩榜</span>
       </div>
       <div class="fame-nba-table-scroll">
         <table class="fame-nba-table" style="table-layout: fixed; width: 100%;">
@@ -1068,8 +1067,8 @@
     <span class="bottom-nav-label" id="bNavSeasonLabel">第 9 期 ▾</span>
   </button>
   <button type="button" class="bottom-nav-item" id="bNavFame" onclick="switchRecapTab('fame')">
-    <span class="bottom-nav-icon">🏛️</span>
-    <span class="bottom-nav-label">名人堂</span>
+    <span class="bottom-nav-icon">🏆</span>
+    <span class="bottom-nav-label">总榜</span>
   </button>
 </nav>
 <script>
@@ -1263,12 +1262,12 @@
 
     if (isPreMatch) {
       if (bNavPosterText) bNavPosterText.innerText = '赛事预告';
-      if (bNavScheduleText) bNavScheduleText.innerText = '赛程对阵';
-      if (sectionTitleEl) sectionTitleEl.innerText = '📋 今日对决与候场排布';
+      if (bNavScheduleText) bNavScheduleText.innerText = '赛程安排';
+      if (sectionTitleEl) sectionTitleEl.innerText = '📋 今日对阵安排';
     } else {
       if (bNavPosterText) bNavPosterText.innerText = '完赛战报';
       if (bNavScheduleText) bNavScheduleText.innerText = '赛程复盘';
-      if (sectionTitleEl) sectionTitleEl.innerText = '⏱️ 终局全场对决流水';
+      if (sectionTitleEl) sectionTitleEl.innerText = '⏱️ 比赛记录';
     }
 
     // 2. 状态自适应默认激活 Tab 面板：赛前直奔【赛程对阵】，赛后聚焦【完赛战报】
@@ -1676,10 +1675,10 @@
       spotlightContainer.innerHTML = `
         <div class="spotlight-box">
           <div class="spotlight-header">
-            <span class="spotlight-title">🎯 ${escapeHtml(selectedArr.join('、'))} · 专属赛程</span>
+            <span class="spotlight-title">🏸 ${escapeHtml(selectedArr.join('、'))} · 比赛场次</span>
             <span class="spotlight-count">共 0 场</span>
           </div>
-          <div style="font-size:12.5px; color:#94a3b8; text-align:center; padding:8px 0;">本期暂无出战对决</div>
+          <div style="font-size:12.5px; color:#94a3b8; text-align:center; padding:8px 0;">暂无相关比赛记录</div>
         </div>
       `;
       spotlightContainer.style.display = 'block';
@@ -1760,8 +1759,8 @@
     spotlightContainer.innerHTML = `
       <div class="spotlight-box">
         <div class="spotlight-header">
-          <span class="spotlight-title">🎯 ${escapeHtml(selectedArr.join('、'))} · 专属出战时刻</span>
-          <span class="spotlight-count">共 ${matchedList.length} 场对决</span>
+          <span class="spotlight-title">🏸 ${escapeHtml(selectedArr.join('、'))} · 比赛场次</span>
+          <span class="spotlight-count">共 ${matchedList.length} 场</span>
         </div>
         ${ribbonHtml}
         ${spotlightRowsHtml}
@@ -2299,15 +2298,12 @@
      ========================================================================== */
   function renderHallOfFamePanel() {
     const tbody = document.getElementById('fameNbaTableBody');
-    const countEl = document.getElementById('fameSummaryCount');
     if (!tbody) return;
 
     if (!availableSeasons || availableSeasons.length === 0) {
       tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:32px 0; color:#94a3b8;">暂无历史归档数据</td></tr>';
       return;
     }
-
-    if (countEl) countEl.innerText = `已归档全量 ${availableSeasons.length} 期生涯战报`;
 
     // 内存毫秒级聚合全周期胜负与奥运三色奖牌 (金·银·铜)
     const fameMap = {};
