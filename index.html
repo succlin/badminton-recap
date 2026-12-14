@@ -1844,6 +1844,45 @@
       const hasScore = !isNaN(n1) && !isNaN(n2) && (n1 > 0 || n2 > 0);
       const t1Win = hasScore && n1 > n2;
       const t2Win = hasScore && n2 > n1;
+      const t1Players = extractPlayers(match.t1);
+      const t2Players = extractPlayers(match.t2);
+
+      // 计算筛选对决的实时差分负荷
+      const rules = currentSeasonData?.rulesConfig || {};
+      const hMap = {};
+      if (typeof rules.handicapPlayers === 'object' && rules.handicapPlayers !== null) {
+        Object.entries(rules.handicapPlayers).forEach(([k, v]) => {
+          const s = parseInt(v, 10);
+          if (k.trim() && !isNaN(s)) hMap[k.trim()] = s;
+        });
+      } else {
+        const rawStr = String(rules.handicapPlayer || currentSeasonData?.vipNames || '').trim();
+        if (rawStr) {
+          rawStr.split(/[,，、\n]+/).forEach(item => {
+            const trimmed = item.trim();
+            if (!trimmed) return;
+            if (trimmed.includes(':') || trimmed.includes('：')) {
+              const [pName, pScore] = trimmed.split(/[:：]/);
+              const score = parseInt(pScore, 10);
+              if (pName.trim()) hMap[pName.trim()] = isNaN(score) ? (rules.handicapMen ?? 12) : score;
+            } else {
+              hMap[trimmed] = rules.handicapMen ?? 12;
+            }
+          });
+        }
+      }
+
+      let load1 = 0, load2 = 0;
+      t1Players.forEach(p => { if (hMap[p]) load1 += hMap[p]; });
+      t2Players.forEach(p => { if (hMap[p]) load2 += hMap[p]; });
+
+      let handicapBadgeHtml = '';
+      if (load1 !== load2 && !hasScore) {
+        const diff = Math.abs(load1 - load2);
+        handicapBadgeHtml = load1 > load2 
+          ? `<span class="fixture-handicap-tag">左让${diff}分</span>` 
+          : `<span class="fixture-handicap-tag">右让${diff}分</span>`;
+      }
 
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
       const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</span>` : '';
@@ -1858,19 +1897,32 @@
       ` : `<span class="fixture-unstarted-label">未赛</span>`;
 
       return `
-        <div class="match-item court-${cNum}" style="margin-bottom:6px;">
+        <div class="match-item court-${cNum}" style="margin-bottom:0;">
+          <!-- 1:1 对标图 1 标准左侧轮次轴，严禁塞进中央轴 -->
+          <div class="fixture-time-axis">
+            <span class="fixture-round-num">第${round}轮</span>
+            ${isSingle ? '' : `<span class="fixture-court-sub">${cNum}号场</span>`}
+          </div>
+
+          <!-- 主队 (向右对齐 · 高亮选中选手) -->
           <div class="fixture-team-left">
             ${t1Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
             ${formatSpotlightTeamHtml(match.t1, t1Win)}
           </div>
+
+          <!-- 中央交锋轴 (仅容纳 VS 与未赛让分，彻底根治竖排挤压) -->
           <div class="fixture-center-axis">
-            <span class="fixture-court-badge" style="color:#065f46; font-weight:800;">第${round}轮</span>
-            <span class="fixture-vs-tag">${isSingle ? 'VS' : `${cNum}号场`}</span>
+            <span class="fixture-vs-tag">VS</span>
+            ${handicapBadgeHtml}
           </div>
+
+          <!-- 客队 (向左对齐 · 高亮选中选手) -->
           <div class="fixture-team-right">
             ${formatSpotlightTeamHtml(match.t2, t2Win)}
             ${t2Win ? '<span class="trophy-mini-icon">🏆</span>' : ''}
           </div>
+
+          <!-- 右端状态/比分 -->
           <div class="fixture-status-side">
             ${statusHtml}
           </div>
