@@ -373,7 +373,7 @@
       border-bottom: 1px solid #f1f5f9;
     }
 
-    /* 💡 球星追踪：iOS 极简灵动微滑轨 (去厚重胶囊) */
+    /* 💡 选手筛选微滑轨 (L6 级紧凑元标签) */
     .filter-chips {
       display: flex;
       flex-wrap: nowrap;
@@ -392,7 +392,7 @@
       flex-shrink: 0;
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       background: transparent;
       color: #475569;
@@ -412,7 +412,7 @@
       box-shadow: 0 2px 6px rgba(6, 95, 70, 0.18);
     }
 
-    /* 🎯 球星专属出战顶置舱 (无候场 · 纯对决聚焦) */
+    /* 🎯 选手专属赛程舱 (L2 级统领) */
     .spotlight-box {
       background: #ffffff;
       border: 1.5px solid #10b981;
@@ -443,11 +443,11 @@
 
     .spotlight-count {
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 600;
       color: #047857;
     }
 
-    /* 🎯 维度三：球星专属本期战力雷达数据条 (朋友圈晒图利器) */
+    /* 选手战绩条 (L4 级数据高光) */
     .spotlight-stats-ribbon {
       display: flex;
       justify-content: space-around;
@@ -479,7 +479,7 @@
       color: #64748b;
     }
 
-    /* 💡 轮次与赛事卡片：去胶囊化 · 人文赛事排版 */
+    /* 轮次卡片头 (L2 级次级标题 + L5 级辅助候场) */
     .round-card {
       background: #ffffff;
       border-radius: 12px;
@@ -502,7 +502,7 @@
       font-size: 13.5px;
       font-weight: 800;
       color: #0f172a;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
 
     .round-rest-text {
@@ -512,7 +512,7 @@
     }
     .round-rest-text.is-resting { color: #b45309; }
 
-    /* 💡 对阵流水行：极简赛事转播排版 */
+    /* 对阵流水行 (L3 级自然人文姓名 + L4 级等宽比分) */
     .match-item {
       border-radius: 8px;
       padding: 8px 10px;
@@ -534,10 +534,10 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      flex-wrap: nowrap; /* 强制单行，严禁掉落换行 */
+      flex-wrap: nowrap;
       flex: 1;
       font-size: 12.5px;
-      min-width: 0;      /* 允许内部文本自适应紧凑收缩 */
+      min-width: 0;
       overflow: hidden;
     }
 
@@ -547,7 +547,7 @@
       color: #64748b;
       margin-right: 2px;
       white-space: nowrap;
-      flex-shrink: 0;    /* 场次号严禁被挤压 */
+      flex-shrink: 0;
     }
     .court-1 .match-court-tag { color: #059669; }
     .court-2 .match-court-tag { color: #0284c7; }
@@ -555,7 +555,7 @@
     .match-vs-wrap {
       display: inline-flex;
       align-items: center;
-      flex-wrap: nowrap; /* 强制单行 */
+      flex-wrap: nowrap;
       gap: 2px;
       font-size: 12.5px;
       white-space: nowrap;
@@ -563,43 +563,45 @@
       overflow: hidden;
     }
 
+    /* 告别 900 傻大黑粗！球友姓名降解为雅致 600 人文粗细 */
     .team-t {
-      font-weight: 700;
+      font-weight: 600;
       color: #1e293b;
       display: inline-flex;
       align-items: center;
       gap: 2px;
     }
-    .team-t.win { color: #047857; font-weight: 800; }
-    .team-player-name { font-weight: 700; }
-    .team-sep-dot { color: #cbd5e1; font-weight: 900; margin: 0 1px; font-size: 10px; }
-    .trophy-icon { font-size: 12px; margin-left: 1px; }
+    .team-t.win { color: #047857; font-weight: 700; }
+    .team-player-name { font-weight: 600; }
+    .team-sep-dot { color: #cbd5e1; font-weight: 900; margin: 0 1px; font-size: 9px; }
+    .trophy-icon { font-size: 11px; margin-left: 1px; }
     
     .vs-tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-style: italic;
-      font-weight: 800;
+      font-weight: 700;
       color: #94a3b8;
       margin: 0 3px;
       user-select: none;
     }
 
-    /* 🔥 维度二：巅峰绝杀 / 关键一分轻量微晶勋标 */
+    /* 险胜/鏖战微晶徽标 (L6 级紧凑元标签) */
     .clutch-tag {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       color: #dc2626;
       background: #fef2f2;
       border: 1px solid #fecaca;
-      padding: 1px 4px;
-      border-radius: 4px;
-      margin-left: 3px;
+      padding: 1px 3.5px;
+      border-radius: 3.5px;
+      margin-left: 2px;
       letter-spacing: 0.2px;
       white-space: nowrap;
       user-select: none;
+      flex-shrink: 0;
     }
 
-    /* 💡 Apple Sports 级电子比分 */
+    /* 电子比分屏 (L4 级专业等宽数据高光) */
     .score-display {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
       font-size: 13.5px;
@@ -613,14 +615,14 @@
     }
     
     .score-display.pending {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #94a3b8;
       letter-spacing: 1px;
     }
 
-    .sc-val.win { color: #047857; font-weight: 900; }
-    .sc-val { color: #64748b; font-weight: 700; }
+    .sc-val.win { color: #047857; font-weight: 800; }
+    .sc-val { color: #64748b; font-weight: 600; }
     .sc-div { color: #cbd5e1; margin: 0 2px; font-weight: 700; }
 
     /* 仅对下方全场大流水执行未选淡化 */
@@ -857,31 +859,31 @@
       margin-bottom: 14px;
     }
 
+    /* 总榜大标题 (L1 级尊贵沉稳气场) */
     .fame-nba-header {
-      padding: 12px 14px 10px;
+      padding: 14px 16px 11px;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       border-bottom: 1px solid #f1f5f9;
     }
 
     .fame-nba-table-scroll {
       width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+      overflow-x: hidden;
     }
 
     .fame-nba-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
       white-space: nowrap;
     }
 
+    /* L2 级极度克制表头元数据 */
     .fame-nba-table th {
-      padding: 8px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
       color: #64748b;
       background: #f8fafc;
       border-bottom: 1px solid #e2e8f0;
@@ -889,23 +891,21 @@
     }
 
     .fame-nba-table td {
-      padding: 10px 10px;
       border-bottom: 1px solid #f1f5f9;
       color: #1e293b;
-      font-weight: 600;
       vertical-align: middle;
     }
 
-    /* 💡 截图 1:1 对标：前三名优胜区专属浅底托 (Playoff Zone) */
+    /* 前三甲优胜区浅底托 (Playoff Zone) */
     .fame-nba-table tr.playoff-zone td {
       background: #f0f7ff;
     }
 
-    /* 排名红字与等宽阶梯 (01, 02, 03) */
+    /* 排名微阶梯 (L4 级等宽字族) */
     .fame-rank-num {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-      font-size: 13px;
-      font-weight: 900;
+      font-size: 12.5px;
+      font-weight: 800;
       text-align: center;
       display: inline-block;
     }
@@ -913,24 +913,24 @@
       color: #dc2626 !important;
     }
     .fame-rank-mid {
-      color: #64748b;
+      color: #94a3b8;
     }
 
-    /* 纯净球友全名大字：无头像，抗折行 */
+    /* L3 级自然人文球友姓名：13px 600 彻底剔除傻大黑粗 */
     .fame-player-name {
-      font-weight: 800;
-      color: #0f172a;
-      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+      font-size: 13px;
+      letter-spacing: 0.1px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       display: block;
     }
 
-    /* 胜/负与等宽数据 */
+    /* L4/L5 级竞技等宽数据 */
     .fame-mono-stat {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-      font-weight: 700;
       font-size: 12.5px;
     }
 
