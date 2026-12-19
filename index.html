@@ -646,40 +646,78 @@
       z-index: 2;
     }
 
-    /* 右端比分与状态轴：紧凑自适应，绝不外溢 */
+    /* 🎯 垂直基准锁：右端一体化微晶比分槽 (100% 像素级复刻主控端) */
     .fixture-status-side {
       flex-shrink: 0;
-      display: inline-flex;
+      width: 72px;
+      display: flex;
       align-items: center;
       justify-content: flex-end;
-      min-width: 50px;
+      position: relative;
       user-select: none;
-      margin-left: 2px;
+      margin-left: 4px;
     }
 
     .fixture-unstarted-label {
       font-size: 11.5px;
-      font-weight: 500;
+      font-weight: 600;
       color: #94a3b8;
       letter-spacing: 0.5px;
+      padding-right: 6px;
     }
 
-    .fixture-score-wrap {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-      font-size: 12.5px;
-      font-weight: 800;
+    .mobile-score-box {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      white-space: nowrap;
+      justify-content: center;
+      gap: 2px;
+      background: #f8fafc;
+      padding: 2px 4px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      width: 66px;
+      box-sizing: border-box;
+      height: 24px;
     }
-    .sc-val.win { color: #047857; font-weight: 800; }
-    .sc-val { color: #64748b; font-weight: 600; }
-    .sc-div { color: #cbd5e1; margin: 0 1px; font-weight: 700; }
 
-    .trophy-mini-icon {
-      font-size: 11px;
-      margin: 0 2px;
+    .mobile-score-val {
+      width: 25px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
       line-height: 1;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    }
+    .mobile-score-val.win {
+      color: #047857 !important;
+      font-weight: 900 !important;
+    }
+    .mobile-score-colon {
+      font-weight: 900;
+      color: #94a3b8;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    /* 🎯 险胜/鏖战微晶外挂角标 (脱离排版流，绝对定位在胶囊框右上侧，零挤压骨架) */
+    .clutch-tag {
+      position: absolute;
+      top: -8px;
+      right: -4px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #ea580c;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 0 3px;
+      border-radius: 4px;
+      white-space: nowrap;
+      line-height: 1.2;
+      box-shadow: 0 1px 3px rgba(234, 88, 12, 0.12);
+      pointer-events: none;
+      z-index: 2;
     }
 
     /* 仅对下方全场大流水执行未选淡化 */
@@ -1768,11 +1806,12 @@
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
       const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</span>` : '';
 
+      // 右端状态微晶胶囊 (1:1 像素级复刻主控端结构)
       const statusHtml = hasScore ? `
-        <div class="fixture-score-wrap">
-          <span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span>
-          <span class="sc-div">:</span>
-          <span class="sc-val ${t2Win ? 'win' : ''}">${n2}</span>
+        <div class="mobile-score-box">
+          <span class="mobile-score-val ${t1Win ? 'win' : ''}">${n1}</span>
+          <span class="mobile-score-colon">:</span>
+          <span class="mobile-score-val ${t2Win ? 'win' : ''}">${n2}</span>
           ${clutchBadge}
         </div>
       ` : `<span class="fixture-unstarted-label">未赛</span>`;
@@ -1958,11 +1997,12 @@
       const isClutch = hasScore && Math.abs(n1 - n2) <= 2;
       const clutchBadge = isClutch ? `<span class="clutch-tag">${Math.abs(n1 - n2) === 1 ? '🔥险胜' : '🔥鏖战'}</span>` : '';
 
+      // 右端专属出战舱微晶胶囊 (1:1 像素级复刻主控端结构)
       const statusHtml = hasScore ? `
-        <div class="fixture-score-wrap">
-          <span class="sc-val ${t1Win ? 'win' : ''}">${n1}</span>
-          <span class="sc-div">:</span>
-          <span class="sc-val ${t2Win ? 'win' : ''}">${n2}</span>
+        <div class="mobile-score-box">
+          <span class="mobile-score-val ${t1Win ? 'win' : ''}">${n1}</span>
+          <span class="mobile-score-colon">:</span>
+          <span class="mobile-score-val ${t2Win ? 'win' : ''}">${n2}</span>
           ${clutchBadge}
         </div>
       ` : `<span class="fixture-unstarted-label">未赛</span>`;
