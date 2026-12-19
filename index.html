@@ -1043,16 +1043,58 @@
       color: #94a3b8;
     }
 
-    /* L3 级自然人文球友姓名：13px 600 彻底剔除傻大黑粗 */
+    /* 👤 行业顶级：球友微晶圆形头像与姓名组合槽 */
+    .fame-player-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+      vertical-align: middle;
+    }
+
+    .fame-player-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* 前三甲专属光环微边框 */
+    .avatar-halo-1 {
+      border: 1.5px solid #f59e0b !important;
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
+    }
+    .avatar-halo-2 {
+      border: 1.5px solid #94a3b8 !important;
+      box-shadow: 0 0 6px rgba(148, 163, 184, 0.3);
+    }
+    .avatar-halo-3 {
+      border: 1.5px solid #d97706 !important;
+      box-shadow: 0 0 6px rgba(217, 119, 6, 0.3);
+    }
+
+    /* L3 级自然人文球友姓名：全名完整舒展，绝不截断 */
     .fame-player-name {
       font-weight: 600;
       color: #1e293b;
-      font-size: 13px;
-      letter-spacing: 0.1px;
+      font-size: 12.5px;
+      letter-spacing: -0.1px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: block;
+      display: inline-block;
+      vertical-align: middle;
     }
 
     /* L4/L5 级竞技等宽数据 */
@@ -2226,12 +2268,32 @@
 
     drawGoldMedalSeal(ctx, 915, 168, 92, sealPeriodText, dateStr);
 
-    // 7. 积分卡片流
+    // 7. 积分卡片流与球星头像并发预加载
     const AXIS_RANK_C = 88;
-    const AXIS_NAME_L = 155;
+    const AXIS_AVATAR_C = 168; // 👑 全新球星头像圆心轴
+    const AXIS_NAME_L = 208;   // 👑 选手姓名起始对齐轴
     const AXIS_WINLOSS_R = 475;
     const AXIS_DIFF_R = 675;
     const AXIS_HONOR_C = 875;
+
+    // 🛡️ 并发预加载所有参赛选手的头像 (优先.jpg，降级.png，彻底杜绝Canvas绘制挂起)
+    const avatarImgMap = {};
+    const avatarLoadPromises = ranked.map(p => {
+      return new Promise(resolve => {
+        const safeName = String(p.name || '').trim();
+        const img = new Image();
+        img.onload = () => { avatarImgMap[p.name] = img; resolve(); };
+        img.onerror = () => {
+          // 降级尝试 .png
+          const imgPng = new Image();
+          imgPng.onload = () => { avatarImgMap[p.name] = imgPng; resolve(); };
+          imgPng.onerror = () => { avatarImgMap[p.name] = null; resolve(); };
+          imgPng.src = `avatars/${encodeURIComponent(safeName)}.png`;
+        };
+        img.src = `avatars/${encodeURIComponent(safeName)}.jpg`;
+      });
+    });
+    await Promise.all(avatarLoadPromises);
 
     const N = ranked.length;
     const targetDockY = height - 272 - 18;
@@ -2268,7 +2330,7 @@
     ctx.font = '600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center'; ctx.fillText('排名', AXIS_RANK_C, thCenterY);
-    ctx.textAlign = 'left'; ctx.fillText('球友', AXIS_NAME_L, thCenterY);
+    ctx.textAlign = 'left'; ctx.fillText('球友', AXIS_AVATAR_C - 20, thCenterY);
     ctx.textAlign = 'right'; ctx.fillText('胜 - 负', AXIS_WINLOSS_R, thCenterY);
     ctx.textAlign = 'right'; ctx.fillText('净胜分 (得-失)', AXIS_DIFF_R, thCenterY);
     ctx.textAlign = 'center'; ctx.fillText('本轮奖励', AXIS_HONOR_C, thCenterY);
@@ -2285,7 +2347,6 @@
       const isRank1 = (idx === 0);
       const isSponsor = (p.statusType === 'sponsor');
       const isTeaWinner = (p.statusType === 'tea') || (!isVipPerson && isRank1);
-      const isDeferredWinner = (isTeaWinner && idx >= 3);
       const rHeight = baseHeight;
       const rowCenterY = Math.round(curY + rHeight / 2);
 
@@ -2366,16 +2427,57 @@
       }
       ctx.restore();
 
-      // 姓名
+      // 👤 绘制球星圆形头像 (带前三甲曜金光环或首字微徽)
+      const avRadius = Math.min(22, Math.floor(rHeight * 0.23));
+      const loadedAvatar = avatarImgMap[p.name];
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(AXIS_AVATAR_C, rowCenterY, avRadius, 0, Math.PI * 2);
+      ctx.clip();
+
+      if (loadedAvatar) {
+        ctx.drawImage(loadedAvatar, AXIS_AVATAR_C - avRadius, rowCenterY - avRadius, avRadius * 2, avRadius * 2);
+      } else {
+        // 无照片时的名字哈希渐变首字微徽
+        const palettes = ['#059669', '#0284c7', '#d97706', '#7c3aed', '#e11d48'];
+        let hVal = 0;
+        for (let i = 0; i < p.name.length; i++) hVal = p.name.charCodeAt(i) + ((hVal << 5) - hVal);
+        ctx.fillStyle = palettes[Math.abs(hVal) % palettes.length];
+        ctx.fillRect(AXIS_AVATAR_C - avRadius, rowCenterY - avRadius, avRadius * 2, avRadius * 2);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.floor(avRadius * 0.95)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.name.slice(-1) || '🏸', AXIS_AVATAR_C, rowCenterY + 1);
+      }
+      ctx.restore();
+
+      // 前三甲曜金光环描边
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(AXIS_AVATAR_C, rowCenterY, avRadius, 0, Math.PI * 2);
+      if (idx === 0) { ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; }
+      else if (idx === 1) { ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; }
+      else if (idx === 2) { ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2; }
+      else { ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)'; ctx.lineWidth = 1; }
+      ctx.stroke();
+      ctx.restore();
+
+      // 姓名 (全名完整展示在 AXIS_NAME_L)
       ctx.save();
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = isVipPerson ? '#f1f5f9' : '#ffffff';
-      ctx.font = '600 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
+      ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif';
       ctx.fillText(p.name, AXIS_NAME_L, rowCenterY);
+      ctx.restore();
 
       // 胜-负
+      ctx.save();
       ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
       ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
       ctx.fillText(`${p.wins} - ${p.losses}`, AXIS_WINLOSS_R, rowCenterY);
@@ -2614,6 +2716,58 @@
     renderHallOfFamePanel();
   }
 
+  // 🛡️ 智能头像装配与三级自愈引擎：优先.jpg ➔ 其次.png ➔ 最终首字微晶圆徽 (彻底杜绝任何HTML引号冲突)
+  function handleAvatarError(imgEl, name, rankIdx) {
+    if (!imgEl) return;
+    const stage = imgEl.getAttribute('data-stage') || 'jpg';
+    const safeName = String(name || '').trim();
+
+    // 1. 若 .jpg 加载失败，降级尝试 .png
+    if (stage === 'jpg') {
+      imgEl.setAttribute('data-stage', 'png');
+      imgEl.src = `avatars/${encodeURIComponent(safeName)}.png`;
+      return;
+    }
+
+    // 2. 若依然无图片，彻底替换为基于名字哈希的微晶首字圆徽
+    const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
+    const lastChar = safeName.slice(-1) || '🏸';
+
+    const palettes = [
+      'linear-gradient(135deg, #059669, #064e3b)',
+      'linear-gradient(135deg, #0284c7, #0369a1)',
+      'linear-gradient(135deg, #d97706, #92400e)',
+      'linear-gradient(135deg, #7c3aed, #5b21b6)',
+      'linear-gradient(135deg, #e11d48, #9f1239)'
+    ];
+    let hash = 0;
+    for (let i = 0; i < safeName.length; i++) hash = safeName.charCodeAt(i) + ((hash << 5) - hash);
+    const bgGrad = palettes[Math.abs(hash) % palettes.length];
+
+    const span = document.createElement('span');
+    span.className = `fame-player-avatar ${haloCls}`;
+    span.style.background = bgGrad;
+    span.innerText = lastChar;
+
+    if (imgEl.parentNode) {
+      imgEl.parentNode.replaceChild(span, imgEl);
+    }
+  }
+
+  function renderPlayerAvatarTag(name, rankIdx) {
+    const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
+    const safeName = String(name || '').trim();
+
+    // 首选加载 GitHub 仓库实际上传的 .jpg 文件
+    return `
+      <img class="fame-player-avatar ${haloCls}" 
+           src="avatars/${encodeURIComponent(safeName)}.jpg" 
+           alt="${escapeAttr(safeName)}" 
+           data-stage="jpg"
+           onerror="handleAvatarError(this, '${escapeAttr(safeName)}', ${rankIdx})">
+    `;
+  }
+
   function renderHallOfFamePanel() {
     try {
       const thead = document.getElementById('fameTableHeader');
@@ -2670,11 +2824,11 @@
         thead.innerHTML = `
           <tr>
             <th style="width: 10%; text-align: center; padding: 8px 1px;">排名</th>
-            <th style="width: 20%; text-align: left; padding: 8px 2px;">球友</th>
-            <th style="width: 17%; text-align: center; padding: 8px 1px;">胜/负</th>
-            <th style="width: 17%; text-align: center; padding: 8px 1px;">胜率</th>
-            <th style="width: 16%; text-align: center; padding: 8px 1px;">净胜</th>
-            <th style="width: 20%; text-align: right; padding: 8px 4px 8px 1px;">冠/亚/季</th>
+            <th style="width: 25%; text-align: left; padding: 8px 2px;">球友</th>
+            <th style="width: 15%; text-align: center; padding: 8px 1px;">胜/负</th>
+            <th style="width: 16%; text-align: center; padding: 8px 1px;">胜率</th>
+            <th style="width: 15%; text-align: center; padding: 8px 1px;">净胜</th>
+            <th style="width: 19%; text-align: right; padding: 8px 4px 8px 1px;">冠/亚/季</th>
           </tr>
         `;
 
@@ -2698,7 +2852,12 @@
           return `
             <tr class="${isTop3 ? 'playoff-zone' : ''}">
               <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
-              <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
+              <td style="text-align:left; padding:8px 2px;">
+                <div class="fame-player-cell">
+                  ${renderPlayerAvatarTag(p.name, idx)}
+                  <span class="fame-player-name">${escapeHtml(p.name)}</span>
+                </div>
+              </td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat">${p.wins}/${p.losses}</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:${p.diff >= 0 ? '#047857' : '#dc2626'};">${diffStr}</span></td>
@@ -2718,12 +2877,12 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 11%; text-align: center; padding: 8px 1px;">排名</th>
-            <th style="width: 21%; text-align: left; padding: 8px 2px;">球友</th>
-            <th style="width: 17%; text-align: center; padding: 8px 1px;">总场次</th>
-            <th style="width: 17%; text-align: center; padding: 8px 1px;">胜率</th>
-            <th style="width: 17%; text-align: center; padding: 8px 1px;">场均得分</th>
-            <th style="width: 17%; text-align: right; padding: 8px 4px 8px 1px;">净胜分</th>
+            <th style="width: 10%; text-align: center; padding: 8px 1px;">排名</th>
+            <th style="width: 26%; text-align: left; padding: 8px 2px;">球友</th>
+            <th style="width: 16%; text-align: center; padding: 8px 1px;">总场次</th>
+            <th style="width: 16%; text-align: center; padding: 8px 1px;">胜率</th>
+            <th style="width: 16%; text-align: center; padding: 8px 1px;">场均得分</th>
+            <th style="width: 16%; text-align: right; padding: 8px 4px 8px 1px;">净胜分</th>
           </tr>
         `;
 
@@ -2738,7 +2897,12 @@
           return `
             <tr class="${isTop3 ? 'playoff-zone' : ''}">
               <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
-              <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
+              <td style="text-align:left; padding:8px 2px;">
+                <div class="fame-player-cell">
+                  ${renderPlayerAvatarTag(p.name, idx)}
+                  <span class="fame-player-name">${escapeHtml(p.name)}</span>
+                </div>
+              </td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${total}场</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:800;">${winRate}</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#0284c7; font-weight:700;">${avgScore}</span></td>
@@ -2757,11 +2921,11 @@
 
         thead.innerHTML = `
           <tr>
-            <th style="width: 11%; text-align: center; padding: 8px 1px;">排名</th>
-            <th style="width: 22%; text-align: left; padding: 8px 2px;">球友</th>
-            <th style="width: 20%; text-align: center; padding: 8px 1px;">参赛期数</th>
-            <th style="width: 22%; text-align: center; padding: 8px 1px;">胜/负</th>
-            <th style="width: 25%; text-align: right; padding: 8px 4px 8px 1px;">累计胜场</th>
+            <th style="width: 10%; text-align: center; padding: 8px 1px;">排名</th>
+            <th style="width: 27%; text-align: left; padding: 8px 2px;">球友</th>
+            <th style="width: 19%; text-align: center; padding: 8px 1px;">参赛期数</th>
+            <th style="width: 20%; text-align: center; padding: 8px 1px;">胜/负</th>
+            <th style="width: 24%; text-align: right; padding: 8px 4px 8px 1px;">累计胜场</th>
           </tr>
         `;
 
@@ -2772,7 +2936,12 @@
           return `
             <tr class="${isTop3 ? 'playoff-zone' : ''}">
               <td style="text-align:center; padding:8px 1px;"><span class="fame-rank-num ${isTop3 ? 'fame-rank-top' : 'fame-rank-mid'}">${rankText}</span></td>
-              <td style="text-align:left; padding:8px 2px;"><span class="fame-player-name">${escapeHtml(p.name)}</span></td>
+              <td style="text-align:left; padding:8px 2px;">
+                <div class="fame-player-cell">
+                  ${renderPlayerAvatarTag(p.name, idx)}
+                  <span class="fame-player-name">${escapeHtml(p.name)}</span>
+                </div>
+              </td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#b45309; font-weight:700;">${p.seasonsPlayed}期</span></td>
               <td style="text-align:center; padding:8px 1px;"><span class="fame-mono-stat" style="color:#64748b;">${p.wins}/${p.losses}</span></td>
               <td style="text-align:right; padding:8px 4px 8px 1px;"><span class="fame-mono-stat" style="color:#047857; font-weight:900; font-size:13px;">⚡ ${p.wins}胜</span></td>
