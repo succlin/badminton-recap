@@ -68,11 +68,9 @@
       position: absolute;
       inset: 0;
       background-image:
-        radial-gradient(circle at 12% 35%, rgba(16, 185, 129, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 88% 65%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        radial-gradient(circle at 18% 30%, rgba(16, 185, 129, 0.28) 0%, transparent 55%),
+        radial-gradient(circle at 82% 70%, rgba(245, 158, 11, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 0%, rgba(52, 211, 153, 0.18) 0%, transparent 60%);
       pointer-events: none;
     }
 
@@ -181,20 +179,27 @@
       margin-top: 10px;
       display: flex;
       align-items: center;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      padding: 4px 4px;
+      background: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0;
       overflow: hidden;
       user-select: none;
+      position: relative;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+
+    .top-marquee-container::before,
+    .top-marquee-container::after {
+      display: none !important;
     }
 
     .marquee-track-mask {
       width: 100%;
       overflow: hidden;
       position: relative;
-      mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, transparent 100%);
     }
 
     .marquee-track {
@@ -202,7 +207,10 @@
       align-items: center;
       white-space: nowrap;
       will-change: transform;
-      animation: marqueeScroll 24s linear infinite;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      perspective: 1000;
+      animation: marqueeScroll 28s linear infinite;
     }
 
     .top-marquee-container:hover .marquee-track {
@@ -210,59 +218,54 @@
     }
 
     @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
     .marquee-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      color: #ffffff;
+      gap: 5px;
+      font-size: 12px;
       white-space: nowrap;
     }
 
-    .marquee-rank-text {
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-    }
-    .marquee-rank-1 { color: #fde047; text-shadow: 0 0 8px rgba(253, 224, 71, 0.4); }
-    .marquee-rank-2 { color: #e2e8f0; text-shadow: 0 0 8px rgba(226, 232, 240, 0.3); }
-    .marquee-rank-3 { color: #fdba74; text-shadow: 0 0 8px rgba(251, 146, 60, 0.3); }
-
-    .marquee-player-name {
-      color: #ffffff;
+    /* 纯文本语义前缀（零外框、零填充背景） */
+    .mq-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
       font-weight: 800;
-      font-size: 13px;
       letter-spacing: 0.2px;
+      background: none !important;
+      border: none !important;
+      padding: 0 !important;
     }
+    .mq-tag-green { color: #6ee7b7; }
+    .mq-tag-gold { color: #fde047; }
+    .mq-tag-silver { color: #e2e8f0; }
+    .mq-tag-red { color: #fca5a5; }
 
-    .marquee-inner-dot {
-      color: rgba(255, 255, 255, 0.35);
-      font-size: 11px;
-    }
-
-    .marquee-stats-text {
-      color: #a7f3d0;
-      font-size: 12px;
-      font-weight: 600;
-      font-family: var(--font-mono-sport);
-    }
-
-    .marquee-status-text {
-      color: #fef08a;
-      font-size: 12px;
+    /* 核心实体高亮 */
+    .mq-highlight {
+      color: #ffffff;
       font-weight: 700;
+      font-size: 12.5px;
+    }
+    .mq-highlight.gold { color: #fef08a; }
+
+    /* 辅助解释文字 */
+    .mq-desc {
+      color: rgba(226, 232, 240, 0.78);
+      font-weight: 400;
+      font-size: 11.5px;
     }
 
     .marquee-bar-divider {
-      color: rgba(255, 255, 255, 0.25);
-      font-size: 11.5px;
-      font-weight: 300;
-      margin: 0 14px;
-      vertical-align: middle;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 10.5px;
+      margin: 0 12px;
+      user-select: none;
     }
 
     /* ==========================================================================
@@ -655,18 +658,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      padding: 28px 20px 24px;
-      margin-top: 18px;
+      gap: 10px;
+      padding: 24px 20px 20px;
+      margin-top: 14px;
       position: relative;
     }
 
     .custom-footer::before {
       content: '';
       display: block;
-      width: 160px;
+      width: 120px;
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(5, 150, 105, 0.4) 30%, rgba(217, 119, 6, 0.45) 50%, rgba(5, 150, 105, 0.4) 70%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(148, 163, 184, 0.28) 50%, transparent 100%);
       margin-bottom: 2px;
     }
 
@@ -680,30 +683,27 @@
     }
 
     .footer-slogan {
-      font-size: 10.5px !important;
+      font-size: 10px !important;
       font-weight: 400 !important;
-      color: #991b1b !important;
-      opacity: 0.78;
-      letter-spacing: 2px !important;
+      color: #94a3b8 !important;
+      letter-spacing: 1.5px !important;
       font-family: var(--font-sans) !important;
       line-height: 1 !important;
     }
 
     .footer-divider-dot {
-      color: #94a3b8 !important;
-      opacity: 0.5;
-      font-size: 9px !important;
+      color: #cbd5e1 !important;
+      font-size: 8.5px !important;
       font-weight: 300 !important;
       line-height: 1 !important;
-      margin: 0 2px;
+      margin: 0 1px;
     }
 
     .footer-copy {
-      font-size: 10px !important;
+      font-size: 9.5px !important;
       font-weight: 400 !important;
-      color: #64748b !important;
-      opacity: 0.8;
-      letter-spacing: 0.8px !important;
+      color: #94a3b8 !important;
+      letter-spacing: 0.6px !important;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
       line-height: 1 !important;
     }
@@ -1844,20 +1844,23 @@
 
   const DEFAULT_FALLBACK_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>";
 
-  window.onload = async function() {
-    await sniffAllSeasons();
-  };
-/* ==========================================================================
-     🔍 全域并发嗅探引擎 (1~30期探测 · 容错跳期/非1起点 · 自动按期数降序)
+  // 抢跑初始化：DOM 构建完成瞬间直接嗅探，拒绝等待所有图片外链
+  document.addEventListener('DOMContentLoaded', () => {
+    sniffAllSeasons();
+  });
+
+  /* ==========================================================================
+     🔍 全域极速嗅探引擎 (30秒边缘节点协商缓存 · 阶梯式并发 · 零阻塞直出)
      ========================================================================== */
   async function sniffAllSeasons() {
-    const maxProbe = 30;
+    // 30秒平滑时钟窗口：既保证管理端发布后半分钟内全员自动更新，又让球友群并发打开时 100% 命中 Cloudflare CDN 边缘极速缓存
+    const timeWindow = Math.floor(Date.now() / 30000);
+    const maxProbe = 25; // 收敛探测上限，避免无谓网络握手
     const probePromises = [];
-    const timestamp = Date.now(); // 动态防缓存时间戳：穿透移动端磁盘与 Cloudflare 边缘节点
 
     for (let i = 1; i <= maxProbe; i++) {
       probePromises.push(
-        fetch(`data/season-${i}.json?_t=${timestamp}`, { cache: 'no-store' })
+        fetch(`data/season-${i}.json?_w=${timeWindow}`)
           .then(res => {
             if (res.ok) return res.json().then(data => ({ edition: i, data }));
             return null;
@@ -1869,7 +1872,7 @@
     const results = await Promise.all(probePromises);
     availableSeasons = results.filter(Boolean).sort((a, b) => b.edition - a.edition);
 
-    // 跨期 Logo 自动继承逻辑：找到包含有效 Logo 的最新一期
+    // 跨期 Logo 自动继承逻辑
     for (const item of availableSeasons) {
       if (item.data?.customTopLogo) {
         globalInheritedLogo = item.data.customTopLogo;
@@ -1877,19 +1880,12 @@
       }
     }
 
-    const summary = document.getElementById('archivedSummary');
-
     if (availableSeasons.length === 0) {
-      const labelEl = document.getElementById('currentSeasonLabel');
-      if (labelEl) labelEl.innerText = '暂无归档';
-      if (summary) summary.innerText = '已归档 0 期';
       alert('⚠️ 未探测到 data/season-x.json 存档文件，请先在主看板导出并上传至 data/ 目录！');
       return;
     }
 
-    if (summary) summary.innerText = `已归档 ${availableSeasons.length} 期`;
-
-    // 默认加载最新一期
+    // 毫秒级直出最新一期（DOM 瞬时挂载）
     loadSeasonByEdition(availableSeasons[0].edition);
   }
 
@@ -2050,8 +2046,12 @@
     renderFilterChips();
     renderScheduleCards();
 
-    // 6. 动态绘制并注入 1080×1920 海报
-    renderPosterImage();
+    // 6. 海报渲染解耦：利用微任务空闲后台静默绘制，彻底解放首屏主线程！
+    if (window.requestIdleCallback) {
+      window.requestIdleCallback(() => renderPosterImage());
+    } else {
+      setTimeout(renderPosterImage, 80);
+    }
   }
 
   function renderHeaderBranding(data) {
@@ -2122,14 +2122,14 @@
 
       const seedNames = Object.keys(hMap);
       const isMultiTier = seedNames.length > 0;
-
       const maxCap = Number(rules.handicapMaxCap) || 16;
-      let handicapMarqueeText = '';
+
+      let handicapTextHtml = '';
       if (isMultiTier) {
-        const descList = seedNames.map(name => `${name}(让${hMap[name]}分)`);
-        handicapMarqueeText = descList.join(' · ') + ` · 单场最高让 ${maxCap} 分封顶 · 隔网按分差给分`;
+        const descList = seedNames.map(name => `${name}让${hMap[name]}分`);
+        handicapTextHtml = `<span class="mq-highlight">${escapeHtml(descList.join('、'))}</span><span class="mq-desc">（最高${maxCap}分封顶·差额计分）</span>`;
       } else {
-        handicapMarqueeText = `特选选手让分 (最高 ${maxCap} 分封顶 · 隔网差额给分)`;
+        handicapTextHtml = `<span class="mq-desc">单场最高让 ${maxCap} 分封顶 · 隔网差额计分</span>`;
       }
 
       const rCount = rules.rewardCount ?? 3;
@@ -2140,34 +2140,41 @@
       const vipRawStr = String(currentSeasonData?.vipNames || rules.vipNames || '').trim();
       const deferHtml = vipRawStr ? `
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-2">👑 荣誉顺延</span>
-          <span class="marquee-player-name">若【${escapeHtml(vipRawStr)}】进前${rCount}名仅锁定荣誉榜首 · 奖励名额自动顺延给后续队友</span>
+          <span class="mq-tag mq-tag-silver">👑 荣誉顺延</span>
+          <span class="mq-desc">若</span>
+          <span class="mq-highlight gold">【${escapeHtml(vipRawStr)}】</span>
+          <span class="mq-desc">进前${rCount}名仅锁定荣誉榜首 · 奖励名额顺延给后续队友</span>
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
       ` : '';
 
       const singleBatchHtml = `
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-1">⚡ 赛制基准</span>
-          <span class="marquee-player-name">${escapeHtml(pointsCap)} · 率先达标者胜</span>
+          <span class="mq-tag mq-tag-green">⚡ 赛制基准</span>
+          <span class="mq-highlight">${escapeHtml(pointsCap)}</span>
+          <span class="mq-desc">率先达标者胜</span>
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-2">👑 让分标准</span>
-          <span class="marquee-player-name">${escapeHtml(handicapMarqueeText)}</span>
+          <span class="mq-tag mq-tag-gold">⚖️ 让分标准</span>
+          ${handicapTextHtml}
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
         ${deferHtml}
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-3">🏆 优胜奖励</span>
-          <span class="marquee-player-name">积分前 ${rCount} 名 ${escapeHtml(rText)}</span>
+          <span class="mq-tag mq-tag-gold">🏆 优胜奖励</span>
+          <span class="mq-desc">积分前</span>
+          <span class="mq-highlight">${rCount}</span>
+          <span class="mq-desc">名 ${escapeHtml(rText)}</span>
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
         <div class="marquee-item">
-          <span class="marquee-rank-text" style="color:#fca5a5;">💸 买单说明</span>
-          <span class="marquee-player-name">积分末尾 ${pCount} 名 ${escapeHtml(pText)}</span>
+          <span class="mq-tag mq-tag-red">💸 买单说明</span>
+          <span class="mq-desc">积分末尾</span>
+          <span class="mq-highlight">${pCount}</span>
+          <span class="mq-desc">名 ${escapeHtml(pText)}</span>
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
       `;
 
       track.innerHTML = singleBatchHtml + singleBatchHtml;
@@ -2182,32 +2189,29 @@
     }
 
     const top3 = ranked.slice(0, 3);
-    const medalIcons = ['🥇', '🥈', '🥉'];
-    const rankClass = ['marquee-rank-1', 'marquee-rank-2', 'marquee-rank-3'];
+    const medalIcons = ['🥇 冠军', '🥈 亚军', '🥉 季军'];
+    const tagThemes = ['mq-tag-gold', 'mq-tag-silver', 'mq-tag-gold'];
 
     const singleBatchHtml = top3.map((p, idx) => {
       const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
-      const medal = medalIcons[idx] || '🏅';
-      const rCls = rankClass[idx] || 'marquee-rank-3';
-      const statusLabel = p.statusLabel || (idx === 0 ? '🏆 登顶荣耀' : '🎁 尊享奖励');
+      const medal = medalIcons[idx] || '🏅 优胜';
+      const tTheme = tagThemes[idx] || 'mq-tag-silver';
+      const statusLabel = p.statusLabel || (idx === 0 ? '登顶荣耀' : '尊享奖励');
 
       return `
         <div class="marquee-item">
-          <span class="marquee-rank-text ${rCls}">${medal} NO.${idx + 1}</span>
-          <span class="marquee-player-name">${escapeHtml(p.name)}</span>
-          <span class="marquee-inner-dot">·</span>
-          <span class="marquee-stats-text">${p.wins}胜${p.losses}负 (${diffStr})</span>
-          <span class="marquee-inner-dot">·</span>
-          <span class="marquee-status-text">${escapeHtml(statusLabel)}</span>
+          <span class="mq-tag ${tTheme}">${medal}</span>
+          <span class="mq-highlight">${escapeHtml(p.name)}</span>
+          <span class="mq-desc">${p.wins}胜${p.losses}负 (${diffStr})</span>
+          <span class="mq-desc" style="color:#fde047;">· ${escapeHtml(statusLabel)}</span>
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
       `;
     }).join('');
 
     track.innerHTML = singleBatchHtml + singleBatchHtml;
     container.style.display = 'flex';
   }
-
   /* ==========================================================================
      📊 积分统计核心函数 (支持特选种子荣誉顺延)
      ========================================================================== */
@@ -2732,10 +2736,7 @@
     const rawEd = (data.tournamentEdition || '1').trim();
     const edNum = rawEd.replace(/\D/g, '') || '1';
     const sealPeriodText = `第 ${edNum} 期`;
-    const now = new Date();
-    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
-
-    drawGoldMedalSeal(ctx, 915, 168, 92, sealPeriodText, dateStr);
+    drawGoldMedalSeal(ctx, 915, 168, 92, sealPeriodText);
 
     const AXIS_RANK_C = 86;
     const AXIS_AVATAR_C = 175;
@@ -3051,7 +3052,7 @@
     return canvas.toDataURL('image/png');
   }
 
-  function drawGoldMedalSeal(ctx, sealX, sealY, radius, periodText, dateText) {
+  function drawGoldMedalSeal(ctx, sealX, sealY, radius, periodText) {
     ctx.save();
     ctx.translate(sealX, sealY);
 
@@ -3088,17 +3089,13 @@
     }
 
     ctx.fillStyle = goldGrad;
-    ctx.font = '22px sans-serif';
+    ctx.font = '24px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('🏸', 0, -32);
+    ctx.fillText('🏸', 0, -22);
 
     ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText(periodText, 0, 10);
-
-    ctx.font = '600 10px monospace';
-    ctx.fillStyle = 'rgba(255, 236, 174, 0.88)';
-    ctx.fillText(dateText, 0, 37);
+    ctx.fillText(periodText, 0, 18);
 
     ctx.restore();
   }
