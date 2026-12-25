@@ -68,11 +68,9 @@
       position: absolute;
       inset: 0;
       background-image:
-        radial-gradient(circle at 12% 35%, rgba(16, 185, 129, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 88% 65%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        radial-gradient(circle at 18% 30%, rgba(16, 185, 129, 0.28) 0%, transparent 55%),
+        radial-gradient(circle at 82% 70%, rgba(245, 158, 11, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 0%, rgba(52, 211, 153, 0.18) 0%, transparent 60%);
       pointer-events: none;
     }
 
@@ -184,17 +182,55 @@
       background: transparent;
       border: none;
       box-shadow: none;
-      padding: 4px 4px;
+      padding: 4px 0;
       overflow: hidden;
       user-select: none;
+      position: relative;
     }
 
-    .marquee-track-mask {
+    .top-marquee-container::before,
+    .top-marquee-container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .top-marquee-container::before {
+      left: 0;
+      background: linear-gradient(90deg, #042f2e, transparent);
+    }
+    .top-marquee-container::after {
+      right: 0;
+      background: linear-gradient(270deg, #042f2e, transparent);
+    }
+
+    .top-marquee-container {
       width: 100%;
+      max-width: 620px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      background: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0;
+      overflow: hidden;
+      user-select: none;
+      position: relative;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+
+    .top-marquee-container::before,
+    .top-marquee-container::after {
+      display: none !important;
+    }
       overflow: hidden;
       position: relative;
-      mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, transparent 100%);
     }
 
     .marquee-track {
@@ -202,7 +238,10 @@
       align-items: center;
       white-space: nowrap;
       will-change: transform;
-      animation: marqueeScroll 24s linear infinite;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      perspective: 1000;
+      animation: marqueeScroll 28s linear infinite;
     }
 
     .top-marquee-container:hover .marquee-track {
@@ -210,59 +249,118 @@
     }
 
     @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
     .marquee-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      color: #ffffff;
+      gap: 5px;
+      font-size: 12px;
       white-space: nowrap;
     }
 
-    .marquee-rank-text {
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
+    .top-marquee-container {
+      width: 100%;
+      max-width: 620px;
+      height: 24px !important;
+      max-height: 24px !important;
+      line-height: 24px !important;
+      margin-top: 8px;
+      display: flex !important;
+      align-items: center;
+      background: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
+      user-select: none;
+      position: relative;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
     }
-    .marquee-rank-1 { color: #fde047; text-shadow: 0 0 8px rgba(253, 224, 71, 0.4); }
-    .marquee-rank-2 { color: #e2e8f0; text-shadow: 0 0 8px rgba(226, 232, 240, 0.3); }
-    .marquee-rank-3 { color: #fdba74; text-shadow: 0 0 8px rgba(251, 146, 60, 0.3); }
 
-    .marquee-player-name {
-      color: #ffffff;
+    .top-marquee-container::before,
+    .top-marquee-container::after {
+      display: none !important;
+    }
+
+    .marquee-track-mask {
+      width: 100%;
+      height: 24px !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+
+    .marquee-track {
+      display: inline-flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      white-space: nowrap !important;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      perspective: 1000;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .top-marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .marquee-item {
+      display: inline-flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 5px;
+      font-size: 12px;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
       font-weight: 800;
-      font-size: 13px;
       letter-spacing: 0.2px;
+      background: none !important;
+      border: none !important;
+      padding: 0 !important;
     }
+    .mq-tag-green { color: #6ee7b7; }
+    .mq-tag-gold { color: #fde047; }
+    .mq-tag-silver { color: #e2e8f0; }
+    .mq-tag-red { color: #fca5a5; }
 
-    .marquee-inner-dot {
-      color: rgba(255, 255, 255, 0.35);
-      font-size: 11px;
-    }
-
-    .marquee-stats-text {
-      color: #a7f3d0;
-      font-size: 12px;
-      font-weight: 600;
-      font-family: var(--font-mono-sport);
-    }
-
-    .marquee-status-text {
-      color: #fef08a;
-      font-size: 12px;
+    /* 核心实体高亮 */
+    .mq-highlight {
+      color: #ffffff;
       font-weight: 700;
+      font-size: 12.5px;
+    }
+    .mq-highlight.gold { color: #fef08a; }
+
+    /* 辅助解释文字 */
+    .mq-desc {
+      color: rgba(226, 232, 240, 0.78);
+      font-weight: 400;
+      font-size: 11.5px;
     }
 
     .marquee-bar-divider {
-      color: rgba(255, 255, 255, 0.25);
-      font-size: 11.5px;
-      font-weight: 300;
-      margin: 0 14px;
-      vertical-align: middle;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 10.5px;
+      margin: 0 12px;
+      user-select: none;
     }
 
     /* ==========================================================================
@@ -655,18 +753,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      padding: 28px 20px 24px;
-      margin-top: 18px;
+      gap: 10px;
+      padding: 24px 20px 20px;
+      margin-top: 14px;
       position: relative;
     }
 
     .custom-footer::before {
       content: '';
       display: block;
-      width: 160px;
+      width: 120px;
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(5, 150, 105, 0.4) 30%, rgba(217, 119, 6, 0.45) 50%, rgba(5, 150, 105, 0.4) 70%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(148, 163, 184, 0.28) 50%, transparent 100%);
       margin-bottom: 2px;
     }
 
@@ -680,30 +778,27 @@
     }
 
     .footer-slogan {
-      font-size: 10.5px !important;
+      font-size: 10px !important;
       font-weight: 400 !important;
-      color: #991b1b !important;
-      opacity: 0.78;
-      letter-spacing: 2px !important;
+      color: #94a3b8 !important;
+      letter-spacing: 1.5px !important;
       font-family: var(--font-sans) !important;
       line-height: 1 !important;
     }
 
     .footer-divider-dot {
-      color: #94a3b8 !important;
-      opacity: 0.5;
-      font-size: 9px !important;
+      color: #cbd5e1 !important;
+      font-size: 8.5px !important;
       font-weight: 300 !important;
       line-height: 1 !important;
-      margin: 0 2px;
+      margin: 0 1px;
     }
 
     .footer-copy {
-      font-size: 10px !important;
+      font-size: 9.5px !important;
       font-weight: 400 !important;
-      color: #64748b !important;
-      opacity: 0.8;
-      letter-spacing: 0.8px !important;
+      color: #94a3b8 !important;
+      letter-spacing: 0.6px !important;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
       line-height: 1 !important;
     }
@@ -1844,32 +1939,141 @@
 
   const DEFAULT_FALLBACK_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='6'><circle cx='50' cy='36' r='18'/><path d='M32 44 L16 80 L84 80 L68 44 Z' fill='rgba(255,255,255,0.25)'/><line x1='50' y1='36' x2='50' y2='80'/><circle cx='50' cy='85' r='6' fill='white'/></svg>";
 
-  window.onload = async function() {
-    await sniffAllSeasons();
-  };
-/* ==========================================================================
-     🔍 全域并发嗅探引擎 (1~30期探测 · 容错跳期/非1起点 · 自动按期数降序)
+  /* ==========================================================================
+     💾 原生 Cache API 真实头像二进制持久化引擎 (零Base64膨胀 · 永久离线直出)
      ========================================================================== */
-  async function sniffAllSeasons() {
-    const maxProbe = 30;
-    const probePromises = [];
-    const timestamp = Date.now(); // 动态防缓存时间戳：穿透移动端磁盘与 Cloudflare 边缘节点
+  const AVATAR_CACHE_NAME = 'badminton-soda-avatars-v1';
+  const SWR_DATA_STORAGE_KEY = 'BADMINTON_SODA_SWR_CACHE';
 
-    for (let i = 1; i <= maxProbe; i++) {
-      probePromises.push(
-        fetch(`data/season-${i}.json?_t=${timestamp}`, { cache: 'no-store' })
-          .then(res => {
-            if (res.ok) return res.json().then(data => ({ edition: i, data }));
-            return null;
-          })
-          .catch(() => null)
-      );
+  // 打开本地持久化沙盒
+  async function getAvatarCache() {
+    if ('caches' in window) {
+      try { return await caches.open(AVATAR_CACHE_NAME); } catch (e) {}
+    }
+    return null;
+  }
+
+  // 尝试从本地持久化沙盒秒级获取头像 Blob URL
+  async function getCachedAvatarUrl(name) {
+    const cache = await getAvatarCache();
+    if (!cache) return null;
+    const safeName = encodeURIComponent(String(name || '').trim());
+    try {
+      let res = await cache.match(`avatars/${safeName}.jpg`);
+      if (!res) res = await cache.match(`avatars/${safeName}.png`);
+      if (res) {
+        const blob = await res.blob();
+        return URL.createObjectURL(blob);
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  // 从 GitHub 仓库抓取真实头像并永久存入本地 Cache 沙盒 (绝不使用名字首字)
+  async function fetchAndCacheAvatar(name, imgElement) {
+    const safeName = encodeURIComponent(String(name || '').trim());
+    const cache = await getAvatarCache();
+
+    const tryFetch = async (url) => {
+      try {
+        const resp = await fetch(url);
+        if (resp.ok) {
+          if (cache) {
+            // 克隆一份写入持久化沙盒
+            cache.put(url, resp.clone()).catch(() => {});
+          }
+          const blob = await resp.blob();
+          return URL.createObjectURL(blob);
+        }
+      } catch (e) {}
+      return null;
+    };
+
+    // 优先拉取 jpg，若无则拉取 png
+    let finalUrl = await tryFetch(`avatars/${safeName}.jpg`);
+    if (!finalUrl) {
+      finalUrl = await tryFetch(`avatars/${safeName}.png`);
     }
 
-    const results = await Promise.all(probePromises);
-    availableSeasons = results.filter(Boolean).sort((a, b) => b.edition - a.edition);
+    if (finalUrl && imgElement) {
+      imgElement.src = finalUrl;
+    }
+  }
 
-    // 跨期 Logo 自动继承逻辑：找到包含有效 Logo 的最新一期
+  /* ==========================================================================
+     🚀 首屏 SWR 秒开驱动引擎 (第0毫秒瞬开本地快照 ➔ 后台极速验证最新期)
+     ========================================================================== */
+  window.onload = function() {
+    // 1. 第 0 毫秒：极速恢复本地快照，瞬间点亮界面，绝不白屏！
+    try {
+      const cachedSnapshot = localStorage.getItem(SWR_DATA_STORAGE_KEY);
+      if (cachedSnapshot) {
+        const parsed = JSON.parse(cachedSnapshot);
+        if (parsed && Array.isArray(parsed.seasons) && parsed.seasons.length > 0) {
+          availableSeasons = parsed.seasons;
+          globalInheritedLogo = parsed.globalInheritedLogo || '';
+          loadSeasonByEdition(availableSeasons[0].edition);
+        }
+      }
+    } catch (e) {}
+
+    // 2. 后台并行通道：极速嗅探线上最新数据并平滑校准
+    sniffAllSeasons();
+  };
+
+  /* ==========================================================================
+     🔍 极速双阶嗅探引擎 (首屏最新期秒开 ➔ 后台静默预加载历史数据)
+     ========================================================================== */
+  async function sniffAllSeasons() {
+    const timestamp = Date.now();
+    const maxProbe = 30;
+
+    const fetchSingleEdition = async (ed) => {
+      try {
+        const res = await fetch(`data/season-${ed}.json?_t=${timestamp}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          return { edition: ed, data };
+        }
+      } catch (e) {}
+      return null;
+    };
+
+    let latestFound = null;
+    const batchSize = 6;
+    const allFoundMap = new Map();
+
+    for (let top = maxProbe; top >= 1; top -= batchSize) {
+      const batchEditions = [];
+      for (let i = top; i > Math.max(0, top - batchSize); i--) {
+        batchEditions.push(i);
+      }
+      const batchResults = await Promise.all(batchEditions.map(fetchSingleEdition));
+      const valid = batchResults.filter(Boolean);
+
+      valid.forEach(item => allFoundMap.set(item.edition, item));
+
+      if (valid.length > 0 && !latestFound) {
+        valid.sort((a, b) => b.edition - a.edition);
+        latestFound = valid[0];
+
+        availableSeasons = Array.from(allFoundMap.values()).sort((a, b) => b.edition - a.edition);
+        if (latestFound.data?.customTopLogo) {
+          globalInheritedLogo = latestFound.data.customTopLogo;
+        }
+
+        // 线上最新数据就绪，刷新当前界面并自动写入本地快照
+        loadSeasonByEdition(latestFound.edition);
+      }
+    }
+
+    if (allFoundMap.size === 0 && availableSeasons.length === 0) {
+      alert('⚠️ 未探测到 data/season-x.json 存档文件，请先在主看板导出并上传至 data/ 目录！');
+      return;
+    }
+
+    // 后台完整归档期数合并
+    availableSeasons = Array.from(allFoundMap.values()).sort((a, b) => b.edition - a.edition);
     for (const item of availableSeasons) {
       if (item.data?.customTopLogo) {
         globalInheritedLogo = item.data.customTopLogo;
@@ -1877,20 +2081,17 @@
       }
     }
 
-    const summary = document.getElementById('archivedSummary');
+    // 更新本地极速秒开快照
+    try {
+      localStorage.setItem(SWR_DATA_STORAGE_KEY, JSON.stringify({
+        seasons: availableSeasons,
+        globalInheritedLogo: globalInheritedLogo
+      }));
+    } catch (e) {}
 
-    if (availableSeasons.length === 0) {
-      const labelEl = document.getElementById('currentSeasonLabel');
-      if (labelEl) labelEl.innerText = '暂无归档';
-      if (summary) summary.innerText = '已归档 0 期';
-      alert('⚠️ 未探测到 data/season-x.json 存档文件，请先在主看板导出并上传至 data/ 目录！');
-      return;
+    if (currentActiveTab === 'fame') {
+      renderHallOfFamePanel();
     }
-
-    if (summary) summary.innerText = `已归档 ${availableSeasons.length} 期`;
-
-    // 默认加载最新一期
-    loadSeasonByEdition(availableSeasons[0].edition);
   }
 
   /* ==========================================================================
@@ -2050,8 +2251,14 @@
     renderFilterChips();
     renderScheduleCards();
 
-    // 6. 动态绘制并注入 1080×1920 海报
-    renderPosterImage();
+    // 6. 异步延时微任务化生成海报，让首屏交互立即丝滑响应
+    setTimeout(() => {
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(() => renderPosterImage());
+      } else {
+        renderPosterImage();
+      }
+    }, 120);
   }
 
   function renderHeaderBranding(data) {
@@ -2122,14 +2329,14 @@
 
       const seedNames = Object.keys(hMap);
       const isMultiTier = seedNames.length > 0;
-
       const maxCap = Number(rules.handicapMaxCap) || 16;
-      let handicapMarqueeText = '';
+
+      let handicapTextHtml = '';
       if (isMultiTier) {
-        const descList = seedNames.map(name => `${name}(让${hMap[name]}分)`);
-        handicapMarqueeText = descList.join(' · ') + ` · 单场最高让 ${maxCap} 分封顶 · 隔网按分差给分`;
+        const descList = seedNames.map(name => `${name}让${hMap[name]}分`);
+        handicapTextHtml = `<span class="mq-highlight">${escapeHtml(descList.join('、'))}</span><span class="mq-desc">（最高${maxCap}分封顶·差额计分）</span>`;
       } else {
-        handicapMarqueeText = `特选选手让分 (最高 ${maxCap} 分封顶 · 隔网差额给分)`;
+        handicapTextHtml = `<span class="mq-desc">单场最高让 ${maxCap} 分封顶 · 隔网差额计分</span>`;
       }
 
       const rCount = rules.rewardCount ?? 3;
@@ -2140,34 +2347,41 @@
       const vipRawStr = String(currentSeasonData?.vipNames || rules.vipNames || '').trim();
       const deferHtml = vipRawStr ? `
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-2">👑 荣誉顺延</span>
-          <span class="marquee-player-name">若【${escapeHtml(vipRawStr)}】进前${rCount}名仅锁定荣誉榜首 · 奖励名额自动顺延给后续队友</span>
+          <span class="mq-tag mq-tag-silver">👑 荣誉顺延</span>
+          <span class="mq-desc">若</span>
+          <span class="mq-highlight gold">【${escapeHtml(vipRawStr)}】</span>
+          <span class="mq-desc">进前${rCount}名仅锁定荣誉榜首 · 奖励名额顺延给后续队友</span>
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
       ` : '';
 
       const singleBatchHtml = `
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-1">⚡ 赛制基准</span>
-          <span class="marquee-player-name">${escapeHtml(pointsCap)} · 率先达标者胜</span>
+          <span class="mq-tag mq-tag-green">⚡ 赛制基准</span>
+          <span class="mq-highlight">${escapeHtml(pointsCap)}</span>
+          <span class="mq-desc">率先达标者胜</span>
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-2">👑 让分标准</span>
-          <span class="marquee-player-name">${escapeHtml(handicapMarqueeText)}</span>
+          <span class="mq-tag mq-tag-gold">⚖️ 让分标准</span>
+          ${handicapTextHtml}
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
         ${deferHtml}
         <div class="marquee-item">
-          <span class="marquee-rank-text marquee-rank-3">🏆 优胜奖励</span>
-          <span class="marquee-player-name">积分前 ${rCount} 名 ${escapeHtml(rText)}</span>
+          <span class="mq-tag mq-tag-gold">🏆 优胜奖励</span>
+          <span class="mq-desc">积分前</span>
+          <span class="mq-highlight">${rCount}</span>
+          <span class="mq-desc">名 ${escapeHtml(rText)}</span>
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
         <div class="marquee-item">
-          <span class="marquee-rank-text" style="color:#fca5a5;">💸 买单说明</span>
-          <span class="marquee-player-name">积分末尾 ${pCount} 名 ${escapeHtml(pText)}</span>
+          <span class="mq-tag mq-tag-red">💸 买单说明</span>
+          <span class="mq-desc">积分末尾</span>
+          <span class="mq-highlight">${pCount}</span>
+          <span class="mq-desc">名 ${escapeHtml(pText)}</span>
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
       `;
 
       track.innerHTML = singleBatchHtml + singleBatchHtml;
@@ -2182,25 +2396,23 @@
     }
 
     const top3 = ranked.slice(0, 3);
-    const medalIcons = ['🥇', '🥈', '🥉'];
-    const rankClass = ['marquee-rank-1', 'marquee-rank-2', 'marquee-rank-3'];
+    const medalIcons = ['🥇 冠军', '🥈 亚军', '🥉 季军'];
+    const tagThemes = ['mq-tag-gold', 'mq-tag-silver', 'mq-tag-gold'];
 
     const singleBatchHtml = top3.map((p, idx) => {
       const diffStr = p.diff > 0 ? `+${p.diff}` : `${p.diff}`;
-      const medal = medalIcons[idx] || '🏅';
-      const rCls = rankClass[idx] || 'marquee-rank-3';
-      const statusLabel = p.statusLabel || (idx === 0 ? '🏆 登顶荣耀' : '🎁 尊享奖励');
+      const medal = medalIcons[idx] || '🏅 优胜';
+      const tTheme = tagThemes[idx] || 'mq-tag-silver';
+      const statusLabel = p.statusLabel || (idx === 0 ? '登顶荣耀' : '尊享奖励');
 
       return `
         <div class="marquee-item">
-          <span class="marquee-rank-text ${rCls}">${medal} NO.${idx + 1}</span>
-          <span class="marquee-player-name">${escapeHtml(p.name)}</span>
-          <span class="marquee-inner-dot">·</span>
-          <span class="marquee-stats-text">${p.wins}胜${p.losses}负 (${diffStr})</span>
-          <span class="marquee-inner-dot">·</span>
-          <span class="marquee-status-text">${escapeHtml(statusLabel)}</span>
+          <span class="mq-tag ${tTheme}">${medal}</span>
+          <span class="mq-highlight">${escapeHtml(p.name)}</span>
+          <span class="mq-desc">${p.wins}胜${p.losses}负 (${diffStr})</span>
+          <span class="mq-desc" style="color:#fde047;">· ${escapeHtml(statusLabel)}</span>
         </div>
-        <span class="marquee-bar-divider">|</span>
+        <span class="marquee-bar-divider">/</span>
       `;
     }).join('');
 
@@ -2358,8 +2570,8 @@
              style="${filterBorder}"
              src="avatars/${encodeURIComponent(safeName)}.jpg" 
              alt="${escapeAttr(safeName)}" 
-             data-stage="jpg"
-             onerror="handleAvatarError(this, '${escapeAttr(safeName)}', -1)">
+             onload="cacheAvatarOnLoad(this, '${escapeAttr(safeName)}')"
+             onerror="handleAvatarFetchFallback(this, '${escapeAttr(safeName)}')">
         <span class="fixture-slot-name" style="${highlightNameStyle}">${escapeHtml(safeName)}</span>
       </div>
     `;
@@ -2732,10 +2944,7 @@
     const rawEd = (data.tournamentEdition || '1').trim();
     const edNum = rawEd.replace(/\D/g, '') || '1';
     const sealPeriodText = `第 ${edNum} 期`;
-    const now = new Date();
-    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
-
-    drawGoldMedalSeal(ctx, 915, 168, 92, sealPeriodText, dateStr);
+    drawGoldMedalSeal(ctx, 915, 168, 92, sealPeriodText);
 
     const AXIS_RANK_C = 86;
     const AXIS_AVATAR_C = 175;
@@ -3051,7 +3260,7 @@
     return canvas.toDataURL('image/png');
   }
 
-  function drawGoldMedalSeal(ctx, sealX, sealY, radius, periodText, dateText) {
+  function drawGoldMedalSeal(ctx, sealX, sealY, radius, periodText) {
     ctx.save();
     ctx.translate(sealX, sealY);
 
@@ -3088,17 +3297,13 @@
     }
 
     ctx.fillStyle = goldGrad;
-    ctx.font = '22px sans-serif';
+    ctx.font = '24px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('🏸', 0, -32);
+    ctx.fillText('🏸', 0, -22);
 
     ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    ctx.fillText(periodText, 0, 10);
-
-    ctx.font = '600 10px monospace';
-    ctx.fillStyle = 'rgba(255, 236, 174, 0.88)';
-    ctx.fillText(dateText, 0, 37);
+    ctx.fillText(periodText, 0, 18);
 
     ctx.restore();
   }
@@ -3570,38 +3775,33 @@
     renderHallOfFamePanel();
   }
 
-  function handleAvatarError(imgEl, name, rankIdx) {
+  // 头像加载成功时，自动将真实二进制固化到本地持久化沙盒
+  async function cacheAvatarOnLoad(imgEl, name) {
+    if (!imgEl || !imgEl.src || imgEl.src.startsWith('blob:')) return;
+    const cache = await getAvatarCache();
+    if (cache) {
+      try {
+        const response = await fetch(imgEl.src);
+        if (response.ok) {
+          cache.put(imgEl.src, response).catch(() => {});
+        }
+      } catch (e) {}
+    }
+  }
+
+  // 严禁名字首字！依次从仓库拉取真实头像（.jpg ➔ .png），并自动写入本地沙盒
+  function handleAvatarFetchFallback(imgEl, name) {
     if (!imgEl) return;
+    const safeName = encodeURIComponent(String(name || '').trim());
     const stage = imgEl.getAttribute('data-stage') || 'jpg';
-    const safeName = String(name || '').trim();
 
     if (stage === 'jpg') {
       imgEl.setAttribute('data-stage', 'png');
-      imgEl.src = `avatars/${encodeURIComponent(safeName)}.png`;
-      return;
-    }
-
-    const haloCls = rankIdx === 0 ? 'avatar-halo-1' : (rankIdx === 1 ? 'avatar-halo-2' : (rankIdx === 2 ? 'avatar-halo-3' : ''));
-    const lastChar = safeName.slice(-1) || '🏸';
-
-    const palettes = [
-      'linear-gradient(135deg, #059669, #064e3b)',
-      'linear-gradient(135deg, #0284c7, #0369a1)',
-      'linear-gradient(135deg, #d97706, #92400e)',
-      'linear-gradient(135deg, #7c3aed, #5b21b6)',
-      'linear-gradient(135deg, #e11d48, #9f1239)'
-    ];
-    let hash = 0;
-    for (let i = 0; i < safeName.length; i++) hash = safeName.charCodeAt(i) + ((hash << 5) - hash);
-    const bgGrad = palettes[Math.abs(hash) % palettes.length];
-
-    const span = document.createElement('span');
-    span.className = `fame-player-avatar ${haloCls}`;
-    span.style.background = bgGrad;
-    span.innerText = lastChar;
-
-    if (imgEl.parentNode) {
-      imgEl.parentNode.replaceChild(span, imgEl);
+      imgEl.src = `avatars/${safeName}.png`;
+    } else {
+      // 若 jpg 与 png 首次探测失败，调用强制重搜通道再次深度向仓库确认并固化
+      imgEl.removeAttribute('onerror');
+      fetchAndCacheAvatar(name, imgEl);
     }
   }
 
@@ -3614,7 +3814,8 @@
            src="avatars/${encodeURIComponent(safeName)}.jpg" 
            alt="${escapeAttr(safeName)}" 
            data-stage="jpg"
-           onerror="handleAvatarError(this, '${escapeAttr(safeName)}', ${rankIdx})">
+           onload="cacheAvatarOnLoad(this, '${escapeAttr(safeName)}')"
+           onerror="handleAvatarFetchFallback(this, '${escapeAttr(safeName)}')">
     `;
   }
 
