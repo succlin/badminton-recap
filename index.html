@@ -2656,13 +2656,14 @@
       const seedNames = Object.keys(hMap);
       const isMultiTier = seedNames.length > 0;
       const maxCap = Number(rules.handicapMaxCap) || 16;
+      const maleBase = Number(rules.maleBaseHandicap) !== undefined ? Number(rules.maleBaseHandicap) : 4;
 
       let handicapTextHtml = '';
       if (isMultiTier) {
         const descList = seedNames.map(name => `${name}让${hMap[name]}分`);
-        handicapTextHtml = `<span class="mq-highlight">${escapeHtml(descList.join('、'))}</span><span class="mq-desc">（最高${maxCap}分封顶·差额计分）</span>`;
+        handicapTextHtml = `<span class="mq-highlight">${escapeHtml(descList.join('、'))}</span><span class="mq-desc">（全额独立核算·最高${maxCap}分封顶）</span>`;
       } else {
-        handicapTextHtml = `<span class="mq-desc">单场最高让 ${maxCap} 分封顶 · 隔网差额计分</span>`;
+        handicapTextHtml = `<span class="mq-desc">单场最高让 ${maxCap} 分封顶 · 差额计分</span>`;
       }
 
       const rCount = rules.rewardCount ?? 3;
@@ -2676,7 +2677,7 @@
           <span class="mq-tag mq-tag-silver">荣誉顺延</span>
           <span class="mq-desc">若</span>
           <span class="mq-highlight gold">【${escapeHtml(vipRawStr)}】</span>
-          <span class="mq-desc">进前${rCount}名仅锁定荣誉榜首 · 奖励名额顺延给后续队友</span>
+          <span class="mq-desc">进前${rCount}名仅锁定荣誉榜首 · 奖励名额顺延给后续球友</span>
         </div>
         <span class="marquee-bar-divider">/</span>
       ` : '';
@@ -2689,8 +2690,16 @@
         </div>
         <span class="marquee-bar-divider">/</span>
         <div class="marquee-item">
-          <span class="mq-tag mq-tag-gold">让分标准</span>
+          <span class="mq-tag mq-tag-gold">特邀种子</span>
           ${handicapTextHtml}
+        </div>
+        <span class="marquee-bar-divider">/</span>
+        <div class="marquee-item">
+          <span class="mq-tag mq-tag-silver">性别基准</span>
+          <span class="mq-desc">常规男双让女双</span>
+          <span class="mq-highlight">${maleBase * 2}分</span>
+          <span class="mq-desc">· 常规混双让女双</span>
+          <span class="mq-highlight">${maleBase}分</span>
         </div>
         <span class="marquee-bar-divider">/</span>
         ${deferHtml}
@@ -2921,14 +2930,17 @@
     const t2Players = extractPlayers(match.t2);
     const matchPlayers = [...t1Players, ...t2Players].join('||');
 
-    // 1. 让分负荷与单场最高让分上限熔断计算
+    // 1. 同步管理端最新让分精算模型：特选独立全额硬让，常规男选手不抵消，双常规走性别底噪差额，16分封顶
     const rules = currentSeasonData?.rulesConfig || {};
     const maxCap = Number(rules.handicapMaxCap) || 16;
+    const femaleList = String(rules.femalePlayers || '芳舒, 晓欣, 刘艳').split(/[,，、\s]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+    const maleBase = Number(rules.maleBaseHandicap) !== undefined ? Number(rules.maleBaseHandicap) : 4;
+
     const hMap = {};
     if (typeof rules.handicapPlayers === 'object' && rules.handicapPlayers !== null) {
       Object.entries(rules.handicapPlayers).forEach(([k, v]) => {
         const s = parseInt(v, 10);
-        if (k.trim() && !isNaN(s)) hMap[k.trim()] = s;
+        if (k.trim() && !isNaN(s)) hMap[k.trim().toLowerCase()] = s;
       });
     } else {
       const rawStr = String(rules.handicapPlayer || currentSeasonData?.vipNames || '').trim();
@@ -2939,28 +2951,61 @@
           if (trimmed.includes(':') || trimmed.includes('：')) {
             const [pName, pScore] = trimmed.split(/[:：]/);
             const score = parseInt(pScore, 10);
-            if (pName.trim()) hMap[pName.trim()] = isNaN(score) ? (rules.handicapMen ?? 12) : score;
+            if (pName.trim()) hMap[pName.trim().toLowerCase()] = isNaN(score) ? (rules.handicapMen ?? 12) : score;
           } else {
-            hMap[trimmed] = rules.handicapMen ?? 12;
+            hMap[trimmed.toLowerCase()] = rules.handicapMen ?? 12;
           }
         });
       }
     }
 
-    let rawLoad1 = 0, rawLoad2 = 0;
-    t1Players.forEach(p => { if (hMap[p]) rawLoad1 += hMap[p]; });
-    t2Players.forEach(p => { if (hMap[p]) rawLoad2 += hMap[p]; });
+    const getSeedScore = (pName) => {
+      const pLow = pName.toLowerCase();
+      return (hMap[pLow] !== undefined) ? Number(hMap[pLow]) : 0;
+    };
+    const isFemale = (pName) => femaleList.includes(pName.toLowerCase());
 
-    const load1 = Math.min(rawLoad1, maxCap);
-    const load2 = Math.min(rawLoad2, maxCap);
+    const seedSum1 = t1Players.reduce((sum, p) => sum + getSeedScore(p), 0);
+    const seedSum2 = t2Players.reduce((sum, p) => sum + getSeedScore(p), 0);
+    const femaleCount1 = t1Players.filter(isFemale).length;
+    const femaleCount2 = t2Players.filter(isFemale).length;
+
+    let diff = 0;
+    let leftGivesRight = true;
+    let isCapped = false;
+
+    if (seedSum1 > 0 || seedSum2 > 0) {
+      if (seedSum1 > 0 && seedSum2 > 0) {
+        diff = Math.abs(seedSum1 - seedSum2);
+        leftGivesRight = (seedSum1 >= seedSum2);
+      } else {
+        leftGivesRight = (seedSum1 > 0);
+        let baseSeed = leftGivesRight ? seedSum1 : seedSum2;
+        const advFemales = leftGivesRight ? femaleCount1 : femaleCount2;
+        const oppFemales = leftGivesRight ? femaleCount2 : femaleCount1;
+        if (advFemales === 0 && oppFemales === 2) {
+          baseSeed += maleBase;
+        }
+        diff = baseSeed;
+      }
+    } else {
+      const genderLoad1 = (2 - femaleCount1) * maleBase;
+      const genderLoad2 = (2 - femaleCount2) * maleBase;
+      if (genderLoad1 !== genderLoad2) {
+        diff = Math.abs(genderLoad1 - genderLoad2);
+        leftGivesRight = (genderLoad1 > genderLoad2);
+      }
+    }
+
+    if (diff >= maxCap) {
+      diff = maxCap;
+      isCapped = true;
+    }
 
     let handicapBadgeHtml = '';
-    if (load1 !== load2 && !hasScore) {
-      let diff = Math.abs(load1 - load2);
-      const isCapped = (rawLoad1 > maxCap || rawLoad2 > maxCap || diff >= maxCap);
-      if (diff > maxCap) diff = maxCap;
+    if (diff > 0 && !hasScore) {
       const capNotice = isCapped ? '(封顶)' : '';
-      handicapBadgeHtml = load1 > load2 
+      handicapBadgeHtml = leftGivesRight 
         ? `<span class="fixture-handicap-tag">左让${diff}分${capNotice}</span>` 
         : `<span class="fixture-handicap-tag">右让${diff}分${capNotice}</span>`;
     }
