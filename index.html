@@ -2656,7 +2656,9 @@
       const seedNames = Object.keys(hMap);
       const isMultiTier = seedNames.length > 0;
       const maxCap = Number(rules.handicapMaxCap) || 16;
-      const maleBase = Number(rules.maleBaseHandicap) !== undefined ? Number(rules.maleBaseHandicap) : 4;
+      // 🛡️ 强防御数字萃取：彻底消灭 Number(undefined) 产生的 NaN
+      const rawBase = Number(rules.maleBaseHandicap);
+      const maleBase = (!isNaN(rawBase) && rawBase > 0) ? rawBase : 4;
 
       let handicapTextHtml = '';
       if (isMultiTier) {
@@ -2934,7 +2936,9 @@
     const rules = currentSeasonData?.rulesConfig || {};
     const maxCap = Number(rules.handicapMaxCap) || 16;
     const femaleList = String(rules.femalePlayers || '芳舒, 晓欣, 刘艳').split(/[,，、\s]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
-    const maleBase = Number(rules.maleBaseHandicap) !== undefined ? Number(rules.maleBaseHandicap) : 4;
+    // 🛡️ 强防御数字萃取：彻底消灭 Number(undefined) 产生的 NaN
+    const rawBase = Number(rules.maleBaseHandicap);
+    const maleBase = (!isNaN(rawBase) && rawBase > 0) ? rawBase : 4;
 
     const hMap = {};
     if (typeof rules.handicapPlayers === 'object' && rules.handicapPlayers !== null) {
